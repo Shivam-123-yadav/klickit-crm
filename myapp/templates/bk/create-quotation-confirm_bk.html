@@ -1,0 +1,340 @@
+{% extends "base.html" %} {% block content %}
+{% load static %}
+<div class="main-content quotation-confirm">
+  <!-- BUTTONS -->
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fa fa-arrow-left"></i> Back
+    </button>
+    <div>
+    <button id="" class="ltgreen-btn" style="display: inline-block">
+        <i class="fas fa-edit"></i> Edit
+      </button>
+     
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+
+      
+
+       <button id="" class="ltgreen-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#sendmailModal">
+          <i class="fas fa-share-square"></i> Send E-Mail
+      </button>
+
+        <button id="" class="ltgreen-btn" style="display: inline-block">
+          <i class="fa fa-check"></i> Approve
+      </button>
+
+
+        <button id="" class="red-btn" style="display: inline-block">
+           <i class="fa fa-times"></i> Cancel
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ================= SEND MAIL MODAL Start ================= -->
+
+      <div class="modal fade" id="sendmailModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Send Quotation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p>Are you sure you want to send the Quotation? </p>
+                </div>
+                
+  
+
+                  <div class="col-md-12">
+                    <label class="form-label">Remarks</label>
+                  <textarea id="" name="remark_area" class="form-control"></textarea>
+                </div>
+  
+                 
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= SEND MAIL MODAL End ================= -->
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+      <div class="row">
+        <div class="col-md-12"><div class="quhead">Quotation</div></div>
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-b.jpg' %}" class="img-fluid logoklick" alt="logo"></div>
+        
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="branchname">klick</div>
+          <div>Andheri Mumbai</div>
+          <div>Ph: 9892687807 | Email: deepak@klickit.co.in</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row">
+        <div class="col-md-9 col-sm-6 col-6">
+          <div class="branchname">Customer Information</div>
+          <div>Mr. Bapu sonar</div>
+          <div>virar thane</div>
+          <div>Ph: 9892687807</div>
+          <div>Email: bapu44@gmail.com</div>
+        </div>
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="branchname">Quotation Number: 3Q13572</div>
+          <div> Quotation Date: 17-Feb-2026</div>
+          <div> Job Sheet Number: 202320016944</div>
+          <div>Status: CREATED</div>
+          
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sl No</th>
+              <th>Brand</th>
+               
+              <th>Product Status</th>
+              
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laptop</td>
+              <td>fafa454sfd</td>
+              <td>Asus</td>
+               
+              <td>NON_WARRANTY</td>
+              
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    
+
+      <div class="border-blue"></div>
+
+
+<!-- Components -->
+<div class="" style="font-weight: bold;">Components</div>
+<div class="table-responsive tablecomp">
+<table class="table open-lists table-bordered">
+  <thead>
+    <tr>
+      <th>Variant Name</th>
+      <th>Variant Name</th>
+      <th>Warranty</th>
+      <th>Batch Name</th>
+      <th>HSN Code</th>
+      <th>Invoiced Quantity</th>
+      <th>Unit Price</th>
+      <th>Discount per Unit Quantity(Rs.)</th>
+      <th>Sub Total</th>
+      <th>Tax</th>
+      
+      <th>Tax Amount</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Panal Fabrication</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>2850</td>
+      <td></td>
+      <td> 2850</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+      <tr>
+      <td>Service Charges</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>2250</td>
+      <td></td>
+      <td> 2250</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+    <tr>
+      <td>15.6 Laptop Screen</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>1580</td>
+      <td></td>
+      <td> 1580</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+  </tbody>
+</table>
+
+  
+      <div class="grandtotal mt-2">
+        <div>Grant Total:</div>
+        <div>300</div>
+      </div>
+      </div>
+
+ <div class="border-blue"></div>
+  <div class="section-title">Terms & Conditions</div>
+ <div class="border-blue"></div>
+
+      <!-- TERMS -->
+      <!-- <div class="section-title">Terms & Conditions</div>
+      <ol class="termsandconditions">
+        <li>
+          The customers must receive the job sheet when the product is given for
+          non-warranty repair & the contents of the Job sheet must be verified
+          by the customer.
+        </li>
+        <li>
+          The customer must produce the original job sheet at the time of taking
+          the delivery. We reserve the right to refuse delivery upon
+          non-production of the original job sheet.
+        </li>
+        <li>
+          We shall not be obliged to undertake repair of products found liquid
+          damaged, physical damage or already attempted for repair by any other
+          repairer.
+        </li>
+        <li>
+          The estimate given at the time of acceptance of the product for
+          repairs are provisional and may vary after detailed inspection. We
+          will proceed further only after taking approval from the customer.
+        </li>
+        <li>
+          In the event of handset received with condition where in physical
+          damage, liquid damage or repair already attempted by other repairer,
+          we will not be liable for any damage even under testing before repair
+          or after repair.
+        </li>
+        <li>
+          All payments against repairs shall be made in cash or credit cards
+          only.
+        </li>
+        <li>
+          We shall make all efforts to ensure that the product is repaired
+          within 7 (Seven) days from the date of receipt of faulty product. At
+          times however, due to availability/shortage of critical spare parts or
+          complicated the repair turnaround time may take longer than the
+          indicated time for delivery in the job sheet. We will not be
+          responsible for any loss/losses whatsoever in the event of the delay
+          in the repair for such aforementioned reasons.
+        </li>
+        <li>
+          The customer should take delivery of the product within 14 (fourteen)
+          days of written intimation from us. This shall be regardless whether
+          the product has been repaired or not.
+        </li>
+        <li>
+          In the event the delivery is taken by the customer from us within 30
+          days from the date of written intimation by us, we reserve the right
+          to auction the product to recover the repair and auction charges from
+          the customer.
+        </li>
+        <li>
+          The above terms & conditions supersedes and terminates all prior
+          representation; discussions, undertaking, and end user agreements,
+          communications or advertising relating to the products and services,
+          written or oral until and unless otherwise agreed in writing by us.
+        </li>
+        <li>
+          We are not liable for any memory, setting and data loss during the
+          repair.
+        </li>
+        <li>
+          Spare once replaced with new, old spare will not be given back to
+          customers. By accepting the job sheet, it is deemed that the customer
+          agrees to all the terms and conditions mentioned in the agreement in
+          the job sheet.
+        </li>
+      </ol> -->
+
+      <!-- SIGNATURES -->
+      <div class="row mt-4">
+        <div class="col-md-12">Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+ 
+
+{% endblock content %}

@@ -1,0 +1,1144 @@
+{% extends "base.html" %} {% block content %}
+{% load static %}
+<div class="main-content quotation-confirm">
+  <!-- BUTTONS -->
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fas fa-home"></i> Home Page
+    </button>
+    <div>
+    <button id="" class="ltgreen-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#cancleInvoiceModal">
+        <i class="fas fa-toolbox"></i> Cancel Invoice
+      </button>
+
+
+       <button id="serviceReportBtn" class="ltgreen-btn" style="display: inline-block" ><i class="fas fa-toolbox"></i>Service Report</button>
+
+        <button id="" class="ltgreen-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#sendClientlinkmailModal">
+          <i class="fas fa-share-square"></i>  Send Client Account Link
+      </button>
+
+       {% if request.user.profile and request.user.profile.role|lower == 'branch admin' %}
+
+          <button id="edit_jobsheet_delivery" class="ltgreen-btn" style="display: inline-block">
+              <i class="fas fa-edit"></i> Edit
+          </button>
+
+        {% else %}
+
+        {% endif %}
+  
+     
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+
+      
+
+        
+    </div>
+  </div>
+
+
+
+
+  <!-- ================= Send Client Account Link MODAL Start ================= -->
+
+      <div class="modal fade" id="sendClientlinkmailModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Send Client Account Link</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p>Are you sure you want to send the client account link to <strong><span id="email_populate"></span> and <span id="mobile_populate"></span></strong>  </p>
+                </div>
+                  
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success" id="trigger_client_account_link">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= Send Client Account Link MODAL End ================= -->
+
+ <!-- ================= Cancle Invoice MODAL Start ================= -->
+
+      <div class="modal fade" id="cancleInvoiceModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Confirm</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p> Are you sure you want to cancel the invoice?   </p>
+                </div>
+                  
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= Cancle Invoice MODAL End ================= -->
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+
+      <div class="row">
+        <div class="col-md-12"><div class="taxinvoce">Tax Invoice</div></div>
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo"></div>
+        
+        <div class="col-md-3 col-sm-6 col-6" id="branch_details">
+
+
+        </div>
+
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row">
+        <div class="col-md-4 col-sm-4 col-4" id="customer_details">
+
+        </div>
+
+
+        <div class="col-md-4 col-sm-4 col-4" id="jobsheet_details">
+
+        </div>
+
+        <div class="col-md-4 col-sm-4 col-4" id="billing_details">
+
+
+        </div>
+
+
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered" id="product_informations">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <!-- <th>Sl No</th> -->
+              <th>Brand</th>
+               
+              <th>Product Status</th>
+              
+            </tr>
+          </thead>
+
+          <tbody>
+
+          </tbody>
+
+
+        </table>
+      </div>   
+
+      <div class="border-blue"></div>
+
+   
+       <!-- Components -->
+
+
+    {% for data in billing_info %}
+
+        {% if data.service_type == 'free_service' and data.total_sub_total == 0 %}
+
+
+            {% else %}
+
+              <div class="section-title">Components </div>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered" >
+                    <thead>
+                      <tr class="text-end">
+                        <th class="text-start">Description</th>
+                        <th>HSN Code</th>
+                        <th>Quantity</th>
+                        <th>Rate</th>
+                        <th>Discount per <br>Unit Quantity(Rs.)</th>
+                        <th>Sub Total 	</th>
+                        <th>Tax(%)</th>
+                        <th>Tax Amount(Rs.)</th>
+                        <th>Total(Rs.)</th>             
+                      </tr>
+                    </thead>
+
+                    <tbody id="components_charges_details">
+                    
+                    </tbody>
+
+                  </table>
+                </div>
+
+
+          {% endif %}
+
+    {% endfor %}
+
+
+      <!-- <div class="section-title">Components </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered" >
+          <thead>
+            <tr class="text-end">
+              <th class="text-start">Description</th>
+              <th>HSN Code</th>
+              <th>Quantity</th>
+               <th>Rate</th>
+               <th>Discount per <br>Unit Quantity(Rs.)</th>
+               <th>Sub Total 	</th>
+               <th>Tax(%)</th>
+               <th>Tax Amount(Rs.)</th>
+               <th>Total(Rs.)</th>             
+            </tr>
+          </thead>
+
+          <tbody id="components_charges_details">
+          
+          </tbody>
+
+        </table>
+      </div> -->
+ 
+ 
+ 
+ 
+      <div class="row">
+        <div class="col-md-9"></div>
+        <div class="col-md-3">
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Grand Total:</span>
+          <span class="amount" id="grand_amount"></span>
+        </div>
+
+        <div class="summary-row">
+          <span>Advance Paid:</span>
+          <span class="amount" id="advance_paid_amt"></span>
+        </div>
+
+        <div class="summary-row">
+          <span><strong>Net Payable:</strong></span>
+          <span class="amount"><strong id="net_payable_amt"></strong></span>
+        </div>
+      </div><!--summary box-->
+      </div>
+      </div><!-- row end -->
+
+      <div class="border-blue"></div>
+            
+
+
+      <span>Remarks: <span id="customer_remark_bill"></span><br>
+      <span><strong>Terms and conditions</strong></span>
+
+
+        
+      <div class="border-blue"></div>  
+      <div class="table-responsive tablecomp">
+ 
+
+    
+      <!-- SIGNATURES -->
+      <div class="row mt-4">
+        <div class="col-md-12">Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+
+
+<script>
+
+
+
+    $(window).on('load', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const branchId = sessionStorage.getItem('selected_branch_id');
+        const jobSheetId = urlParams.get('job_sheet_id');
+        
+        if (branchId && jobSheetId) {
+            $.ajax({
+                url: '/get_branch_job_sheets_with_billing_api/',
+                method: 'GET',
+                data: {
+                    branch_id: branchId,
+                    job_sheet_id: jobSheetId
+                },
+              success: function(response) {
+
+                console.log(response,'deepaksahani===================================//////////')
+
+                  if (response.branch_info) {
+                 
+                      $('#branch_details').empty();
+
+
+                      $('#branch_details').append(`
+                          <div class="branchname">${response.branch_info.name}</div>
+                          <div>${response.branch_info.address}</div>
+                          <div>Ph: ${response.branch_info.contact_no} | Email: ${response.branch_info.email}</div>
+                      `);
+
+                  } else {
+                      console.warn('⚠ No branch_info found in response');
+                  }
+
+                  if (response.data && response.data.length > 0) {
+                      
+                      response.data.forEach(function(jobSheet, index) {
+
+                        $("#jobsheet_details").empty();
+
+                        const jobSheetDate = new Date(jobSheet.job_sheet_date);
+                        const day = String(jobSheetDate.getDate()).padStart(2, '0');
+                        const month = jobSheetDate.toLocaleString('en-US', { month: 'short' });
+                        const year = jobSheetDate.getFullYear();
+                        const formattedDate = `${day}-${month}-${year}`;
+                        const options = { hour: '2-digit', minute: '2-digit', hour12: true };
+                        const formattedTime = jobSheetDate.toLocaleTimeString('en-US', options);
+
+                        $("#jobsheet_details").append(`
+                            <div>Job Sheet Number: ${jobSheet.job_sheet_number}</div>
+                            <div>Job Sheet Created Date: ${formattedDate}</div>
+                            <div>Job Sheet Created Time: ${formattedTime}</div> 
+                        `);
+
+                        
+                        if (jobSheet.customer) {
+                            
+                            if (jobSheet.customer.address) {
+                                console.log('Customer Address:', jobSheet.customer.address);
+                            }
+
+                        $("#customer_details").empty();
+
+                         $("#email_populate").empty(); // Clear before appending
+                         $("#mobile_populate").empty(); // Clear before appending
+    
+                        // Populate email
+                        if (jobSheet.customer.email_id) {
+                            $("#email_populate").append(jobSheet.customer.email_id);
+                        } else {
+                            $("#email_populate").append('N/A');
+                        }
+
+                        if (jobSheet.customer.mobile_number) {
+                            $("#mobile_populate").append(jobSheet.customer.mobile_number);
+                        } else {
+                            $("#mobile_populate").append('N/A');
+                        }
+                        
+
+                        $("#customer_details").append(`
+                            <div class="branchname">Customer Information</div>
+                            <div>${jobSheet.customer.full_name}</div>
+                            <div>Ph: ${jobSheet.customer.mobile_number}</div>
+                            <div>Email: ${jobSheet.customer.email_id}</div>
+                        `);
+
+                              
+                        } else {
+                            console.warn('⚠ No customer information found for job sheet:', jobSheet.job_sheet_number);
+                        }
+
+                          if (jobSheet.product) {
+
+                              if (jobSheet.product.model) {
+                                  console.log('Product Model:', jobSheet.product.model);
+                              }
+                              
+                              // let productStatus = jobSheet.product.status || 'N/A';
+                              // if (productStatus) {
+                              //     productStatus = productStatus.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+                              // }
+
+                              let productStatus = jobSheet.product.status || 'N/A';
+                              if (productStatus && productStatus !== 'N/A') {
+                                  const upperStatus = productStatus.toUpperCase();
+                                
+                                  if (upperStatus === 'NONWARRANTY') {
+                                      productStatus = 'NON_WARRANTY';
+                                  } else if (upperStatus === 'WARRANTY') {
+                                      productStatus = 'WARRANTY';
+                                  } else if (upperStatus === 'ARM') {
+                                      productStatus = 'ARM';
+                                  } else if (upperStatus === 'RETURN') {
+                                      productStatus = 'RETURN';
+                                  } else {
+                                      productStatus = productStatus.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+                                  }
+                              }
+                              
+                              $('#product_informations tbody').empty();
+                              
+                              $('#product_informations tbody').append(`
+                                  <tr>
+                                      <td>${jobSheet.product.product_type_display || jobSheet.product.product_type || 'N/A'}</td>
+                                      <td>${jobSheet.product.brand || 'N/A'}</td>
+                                      <td>${productStatus}</td>
+                                  </tr>
+                              `);
+                              
+                          }
+          
+                          // if (jobSheet.billing_information) {
+  
+                          //       let formattedBillingDate = '';
+                          //       if (jobSheet.billing_information.created_at) {
+                          //           const billingDate = new Date(jobSheet.billing_information.created_at);
+                                    
+                          //           const day = String(billingDate.getDate()).padStart(2, '0');
+                          //           const month = billingDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+                          //           const year = billingDate.getFullYear();
+                                    
+                          //           formattedBillingDate = `${day}-${month}-${year}`;
+                          //       }
+
+                          //       let formattedServiceType = (jobSheet.billing_information.service_type || '');
+                          //       formattedServiceType = formattedServiceType.replace('_service', '').toUpperCase();
+
+                          //       const formattedPaymentMethod = (jobSheet.billing_information.payment_method || '').toUpperCase();
+
+                          //       let formattedPaymentStatus = (jobSheet.billing_information.service_type || '');
+                          //       formattedPaymentStatus = formattedPaymentStatus.replace('_service', '');
+                          //       if (formattedPaymentStatus) {
+                          //           formattedPaymentStatus = formattedPaymentStatus.charAt(0).toUpperCase() + formattedPaymentStatus.slice(1);
+                          //       }
+
+                          //       $("#billing_details").append(`
+                          //           <div>Billing Date: ${formattedBillingDate}</div>
+                          //           <div>Service Type: ${formattedServiceType}</div> 
+                          //           <div>Payment Mode: ${formattedPaymentMethod}</div>
+                          //           <div>Payment Status: ${formattedPaymentStatus}</div>
+                          //       `);
+
+
+                          //     if (jobSheet.billing_information.paid_amount) {
+                          //         console.log('Paid Amount:', jobSheet.billing_information.paid_amount);
+                          //     }
+
+                          // }
+
+                         if (jobSheet.billing_information) {
+                          const serviceType = jobSheet.billing_information.service_type;
+                          const isPaidService = (serviceType === 'paid_service');
+                          
+                          let formattedBillingDate = '';
+                          if (jobSheet.billing_information.created_at) {
+                              const billingDate = new Date(jobSheet.billing_information.created_at);
+                              
+                              const day = String(billingDate.getDate()).padStart(2, '0');
+                              const month = billingDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+                              const year = billingDate.getFullYear();
+                              
+                              formattedBillingDate = `${day}-${month}-${year}`;
+                          }
+
+                          let formattedServiceType = (jobSheet.billing_information.service_type || '');
+                          formattedServiceType = formattedServiceType.replace('_service', '').toUpperCase();
+
+                          const formattedPaymentMethod = (jobSheet.billing_information.payment_method || '').toUpperCase();
+
+                          let formattedPaymentStatus = (jobSheet.billing_information.service_type || '');
+                          formattedPaymentStatus = formattedPaymentStatus.replace('_service', '');
+                          if (formattedPaymentStatus) {
+                              formattedPaymentStatus = formattedPaymentStatus.charAt(0).toUpperCase() + formattedPaymentStatus.slice(1);
+                          }
+
+
+                          if (isPaidService) {
+                              $("#billing_details").append(`
+                                  <div>Billing Date: ${formattedBillingDate}</div>
+                                  <div>Service Type: ${formattedServiceType}</div> 
+                                  <div>Payment Mode: ${formattedPaymentMethod}</div>
+                                  <div>Payment Status: ${formattedPaymentStatus}</div>
+                              `);
+                          } else {
+                              $("#billing_details").append(`
+                                  <div>Billing Date: ${formattedBillingDate}</div>
+                                  <div>Service Type: ${formattedServiceType}</div>
+                              `);
+                          }
+
+                          if (jobSheet.billing_information.paid_amount) {
+                              console.log('Paid Amount:', jobSheet.billing_information.paid_amount);
+                          }
+                      }
+
+
+                                          
+                        //   if (jobSheet.component_charges && jobSheet.component_charges.length > 0) {
+                        //       console.log(jobSheet.component_charges, 'deepaksahani===========================');
+                              
+                        //       const tbody = document.getElementById('components_charges_details');
+                              
+                        //       tbody.innerHTML = '';
+                              
+                        //       let totalSubTotal = 0;
+                        //       let totalTaxAmount = 0;
+                        //       let totalGrandTotal = 0;
+                              
+                        //       jobSheet.component_charges.forEach(function(component, idx) {
+
+                        //           const row = tbody.insertRow();
+                        //           row.classList.add('text-end');
+                                  
+                        //           const subTotal = parseFloat(component.sub_total);
+                        //           const taxAmount = parseFloat(component.tax_amount);
+                        //           const total = parseFloat(component.total);
+
+                        //         totalSubTotal += subTotal;
+                        //         totalTaxAmount += taxAmount;
+                        //         totalGrandTotal += total;
+                                
+                        //         const descCell = row.insertCell(0);
+                        //         descCell.classList.add('text-start');
+                        //         descCell.innerHTML = `${component.name || 'N/A'}`;
+                                       
+                        //         const hsnCell = row.insertCell(1);
+                        //         hsnCell.textContent = component.hsn_code || '-';
+                                               
+                        //         const qtyCell = row.insertCell(2);
+                        //         qtyCell.textContent = component.unit_quantity || '1';
+                                                      
+                        //         const rateCell = row.insertCell(3);
+                        //         rateCell.textContent = parseFloat(component.rate).toFixed(2);
+                                                        
+                        //         const discountCell = row.insertCell(4);
+                        //         discountCell.textContent = component.discount_per_unit || '0';
+                                                       
+                        //         const subTotalCell = row.insertCell(5);
+                        //         subTotalCell.textContent = subTotal.toFixed(2);
+                                                          
+                        //         const taxCell = row.insertCell(6);
+                        //         taxCell.textContent = component.select_tax_class ? `GST(${component.select_tax_class}%)` : '-';
+                                                      
+                        //         const taxAmountCell = row.insertCell(7);
+                        //         taxAmountCell.textContent = taxAmount.toFixed(2);
+                                
+                          
+                        //         const totalCell = row.insertCell(8);
+                        //         totalCell.textContent = total.toFixed(2);
+
+                        //       });
+                              
+                        //       const totalRow = tbody.insertRow();
+                        //       totalRow.classList.add('text-end');
+                               
+                        //       const totalDescCell = totalRow.insertCell(0);
+                        //       totalDescCell.textContent = 'Total';
+                        //       totalDescCell.classList.add('text-start');
+                        //       totalDescCell.style.fontWeight = 'bold';
+                              
+                    
+                        //       for (let i = 1; i <= 4; i++) {
+                        //           const emptyCell = totalRow.insertCell(i);
+                        //           emptyCell.textContent = '';
+                        //       }
+                            
+                       
+                        //     const subTotalTotalCell = totalRow.insertCell(5);
+                        //     subTotalTotalCell.textContent = totalSubTotal.toFixed(2);
+                        //     subTotalTotalCell.style.fontWeight = 'bold';
+                            
+                   
+                        //     const emptyTaxCell = totalRow.insertCell(6);
+                        //     emptyTaxCell.textContent = '';
+                            
+                        
+                        //     const taxTotalCell = totalRow.insertCell(7);
+                        //     taxTotalCell.textContent = totalTaxAmount.toFixed(2);
+                        //     taxTotalCell.style.fontWeight = 'bold';
+                            
+                       
+                        //     const grandTotalCell = totalRow.insertCell(8);
+                        //     grandTotalCell.textContent = totalGrandTotal.toFixed(2);
+                        //     grandTotalCell.style.fontWeight = 'bold';
+                            
+
+                        // }
+
+                        // if (jobSheet.billing_information) {
+                        //     $("#grand_amount").text(jobSheet.billing_information.grand_total || '-');
+                        //     $("#advance_paid_amt").text(jobSheet.billing_information.advance_paid || '-');
+                        //     $("#net_payable_amt").text(jobSheet.billing_information.total_payable || '-');
+                         
+                        //     if (jobSheet.billing_information.gstin) {
+                        //         console.log('GSTIN:', jobSheet.billing_information.gstin);
+                        //     }
+                        //     if (jobSheet.billing_information.internal_remarks) {
+                        //         console.log('Internal Remarks:', jobSheet.billing_information.internal_remarks);
+                        //     }
+                        //     if (jobSheet.billing_information.customer_remark) {
+                        //         console.log('Customer Remark:', jobSheet.billing_information.customer_remark);
+                        //     }
+                        // }
+                        
+
+                        // if (jobSheet.history && jobSheet.history.length > 0) {
+                        //       console.log(`\n--- History Entries (${jobSheet.history.length} entries) ---`);
+                        //         jobSheet.history.forEach(function(history, idx) {
+                        //             console.log(`  ${idx + 1}. Status: ${history.status} - ${history.created_at}`);
+                        //             if (history.notes) {
+                        //                 console.log(`Notes: ${history.notes}`);
+                        //             }
+                        //         });
+                        //     }
+                          
+                        //       console.log(`--- Completed Processing Job Sheet ${index + 1} ---`);
+
+
+                        // ==================start=============
+
+                        if (jobSheet.component_charges && jobSheet.component_charges.length > 0) {
+                          
+                          const serviceType = jobSheet.billing_information?.service_type;
+                          const totalSubTotal = jobSheet.billing_information?.total_sub_total || 0;
+                          const isFreeServiceWithZero = (serviceType === 'free_service' && totalSubTotal === 0);
+                          
+                          if (!isFreeServiceWithZero) {
+                              const tbody = document.getElementById('components_charges_details');
+                              
+                              if (tbody) {
+                                  tbody.innerHTML = '';
+                                  
+                                  let totalSubTotal = 0;
+                                  let totalTaxAmount = 0;
+                                  let totalGrandTotal = 0;
+                                  
+                                  jobSheet.component_charges.forEach(function(component, idx) {
+
+                                      const row = tbody.insertRow();
+                                      row.classList.add('text-end');
+                                      
+                                      const subTotal = parseFloat(component.sub_total);
+                                      const taxAmount = parseFloat(component.tax_amount);
+                                      const total = parseFloat(component.total);
+
+                                      totalSubTotal += subTotal;
+                                      totalTaxAmount += taxAmount;
+                                      totalGrandTotal += total;
+                                      
+                                      const descCell = row.insertCell(0);
+                                      descCell.classList.add('text-start');
+                                      descCell.innerHTML = `${component.name || 'N/A'}`;
+                                            
+                                      const hsnCell = row.insertCell(1);
+                                      hsnCell.textContent = component.hsn_code || '-';
+                                                    
+                                      const qtyCell = row.insertCell(2);
+                                      qtyCell.textContent = component.unit_quantity || '1';
+                                                            
+                                      const rateCell = row.insertCell(3);
+                                      rateCell.textContent = parseFloat(component.rate).toFixed(2);
+                                                              
+                                      const discountCell = row.insertCell(4);
+                                      discountCell.textContent = component.discount_per_unit || '0';
+                                                            
+                                      const subTotalCell = row.insertCell(5);
+                                      subTotalCell.textContent = subTotal.toFixed(2);
+                                                                
+                                      const taxCell = row.insertCell(6);
+                                      taxCell.textContent = component.select_tax_class ? `GST(${component.select_tax_class}%)` : '-';
+                                                            
+                                      const taxAmountCell = row.insertCell(7);
+                                      taxAmountCell.textContent = taxAmount.toFixed(2);
+                                      
+                                      const totalCell = row.insertCell(8);
+                                      totalCell.textContent = total.toFixed(2);
+
+                                  });
+                                  
+                                  const totalRow = tbody.insertRow();
+                                  totalRow.classList.add('text-end');
+                                  
+                                  const totalDescCell = totalRow.insertCell(0);
+                                  totalDescCell.textContent = 'Total';
+                                  totalDescCell.classList.add('text-start');
+                                  totalDescCell.style.fontWeight = 'bold';
+                                  
+                                  for (let i = 1; i <= 4; i++) {
+                                      const emptyCell = totalRow.insertCell(i);
+                                      emptyCell.textContent = '';
+                                  }
+
+                                  const subTotalTotalCell = totalRow.insertCell(5);
+                                  subTotalTotalCell.textContent = totalSubTotal.toFixed(2);
+                                  subTotalTotalCell.style.fontWeight = 'bold';
+                                  
+                                  const emptyTaxCell = totalRow.insertCell(6);
+                                  emptyTaxCell.textContent = '';
+                                  
+                                  const taxTotalCell = totalRow.insertCell(7);
+                                  taxTotalCell.textContent = totalTaxAmount.toFixed(2);
+                                  taxTotalCell.style.fontWeight = 'bold';
+                                  
+                                  const grandTotalCell = totalRow.insertCell(8);
+                                  grandTotalCell.textContent = totalGrandTotal.toFixed(2);
+                                  grandTotalCell.style.fontWeight = 'bold';
+                              }
+                          }
+                      }
+
+                      if (jobSheet.billing_information) {
+                          const serviceType = jobSheet.billing_information.service_type;
+                          const totalSubTotal = jobSheet.billing_information.total_sub_total || 0;
+                          const isFreeServiceWithZero = (serviceType === 'free_service' && totalSubTotal === 0);
+                          
+       
+                          if (!isFreeServiceWithZero) {
+                              $("#grand_amount").text(jobSheet.billing_information.grand_total || '-');
+                              $("#advance_paid_amt").text(jobSheet.billing_information.advance_paid || '-');
+                              $("#net_payable_amt").text(jobSheet.billing_information.total_payable || '-');
+                              $("#customer_remark_bill").text(jobSheet.billing_information.customer_remark || '-');
+                  
+                              $(".summary-box").show();
+                          } else {
+                       
+                              $("#grand_amount").text('');
+                              $("#advance_paid_amt").text('');
+                              $("#net_payable_amt").text('');
+                               $("#customer_remark_bill").text('');
+                       
+                              $(".summary-box").hide();
+                          }
+
+                          if (jobSheet.billing_information.gstin) {
+                              console.log('GSTIN:', jobSheet.billing_information.gstin);
+                          }
+                          if (jobSheet.billing_information.internal_remarks) {
+                              console.log('Internal Remarks:', jobSheet.billing_information.internal_remarks);
+                          }
+                          if (jobSheet.billing_information.customer_remark) {
+                              console.log('Customer Remark:', jobSheet.billing_information.customer_remark);
+                          }
+                      }
+
+                      if (jobSheet.history && jobSheet.history.length > 0) {
+                          console.log(`\n--- History Entries (${jobSheet.history.length} entries) ---`);
+                          jobSheet.history.forEach(function(history, idx) {
+                              if (history.notes) {
+                                  console.log(`Notes: ${history.notes}`);
+                              }
+                          });
+                      }
+
+                            console.log(`--- Completed Processing Job Sheet ${index + 1} ---`);  
+
+
+                          });
+
+                          // ====================end=================
+                        
+
+                        console.log('\n=== Alternative Loop Using For Loop ===');
+                        for (let i = 0; i < response.data.length; i++) {
+                            const jobSheet = response.data[i];
+                            console.log(`Job Sheet ${i + 1}: ${jobSheet.job_sheet_number} - ${jobSheet.current_status}`);
+                        }
+                          
+
+                      } else {
+                          console.warn('⚠ No job sheets found in response data');
+                          console.log('Response.data:', response.data);
+                      }
+                    
+                    console.log('\n=== API Response Processing Complete ===');
+                  },
+
+                  error: function(xhr, status, error) {
+                      console.error('Error:', error);
+
+                      if (xhr.responseJSON) {
+                          console.error('XHR Response JSON:', xhr.responseJSON);
+                      }
+
+                      console.log('=== End of Error Log ===');
+                    }
+                });
+
+              } else {
+                  console.log('=== Missing Parameters ===');
+                  console.log('Missing required parameters: branch_id or job_sheet_id');
+
+                if (!branchId) {
+                    console.error('✗ Branch ID not found in sessionStorage');
+                }
+
+                if (!jobSheetId) {
+                    const params = new URLSearchParams(window.location.search);
+                    console.log('All URL parameters:', Array.from(params.entries()));
+                }
+
+                console.log('=== End of Parameter Check ===');
+            }
+
+        });
+
+
+
+        $(document).ready(function() {
+
+              function getUrlParameter(name) {
+                  const urlParams = new URLSearchParams(window.location.search);
+                  return urlParams.get(name);
+              }
+            
+              $('#serviceReportBtn').on('click', function() {
+                  const branchId = getUrlParameter('branch_id');
+                  const jobSheetId = getUrlParameter('job_sheet_id');
+                  
+                  window.location.href = `https://crm.klickitsolutions.in/service-report?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+              });
+
+
+
+              $("#edit_jobsheet_delivery").on('click',function(){
+                  const branchId = getUrlParameter('branch_id');
+                  const jobSheetId = getUrlParameter('job_sheet_id');
+                window.location.href=`https://crm.klickitsolutions.in/edit-jobsheet?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+              });
+
+
+
+
+              $("#home_page").on('click',function(){
+                window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+              });
+
+
+              
+          });
+
+
+
+
+
+
+
+
+
+          function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'simple-toast';
+            toast.textContent = message; 
+            const styles = {
+                'error': {
+                    backgroundColor: '#f44336',
+                    color: 'white'
+                },
+                'success': {
+                    backgroundColor: '#4CAF50',
+                    color: 'white'
+                },
+                'warning': {
+                    backgroundColor: '#ff9800',
+                    color: 'white'
+                },
+                'info': {
+                    backgroundColor: '#04696e',
+                    color: 'white'
+                }
+            };
+            
+            const typeStyles = styles[type] || styles.info;
+            Object.assign(toast.style, typeStyles);
+            
+            Object.assign(toast.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '12px 20px',
+                borderRadius: '4px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: '9999',
+                maxWidth: '300px',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.3s ease',
+                transform: 'translateX(120%)'
+            });
+            
+            document.body.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.style.transform = 'translateX(0)';
+            });
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+
+      $(document).ready(function() {
+
+        function getUrlParameter(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // $('#trigger_client_account_link').on('click', function() {
+        //     var job_sheet_id = getUrlParameter('job_sheet_id');
+        //     var branch_id = getUrlParameter('branch_id');
+            
+        //     if (!job_sheet_id) {
+        //         alert('Job Sheet ID not found in URL');
+        //         return;
+        //     }
+
+        //     var $btn = $(this);
+        //     var originalText = $btn.html();
+        //     $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Sending...');
+            
+        //     $.ajax({
+        //         url: '/trigger_client_account_email',
+        //         type: 'POST',
+        //         contentType: 'application/json',
+        //         headers: {
+        //             'X-CSRFToken': getCookie('csrftoken')
+        //         },
+        //         data: JSON.stringify({
+        //             'jobsheet_id': job_sheet_id,
+        //             'branch_id': branch_id,
+        //             'email_type': 'client_account',
+        //             'dont_send_alerts': false,
+        //             'additional_data': {}
+        //         }),
+        //         success: function(response) {
+        //             if (response.success) {
+        //                 alert('Success: ' + response.message);
+        //                 console.log('Task ID:', response.data?.task_id);
+        //             } else {
+        //                 alert('Error: ' + response.message);
+        //             }
+        //         },
+        //         error: function(xhr, status, error) {
+        //             var errorMsg = xhr.responseJSON?.message || 'Failed to send email';
+        //             alert('Error: ' + errorMsg);
+        //         },
+        //         complete: function() {
+        //             $btn.prop('disabled', false).html(originalText);
+        //         }
+        //     });
+        // });
+
+         $('#trigger_client_account_link').on('click', function() {
+              if ($(this).data('processing')) {
+                  showToast('Please wait, request already in progress');
+                  return;
+              }
+              
+              var job_sheet_id = getUrlParameter('job_sheet_id');
+              var branch_id = getUrlParameter('branch_id');
+              
+              if (!job_sheet_id) {
+                  showToast('Job Sheet ID not found in URL');
+                  return;
+              }
+              
+              if (!branch_id) {
+                  showToast('Branch ID not found in URL');
+                  return;
+              }
+              
+              if (isNaN(job_sheet_id) || isNaN(branch_id)) {
+                  showToast('Invalid Job Sheet ID or Branch ID format');
+                  return;
+              }
+              
+              var $btn = $(this);
+              var originalText = $btn.html();
+              
+              $btn.data('processing', true)
+                  .prop('disabled', true)
+                  .html('<i class="fa fa-spinner fa-spin"></i> Sending...');
+              
+              var originalClass = $btn.attr('class');
+              $btn.addClass('btn-loading');
+              
+              $.ajax({
+                  url: '/trigger_client_account_email',
+                  type: 'POST',
+                  contentType: 'application/json',
+                  headers: {
+                      'X-CSRFToken': getCookie('csrftoken')
+                  },
+                  data: JSON.stringify({
+                      'jobsheet_id': parseInt(job_sheet_id),
+                      'branch_id': parseInt(branch_id),
+                      'email_type': 'client_account',
+                      'dont_send_alerts': false,
+                      'additional_data': {}
+                  }),
+                  timeout: 30000,
+                  success: function(response) {
+                      if (response && response.success) {
+                          var successMsg = response.message || 'Email triggered successfully';
+                          showToast('✅ Success: ' + successMsg);
+                          
+                          if (response.data && response.data.task_id) {
+                              console.log('📧 Email Task ID:', response.data.task_id);
+
+                              localStorage.setItem('last_email_task_id', response.data.task_id);
+                          }
+            
+                          $btn.html('<i class="fa fa-check"></i> Sent!');
+                          
+                          setTimeout(function() {
+                              window.location.reload();
+                          }, 2000);
+                          
+                      } else {
+                          var errorMsg = response?.message || 'Unknown error occurred';
+                          showToast('❌ Error: ' + errorMsg);
+                          
+                          $btn.prop('disabled', false)
+                              .data('processing', false)
+                              .html(originalText);
+                      }
+                  },
+                  error: function(xhr, status, error) {
+                      let errorMsg = '';
+                      
+                      if (xhr.status === 0) {
+                          errorMsg = 'Network error - please check your connection';
+                      } else if (xhr.status === 403) {
+                          errorMsg = 'Permission denied - please refresh the page';
+                      } else if (xhr.status === 404) {
+                          errorMsg = 'Email service not found';
+                      } else if (xhr.status === 500) {
+                          errorMsg = 'Server error - please try again later';
+                      } else {
+                          errorMsg = xhr.responseJSON?.message || `Failed to send email (${status})`;
+                      }
+                      
+                      showToast('❌ Error: ' + errorMsg);
+                      
+                      console.error('Email trigger failed:', {
+                          status: xhr.status,
+                          statusText: xhr.statusText,
+                          responseText: xhr.responseText,
+                          job_sheet_id: job_sheet_id,
+                          branch_id: branch_id
+                      });
+                      
+                      $btn.prop('disabled', false)
+                          .data('processing', false)
+                          .html(originalText);
+                          
+                      if (originalClass) {
+                          $btn.attr('class', originalClass);
+                      }
+                  },
+                  complete: function() {
+
+                      if (!$btn.data('reloading')) {
+                          $btn.data('processing', false);
+                      }
+                  }
+              });
+          });
+
+
+
+    });
+
+
+
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+
+
+
+</script>
+ 
+
+{% endblock content %}

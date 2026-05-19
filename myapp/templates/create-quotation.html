@@ -1,0 +1,1262 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+
+</style>
+<div class="main-content" id="create_quotations_hidden">
+    <div class="createquotation">
+    <div id="service" class="collapse show section-body">
+    <div class="row">
+    <div class="servicehead">Create Quotation</div>
+
+        <div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue">5J52 405</div></div>
+        <div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue">12-Jan-2026</div></div>
+        <div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue">02:25 PM</div></div>
+
+    </div>
+    </div>
+
+
+    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+    <i class="fa fa-plus"></i> Customer Information
+    <span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+    </div>
+    <div id="customer" class="collapse section-body">
+    <div class="row g-3">
+    <div class="col-md-3">
+    <label>First Name:</label>
+    <div class="despvalue">Bapu</div>
+    </div>
+    <div class="col-md-3">
+    <label>Last Name:</label>
+    <div class="despvalue">Sonar</div>
+    </div>
+    <div class="col-md-3">
+    <label>Mobile Number:</label>
+    <div class="despvalue">9892687807</div>
+    </div>
+    <div class="col-md-3">
+    <label>Alternate Mobile Number:</label>
+    <div class="despvalue">-</div>
+    </div>  
+    <div class="col-md-3">
+    <label>Email ID:</label>
+    <div class="despvalue">bapu44@gmail.com</div>
+    </div>
+    <div class="col-md-3">
+    <label>Address:</label>
+    <div class="despvalue">Mumbai</div>
+    </div>
+        <div class="col-md-3">
+    <label>Address:</label>
+    <div class="despvalue">-</div>
+    </div>
+    </div>
+    </div>
+
+    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+    <i class="fa fa-plus"></i> Product Information
+    <span class="float-end">( Premium Audio, Bose, 234567890 )</span>
+    </div>
+    <div id="product" class="collapse section-body">
+    <div class="row g-3">
+    <div class="col-md-3"><label>Product Type:</label><div class="despvalue">Premium Audio</div></div>
+    <div class="col-md-3"><label>Brand:</label><div class="despvalue">Bose</div></div>
+    <div class="col-md-3"><label>Model:</label><div class="despvalue">Revolve</div></div>
+    <div class="col-md-3"><label>Model Number:</label><div class="despvalue">-</div></div>
+
+    <div class="col-md-3"><label>Colour of the product:</label><div class="despvalue">Black</div></div>
+        <div class="col-md-3"><label>Product Configuration:</label><div class="despvalue">-</div></div>
+        <div class="col-md-3"><label>Password/Passcode/Patten Lock:</label><div class="despvalue">-</div></div>
+
+    <div class="col-md-3"><label>Sl No. 1:</label><div class="despvalue">234567890</div></div>
+    <div class="col-md-3"><label>Sl No. 2:</label><div class="despvalue">-</div></div>
+        
+        <div class="col-md-3"><label>Product Status</label><div class="despvalue">NON_WARRANTY</div></div>
+
+    <div class="col-md-3">
+    <label>Problem reported by the customer:</label>
+    <div class="despvalue">Sound distortion, battery issue</div>
+    </div>
+    <div class="col-md-3">
+    <label>Condition of the product:</label>
+    <div class="despvalue">Used</div>
+    </div>
+
+    <div class="col-md-3"><label>Front Desk Executive:</label><div class="despvalue">-</div></div>
+    <div class="col-md-3"><label>Estimated Cost (Rs.):</label><div class="despvalue">2360</div></div>
+    <div class="col-md-3"><label>Advance Paid (Rs.):</label><div class="despvalue">2360</div></div>
+    <div class="col-md-3"><label>Received Items:</label><div class="despvalue">Speaker</div></div>
+    </div>
+    </div>
+
+ 
+    <div>
+        <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+        <i class="fa fa-plus"></i> Initial Check Information
+        <span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+        </div>
+        <div id="initial" class="collapse section-body">
+        <div class="row g-3">
+        <div class="col-md-3">
+        <label>Date*</label>
+        <div class="despvalue">16-Feb-2026</div>
+        </div>
+        <div class="col-md-3">
+        <label>Incharge</label>
+        <div class="despvalue">-</div>
+        </div>
+        <div class="col-md-3">
+        <label>Revised Estimate</label>
+        <div class="despvalue">-</div>
+        </div>
+        
+        
+        <div class="col-md-3">
+        <label>Problem Diagnosed*</label>
+        <div class="despvalue">test</div>
+        </div>
+            
+
+        </div>
+        </div>
+    </div>
+
+    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#quotationInfo">
+    <i class="fa fa-minus"></i> Quotation Information (Rs.)
+    </div>
+
+    <div id="quotationInfo" class="collapse show section-body">
+
+
+    <h6 class="component-table-hdg">Component Charges</h6>
+
+    <div class="table-responsive">
+    <table class="table table-bordered job-lists-table align-middle" id="componentTable">
+    <thead class=" ">
+    <tr>
+    <!-- <th>Rate Including Tax</th> -->
+    <th>Name</th>
+    <th>Warranty</th>
+    <th>HSN Code</th>
+    <th>Unit Quantity</th>
+    <th>Rate</th>
+    <th>Discount per Unit Quantity (Rs.)</th>
+    <th>Sub Total</th>
+    <th>Select Tax Class</th>
+    <th>Tax(%)</th>
+    <th>Tax Amount (Rs.)</th>
+    <th>Total (Rs.)</th>
+    <th></th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+    <tfoot>
+    <tr class="fw-bold bg-light">
+        <td colspan="5" class="text-end">Total</td> 
+        <!-- <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>--> 
+        <td></td>
+        <td id="componentSubTotalTotal" class="text-center">0.00</td>
+        <td></td>
+        <td></td>
+        <td id="componentTaxTotal" class="text-center">0.00</td>
+        <td id="componentGrandTotal" class="text-center">0.00</td>
+    <td></td>
+     
+    </tr>
+    </tfoot>
+    </table>
+    </div>
+        <div class="grandt mt-2">
+        Grand Total: ₹ <span id="grandTotal">0.00</span>
+        </div>
+        <div class="d-flex gap-2 mb-2">
+        <button class="btn add-item btn-sm" onclick="addManualRow()"><i class="fas fa-plus"></i> ADD SPARE PART</button>
+    </div>
+
+
+
+    </div>
+        
+
+    <div class="mt-2">
+        <button class="btn btn-update" id="quotation_submit_btn">Submit</button>
+        <button class="btn btn-cancle" id="back_to_home_jobsheet">Go to home</button>
+    </div>
+
+    </div>
+    </div>
+         
+      
+ 
+ <!-- models for quotations -->
+ 
+ <div class="main-content" id="confirm_model_popups" style="display: none;">
+
+    <div class="whitebox">
+
+        <div class="jobsheetsave">
+        <div class="container-fluid p-0">
+
+        <h5 class="form-hdg mb-2">Create Quotation</h5>
+
+        <div class="row mb-3">
+         
+            <div class="col-md-4"><label class="label">Job Sheet Number:</label> <div class="dtls-val" id="jobsheet_num">5J52 405</div></div>
+            <div class="col-md-4"><label class="label">Job Sheet Created Date:</label> <div class="dtls-val" id="jobsheet_create_date">12-Jan-2026</div></div>
+            <div class="col-md-4"><label class="label">Job Sheet Created Time:</label> <div class="dtls-val" id="jobsheet_create_time">02:25 PM</div></div> 
+
+    </div>
+
+
+
+
+         
+
+
+    <div class="section-title">Customer Information</div>
+        <div class="row mb-2" id="customer_create_quotations">
+            <div class="col-md-3 mb-2"><span class="label">First Name:</span><span class="dtls-val">amit</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Last Name:</span><span class="dtls-val">jadhav</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Mobile Number:</span><span class="dtls-val">9892687807</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Alternate Mobile Number:</span><span class="dtls-val">fsadfsaf</span></div>
+
+            <div class="col-md-3 mb-2"><span class="label">Email ID:</span><span class="dtls-val">bapu44@gmail.com</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+        </div>
+
+
+    <div class="section-title">Product Information</div>
+
+        <div class="row mb-2" id="product_create_quotations">
+            <div class="col-md-3 mb-2"><span class="label">Product Type</span><span class="dtls-val">Laptop</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Brand:</span><span class="dtls-val">Asus</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Model:</span><span class="dtls-val">Asus Zenbook UX430UQ-GV019T Laptop</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Model Number:</span><span class="dtls-val">12</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Colour of the product:</span><span class="dtls-val">Green</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Product Configuration</span><span class="dtls-val">Ram HD</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Password/Passcode/Pattern Lock</span><span class="dtls-val">1234</span></div>
+            <div class="col-md-3 mb-2"><span class="label">SI No. 1</span><span class="dtls-val">454</span></div>
+            <div class="col-md-3 mb-2"><span class="label">SI No. 2</span><span class="dtls-val">ddd</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Product Status</span><span class="dtls-val">WARRANTY</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Warranty Reference</span><span class="dtls-val">ffsd</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Problem reported by the customer</span><span class="dtls-val">fafa</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Condition of the product</span><span class="dtls-val">fas</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Estimated Cost (Rs.)</span><span class="dtls-val">110</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Advance Paid (Rs.)</span><span class="dtls-val">11</span></div>
+            <div class="col-md-3 mb-2"><span class="label">Received Items:</span><span class="dtls-val">test</span></div>
+         </div>
+
+
+
+    <div class="section-title">Quotation Information (Rs.)</div>
+    
+        <div class="fw-bold mt-4 mb-2">Component Charges</div>
+        <div class="table-responsive">
+            <table class="table table-bordered custom-table">
+                <thead>
+                    <tr class="text-center">
+                        <th>Description</th>
+                        <th>Warranty</th>
+                        <th>HSN Code</th>
+                        <th>Unit Quantity</th>
+                        <th>Rate</th>
+                        <th>Discount per Unit Quantity (Rs.)</th>
+                        <th>Sub Total</th>
+                        <th>Select Tax Class</th>
+                        <th>Tax(%)</th>
+                        <th>Tax Amount (Rs.)</th>
+                        <th>Total (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="quotations_models_create">
+                   
+                
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="row mt-0">
+            
+            <div class="col-md-12 col-12 text-end">
+                <!-- <p class="grand-total" id="grand_total_models">Grand Total: 1778.2</p> -->
+                <p class="grand-total" id="grand_total_models"></p>
+            
+            </div>
+        </div>
+    
+    
+
+        <div class="mt-1">
+            <button class="btn form-btn" id="confirm_create_quotation">CONFIRM</button>
+            <button class="btn form-btn-edit" id="back_to_form_edit">EDIT</button>
+        </div>
+
+
+    </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+ <!-- end quotations -->
+
+ <script>
+
+    document.querySelectorAll('.section-header').forEach(h=>{
+        h.addEventListener('click',()=>{
+        let icon=h.querySelector('i');
+        icon.classList.toggle('fa-plus');
+        icon.classList.toggle('fa-minus');
+        });
+    });
+
+        document.addEventListener("click",function(e){
+        if(e.target.classList.contains("remove-row")){
+        e.target.closest("tr").remove();
+        calculateComponentTableTotal();
+        calculateGrandTotal();
+        }
+    });
+
+
+    function addManualRow(){
+        const tbody = document.querySelector("#componentTable tbody");
+        const rowCount = tbody.children.length;
+        const serialNumber = rowCount + 1;
+        
+        tbody.insertAdjacentHTML("beforeend", `
+        <tr>
+           <!-- <td><input type="checkbox" class="form-check-input"></td>-->
+            <td><input class="form-control" id="component_name${serialNumber}"></td>
+        
+            <td>
+                <input type="text" 
+                    name="spare_warranty${serialNumber}" 
+                    id="warranty${serialNumber}" 
+                    class="form-control" 
+                    placeholder="Enter warranty details"
+                    value="">
+            </td>
+
+
+            <td><input class="form-control" id="hsn_code${serialNumber}"></td>
+            <td><input type="number" class="form-control qty" value="1" oninput="calculateComponent(this)" id="unit_quantity${serialNumber}"></td>
+            <td><input type="number" class="form-control rate" oninput="calculateComponent(this)" id="rate${serialNumber}"></td>
+            <td><input type="number" class="form-control discount" value="0" oninput="calculateComponent(this)" id="discount_per_unit_quantity${serialNumber}"></td>
+            <td class="subtotal text-center" id="subtotal${serialNumber}">0</td>
+            <td>
+                <select class="form-select taxSelect" onchange="calculateComponent(this)" id="select_tax${serialNumber}">
+                    <option value="0">Select</option>
+                    <option value="18">GST 18%</option>
+                    <option value="12">GST 12%</option>
+                </select>
+            </td>
+            <td class="taxPercent text-center" id="taxPercent${serialNumber}">0</td>
+            <td class="taxAmount text-center" id="taxAmount${serialNumber}">0</td>
+            <td class="rowTotal text-center fw-bold" id="rowTotal${serialNumber}">0</td>
+            <td><i class="fa fa-times remove-row"></i></td>
+        </tr>
+        `);
+    }
+
+
+
+    function calculateService(el){
+
+        let row = el.closest("tr");
+
+        let charge = parseFloat(row.querySelector(".serviceCharge").value) || 0;
+        let discount = parseFloat(row.querySelector(".serviceDiscount").value) || 0;
+        let taxPercent = parseFloat(row.querySelector(".serviceTax").value) || 0;
+
+        let subtotal = charge - discount;
+        let taxAmount = subtotal * (taxPercent/100);
+        let total = subtotal + taxAmount;
+
+        row.querySelector(".serviceSubtotal").innerText = subtotal.toFixed(2);
+        row.querySelector(".serviceTaxPercent").innerText = taxPercent;
+        row.querySelector(".serviceTaxAmount").innerText = taxAmount.toFixed(2);
+        row.querySelector(".serviceTotal").innerText = total.toFixed(2);
+
+        calculateGrandTotal();
+    }
+
+
+    function calculateComponent(el){
+    let row = el.closest("tr");
+
+    let qty = parseFloat(row.querySelector(".qty").value) || 0;
+    let rate = parseFloat(row.querySelector(".rate").value) || 0;
+    let discount = parseFloat(row.querySelector(".discount").value) || 0;
+    let taxPercent = parseFloat(row.querySelector(".taxSelect").value) || 0;
+
+    let subtotal = (qty * rate) - discount;
+    let taxAmount = subtotal * (taxPercent/100);
+    let total = subtotal + taxAmount;
+
+    row.querySelector(".subtotal").innerText = subtotal.toFixed(2);
+    row.querySelector(".taxPercent").innerText = taxPercent;
+    row.querySelector(".taxAmount").innerText = taxAmount.toFixed(2);
+    row.querySelector(".rowTotal").innerText = total.toFixed(2);
+
+    calculateComponentTableTotal();
+    calculateGrandTotal();
+    }
+
+    function calculateComponentTableTotal(){
+
+        let subTotalSum = 0;
+        let taxSum = 0;
+        let grandSum = 0;
+
+        document.querySelectorAll("#componentTable tbody tr").forEach(row=>{
+            subTotalSum += parseFloat(row.querySelector(".subtotal")?.innerText) || 0;
+            taxSum += parseFloat(row.querySelector(".taxAmount")?.innerText) || 0;
+            grandSum += parseFloat(row.querySelector(".rowTotal")?.innerText) || 0;
+        });
+
+        document.getElementById("componentSubTotalTotal").innerText = subTotalSum.toFixed(2);
+        document.getElementById("componentTaxTotal").innerText = taxSum.toFixed(2);
+        document.getElementById("componentGrandTotal").innerText = grandSum.toFixed(2);
+    }
+
+    // function calculateGrandTotal(){
+    //     let total = 0;
+
+    //     document.querySelectorAll(".serviceTotal").forEach(el=>{
+    //     total += parseFloat(el.innerText) || 0;
+    //     });
+
+    //     document.querySelectorAll(".rowTotal").forEach(el=>{
+    //     total += parseFloat(el.innerText) || 0;
+    //     });
+
+    //     document.getElementById("grandTotal").innerText = total.toFixed(2);
+    // }
+
+    function calculateGrandTotal(){
+        let total = 0;
+
+        document.querySelectorAll(".serviceTotal").forEach(el => {
+            total += parseFloat(el.innerText) || 0;
+        });
+
+        document.querySelectorAll(".rowTotal").forEach(el => {
+            total += parseFloat(el.innerText) || 0;
+        });
+
+        const grandTotalValue = total.toFixed(2);
+        
+        // Populate existing grandTotal element
+        const grandTotalEl = document.getElementById("grandTotal");
+        if (grandTotalEl) {
+            grandTotalEl.innerText = grandTotalValue;
+        }
+        
+        // Populate new grand_total_models element
+        const grandTotalModelsEl = document.getElementById("grand_total_models");
+        if (grandTotalModelsEl) {
+            grandTotalModelsEl.innerText = `Grand Total: ${grandTotalValue}`;
+        }
+}
+
+
+
+    let activeToast = null;
+    function showToast(message, type = 'info') {
+        if (activeToast && activeToast.parentNode) {
+            activeToast.style.transform = 'translateX(120%)';
+            setTimeout(() => {
+                if (activeToast && activeToast.parentNode) {
+                    document.body.removeChild(activeToast);
+                    activeToast = null;
+                }
+            }, 300);
+        }
+        
+        const toast = document.createElement('div');
+        toast.className = 'simple-toast';
+        toast.textContent = message; 
+        const styles = {
+            'error': {
+                backgroundColor: '#f44336',
+                color: 'white'
+            },
+            'success': {
+                backgroundColor: '#4CAF50',
+                color: 'white'
+            },
+            'warning': {
+                backgroundColor: '#ff9800',
+                color: 'white'
+            },
+            'info': {
+                backgroundColor: '#2196F3',
+                color: 'white'
+            }
+        };
+            
+        const typeStyles = styles[type] || styles.info;
+        Object.assign(toast.style, typeStyles);
+        
+        Object.assign(toast.style, {
+            position: 'fixed',
+            top: '20px',
+            right: '20px',
+            padding: '12px 20px',
+            borderRadius: '4px',
+            boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+            zIndex: '9999',
+            maxWidth: '300px',
+            fontSize: '14px',
+            fontWeight: '500',
+            transition: 'all 0.3s ease',
+            transform: 'translateX(120%)'
+        });
+        
+        document.body.appendChild(toast);
+        activeToast = toast;
+        
+        requestAnimationFrame(() => {
+            toast.style.transform = 'translateX(0)';
+        });
+        
+        setTimeout(() => {
+            if (toast && toast.parentNode) {
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => {
+                    if (toast && toast.parentNode) {
+                        document.body.removeChild(toast);
+                        if (activeToast === toast) {
+                            activeToast = null;
+                        }
+                    }
+                }, 300);
+            }
+        }, 3000);
+    }
+
+
+
+    function submitQuotation() {
+        const submitBtn = document.getElementById('quotation_submit_btn');
+
+        if (submitBtn.disabled) {
+            return;
+        }
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobsheetId = urlParams.get('job_sheet_id');
+        
+        if (!jobsheetId) {
+            showToast('Job sheet ID is missing in URL', 'error');
+            return;
+        }
+    
+        const validUntil = document.getElementById('valid_until')?.value;
+    
+        const componentCharges = [];
+        const componentRows = document.querySelectorAll("#componentTable tbody tr"); 
+        componentRows.forEach((row, index) => {
+            const componentName = row.querySelector('input[id^="component_name"]')?.value || '';
+            if (componentName) {
+                const warranty = row.querySelector('input[id^="warranty"]')?.value || '';
+                const hsnCode = row.querySelector('input[id^="hsn_code"]')?.value || '';
+                const unitQuantity = parseFloat(row.querySelector('.qty')?.value) || 1;
+                const rate = parseFloat(row.querySelector('.rate')?.value) || 0;
+                const discountPerUnit = parseFloat(row.querySelector('.discount')?.value) || 0;
+                const subtotal = parseFloat(row.querySelector('.subtotal')?.innerText) || 0;
+                const taxSelect = row.querySelector('.taxSelect');
+                const taxPercentage = parseFloat(taxSelect?.value) || 0;
+                const taxAmount = parseFloat(row.querySelector('.taxAmount')?.innerText) || 0;
+                const total = parseFloat(row.querySelector('.rowTotal')?.innerText) || 0;
+                
+                componentCharges.push({
+                    name: componentName,
+                    warranty: warranty,
+                    hsn_code: hsnCode,
+                    unit_quantity: unitQuantity,
+                    rate: rate,
+                    discount_per_unit: discountPerUnit,
+                    sub_total: subtotal,
+                    tax_name: taxPercentage > 0 ? 'GST' : null,
+                    tax_percentage: taxPercentage,
+                    tax_amount: taxAmount,
+                    total: total,
+                    rate_including_tax: false
+                });
+            }
+        });
+        
+        if (componentCharges.length === 0) {
+            showToast('Please add at least one component charge', 'warning');
+            return;
+        }
+    
+        const requestData = {
+            jobsheet_id: parseInt(jobsheetId),
+            valid_until: validUntil,
+            component_charges: componentCharges
+        };
+        
+        console.log('Submitting quotation:', requestData);
+        
+        const csrftoken = getCookie('csrftoken');
+        
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Submitting...';
+        submitBtn.disabled = true;
+        
+        fetch('https://crm.klickitsolutions.in/create_quotation_api', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken
+            },
+            body: JSON.stringify(requestData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                showToast('Quotation created successfully!', 'success');
+                console.log('Quotation data:', data.data);
+                
+                const quotationId = data.data.quotation.id;
+                
+                setTimeout(() => {
+                    window.location.href = `https://crm.klickitsolutions.in/create-quotation-confirm?quotation_id=${quotationId}&job_sheet_id=${jobsheetId}`;
+                }, 1500); 
+                
+            } else {
+                showToast('Error: ' + data.message, 'error');
+                console.error('Error details:', data.errors);
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('An error occurred while submitting the quotation', 'error');
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+        });
+
+    }
+
+
+
+    // document.getElementById('quotation_submit_btn').addEventListener('click', function(e) {
+    //     e.preventDefault();
+    //     submitQuotation();
+    // });
+  
+
+
+
+    // document.getElementById('quotation_submit_btn').addEventListener('click', function(e) {
+    //     e.preventDefault();
+        
+    //     const componentRows = document.querySelectorAll("#componentTable tbody tr");
+    //     let validRowsCount = 0;
+        
+    //     componentRows.forEach((row) => {
+    //         const componentName = row.querySelector('input[id^="component_name"]')?.value || '';
+    //         const qty = parseFloat(row.querySelector('.qty')?.value) || 0;
+    //         const rate = parseFloat(row.querySelector('.rate')?.value) || 0;
+            
+    //         if (componentName && componentName.trim() !== '' && (qty > 0 || rate > 0)) {
+    //             validRowsCount++;
+    //         }
+    //     });
+
+    //     if (validRowsCount === 0) {
+    //         showToast('Please add at least one component with valid quantity or rate before submitting', 'warning');
+    //         return;
+    //     }
+        
+    //     var createQuotationsHidden = document.getElementById('create_quotations_hidden');
+    //     if (createQuotationsHidden) {
+    //         createQuotationsHidden.style.display = 'none';
+    //     }
+        
+    //     var modal = document.getElementById('confirm_model_popups');
+    //     if (modal) {
+    //         modal.style.display = 'block'; 
+    //     }
+
+    // });
+
+        document.getElementById('quotation_submit_btn').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            $("#quotations_models_create").empty();
+        
+            const componentRows = document.querySelectorAll("#componentTable tbody tr");
+            let validRowsCount = 0;
+            let componentDataArray = [];
+            
+            componentRows.forEach((row) => {
+                const componentName = row.querySelector('input[id^="component_name"]')?.value || '';
+                const qty = parseFloat(row.querySelector('.qty')?.value) || 0;
+                const rate = parseFloat(row.querySelector('.rate')?.value) || 0;
+                
+                if (componentName && componentName.trim() !== '' && (qty > 0 || rate > 0)) {
+                    validRowsCount++;
+                    
+                    const warranty = row.querySelector('input[id^="warranty"]')?.value || '';
+                    const hsnCode = row.querySelector('input[id^="hsn_code"]')?.value || '';
+                    const discount = parseFloat(row.querySelector('.discount')?.value) || 0;
+                    const subtotal = parseFloat(row.querySelector('.subtotal')?.innerText) || 0;
+                    const taxSelect = row.querySelector('.taxSelect');
+                    const taxPercentage = parseFloat(taxSelect?.value) || 0;
+                    const taxAmount = parseFloat(row.querySelector('.taxAmount')?.innerText) || 0;
+                    const total = parseFloat(row.querySelector('.rowTotal')?.innerText) || 0;
+                    
+                    componentDataArray.push({
+                        name: componentName,
+                        qty: qty,
+                        rate: rate,
+                        warranty: warranty,
+                        hsn_code: hsnCode,
+                        discount: discount,
+                        subtotal: subtotal,
+                        tax_percentage: taxPercentage,
+                        tax_amount: taxAmount,
+                        total: total
+                    });
+                }
+            });
+
+        if (validRowsCount === 0) {
+            showToast('Please add at least one component with valid quantity or rate before submitting', 'warning');
+            return;
+        }
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobsheetId = urlParams.get('job_sheet_id');
+        const validUntil = document.getElementById('valid_until')?.value || '';
+
+        componentDataArray.forEach((component, index) => {
+            $("#quotations_models_create").append(`
+                <tr id="quotation_populate_data_${Date.now()}_${index}">
+                    <td>${escapeHtml(component.name)}</td>
+                    <td>${component.warranty || '-'}</td>
+                    <td>${component.hsn_code || '-'}</td>
+                    <td>${component.qty}</td>
+                    <td>${component.rate.toFixed(2)}</td>
+                    <td>${component.discount.toFixed(2)}</td>
+                    <td>${component.subtotal.toFixed(2)}</td>
+                    <td>GST ${component.tax_percentage}%</td>
+                    <td>${component.tax_percentage}%</td>
+                    <td>${component.tax_amount.toFixed(2)}</td>
+                    <td>${component.total.toFixed(2)}</td>
+                </tr>
+                `);
+            });
+
+            var createQuotationsHidden = document.getElementById('create_quotations_hidden');
+            if (createQuotationsHidden) {
+                createQuotationsHidden.style.display = 'none';
+            }
+
+            var modal = document.getElementById('confirm_model_popups');
+            if (modal) {
+                modal.style.display = 'block'; 
+            }
+
+    });
+
+
+
+        document.getElementById('confirm_create_quotation').addEventListener('click', function(e) {
+            e.preventDefault();
+            submitQuotation();
+        });
+
+
+
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+
+
+    var editBtn = document.getElementById('back_to_form_edit');
+    if (editBtn) {
+        editBtn.addEventListener('click', function() {
+            var createQuotationsHidden = document.getElementById('create_quotations_hidden');
+            if (createQuotationsHidden) {
+                createQuotationsHidden.style.display = 'block';
+            }
+            
+            var modal = document.getElementById('confirm_model_popups');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        });
+    }
+
+
+
+
+    
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+
+
+
+    window.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const branchId = sessionStorage.getItem('selected_branch_id');
+        const jobSheetId = urlParams.get('job_sheet_id');
+
+        if (jobSheetId && branchId) {
+            console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+            
+            fetch(`https://crm.klickitsolutions.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    console.log('Full Response Data:', data);
+                
+                const jobSheetStatus = data.job_sheet?.status;
+                
+                const initialCheckSection = document.querySelector('.section-header[data-bs-target="#initial"]')?.closest('.section-header')?.parentElement;
+                    
+                    if (initialCheckSection) {
+                        if (jobSheetStatus === 'OPEN') {
+                            initialCheckSection.style.display = 'none';
+                        } else {
+                            initialCheckSection.style.display = 'block';
+                        }
+                    }
+                    
+                } else {
+                    console.log('API Response Status: failed');
+                    console.log('Error Message:', data.message || 'Unknown error');
+                    console.log('Full Error Response:', data);
+                }
+                })
+        .catch(error => {
+            console.error('Fetch Error:', error);
+        });
+
+        } else {
+            console.log('Missing parameters:', {
+                jobSheetId: jobSheetId || 'missing',
+                branchId: branchId || 'missing'
+            });
+        }
+    });
+
+
+
+    window.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const branchId = sessionStorage.getItem('selected_branch_id');
+        const jobSheetId = urlParams.get('job_sheet_id');
+
+        if (jobSheetId && branchId) {
+            console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+            
+            fetch(`https://crm.klickitsolutions.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    console.log(data);
+                    populateAllSections(data);
+                }
+            })
+            .catch(error => console.error('Error fetching data:', error));
+        }
+    });
+
+    function populateAllSections(data) {
+        populateServiceSection(data.job_sheet);
+        
+        populateCustomerSection(data.customer);
+        
+        populateProductSection(data.product);
+    }
+
+    // function populateServiceSection(jobSheet) {
+    //     const jobSheetNumberEl = document.querySelector('#service .despvalue');
+    //     if (jobSheetNumberEl) {
+    //         jobSheetNumberEl.textContent = jobSheet.number || '-';
+    //     }
+        
+    //     if (jobSheet.created_date) {
+    //         const dateObj = new Date(jobSheet.created_date);
+            
+    //         const formattedDate = dateObj.toLocaleDateString('en-GB', {
+    //             day: '2-digit',
+    //             month: 'short',
+    //             year: 'numeric'
+    //         }).replace(/ /g, '-');
+            
+    //         const formattedTime = dateObj.toLocaleTimeString('en-US', {
+    //             hour: '2-digit',
+    //             minute: '2-digit',
+    //             hour12: true
+    //         });
+            
+    //         const despValues = document.querySelectorAll('#service .despvalue');
+    //         if (despValues.length >= 3) {
+    //             despValues[1].textContent = formattedDate; 
+    //             despValues[2].textContent = formattedTime; 
+    //         }
+    //     }
+    // }
+
+    function populateServiceSection(jobSheet) {
+        const jobSheetNumberEl = document.querySelector('#service .despvalue');
+        if (jobSheetNumberEl) {
+            jobSheetNumberEl.textContent = jobSheet.number || '-';
+        }
+        
+        if (jobSheet.created_date) {
+            const dateObj = new Date(jobSheet.created_date);
+        
+            const formattedDate = dateObj.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).replace(/ /g, '-');
+            
+            const formattedTime = dateObj.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            const despValues = document.querySelectorAll('#service .despvalue');
+            if (despValues.length >= 3) {
+                despValues[1].textContent = formattedDate; 
+                despValues[2].textContent = formattedTime; 
+            }
+            
+            const createdDateEl = document.getElementById('jobsheet_create_date');
+            const createdTimeEl = document.getElementById('jobsheet_create_time');
+            const jobsheetNumEl = document.getElementById('jobsheet_num');
+            
+            if (jobsheetNumEl) {
+                jobsheetNumEl.textContent = jobSheet.number || '-';
+            }
+            if (createdDateEl) {
+                createdDateEl.textContent = formattedDate;
+            }
+            if (createdTimeEl) {
+                createdTimeEl.textContent = formattedTime;
+            }
+        }
+    }
+
+
+
+    // function populateCustomerSection(customer) {
+    //     const nameParts = (customer.name || '-').split(' ');
+    //     const firstName = nameParts[0] || '-';
+    //     const lastName = nameParts.slice(1).join(' ') || '-';
+        
+    //     const customerHeaderSpan = document.querySelector('[data-bs-target="#customer"] .float-end');
+    //     if (customerHeaderSpan) {
+    //         customerHeaderSpan.textContent = `( ${customer.name || '-'}, ${customer.mobile || '-'}, ${customer.email || '-'} )`;
+    //     }
+        
+    //     const despValues = document.querySelectorAll('#customer .despvalue');
+        
+    //     const fieldMappings = [
+    //         { index: 0, value: firstName },                          
+    //         { index: 1, value: lastName },                          
+    //         { index: 2, value: customer.mobile || '-' },             
+    //         { index: 3, value: customer.alternate_mobile_no || '-' }, 
+    //         { index: 4, value: customer.email || '-' },             
+    //         { index: 5, value: customer.address || '-' },           
+    //         { index: 6, value: customer.address2 || '-' }           
+    //     ];
+        
+    //     fieldMappings.forEach(mapping => {
+    //         if (despValues[mapping.index]) {
+    //             despValues[mapping.index].textContent = mapping.value;
+    //         }
+    //     });
+    // }
+
+    function populateCustomerSection(customer) {
+
+        const nameParts = (customer.name || '-').split(' ');
+        const firstName = nameParts[0] || '-';
+        const lastName = nameParts.slice(1).join(' ') || '-';
+        
+
+        const customerHeaderSpan = document.querySelector('[data-bs-target="#customer"] .float-end');
+        if (customerHeaderSpan) {
+            customerHeaderSpan.textContent = `( ${customer.name || '-'}, ${customer.mobile || '-'}, ${customer.email || '-'} )`;
+        }
+        
+        const despValues = document.querySelectorAll('#customer .despvalue');
+        
+        const fieldMappings = [
+            { index: 0, value: firstName },                          
+            { index: 1, value: lastName },                          
+            { index: 2, value: customer.mobile || '-' },             
+            { index: 3, value: customer.alternate_mobile_no || '-' }, 
+            { index: 4, value: customer.email || '-' },             
+            { index: 5, value: customer.address || '-' },           
+            { index: 6, value: customer.address2 || '-' }           
+        ];
+    
+        fieldMappings.forEach(mapping => {
+            if (despValues[mapping.index]) {
+                despValues[mapping.index].textContent = mapping.value;
+            }
+        });
+        
+        const customerInfoDiv = document.getElementById('customer_create_quotations');
+        if (customerInfoDiv) {
+            const dtlsVals = customerInfoDiv.querySelectorAll('.dtls-val');
+            
+            const newFieldMappings = [
+                { index: 0, value: firstName },                          
+                { index: 1, value: lastName },                          
+                { index: 2, value: customer.mobile || '-' },             
+                { index: 3, value: customer.alternate_mobile_no || '-' }, 
+                { index: 4, value: customer.email || '-' },             
+                { index: 5, value: customer.address || '-' },           
+                { index: 6, value: customer.address2 || '-' }           
+            ];
+            
+            newFieldMappings.forEach(mapping => {
+                if (dtlsVals[mapping.index]) {
+                    dtlsVals[mapping.index].textContent = mapping.value;
+                }
+            });
+        }
+    }
+
+
+    const getProductStatus = (status) => {
+            if (status === 'nonwarranty') return 'NON_WARRANTY';
+            if (status === 'warranty') return 'WARRANTY';
+            return status || ''; 
+        };
+
+    // function populateProductSection(product) {
+
+    //     console.log(product,'deepaksahani')
+    //     const productHeaderSpan = document.querySelector('[data-bs-target="#product"] .float-end');
+    //     if (productHeaderSpan) {
+    //         productHeaderSpan.textContent = `( ${product.type || '-'}, ${product.brand || '-'}, ${product.serial || '-'} )`;
+    //     }
+
+    //     const imageUrls = [];
+
+    //     if (Array.isArray(product.images)) {
+    //         product.images.forEach(imageObj => {
+    //             if (imageObj.images && Array.isArray(imageObj.images)) {
+    //                 imageUrls.push(...imageObj.images);
+    //             }
+    //         });
+    //     }
+
+    //     imageUrls.forEach((url, index) => {
+    //         console.log(`Image ${index + 1}: ${url}`);
+    //     });
+        
+
+    //     console.log('Images:', imageUrls);
+        
+    //     const despValues = document.querySelectorAll('#product .despvalue');
+        
+
+    //     const problemsText = (() => {
+    //         if (!product.problems) return '-';
+    //         if (Array.isArray(product.problems)) return product.problems.join(', ');
+    //         return String(product.problems);
+    //     })();
+    
+    //     const fieldMappings = [
+    //         { index: 0, value: product.type || '-' },                 
+    //         { index: 1, value: product.brand || '-' },                
+    //         { index: 2, value: product.model || '-' },             
+    //         { index: 3, value: product.model_number || '-' },         
+    //         { index: 4, value: product.color || '-' },               
+    //         { index: 5, value: product.configuration || '-' },        
+    //         { index: 6, value: product.password_lock_pattern || '-' }, 
+    //         { index: 7, value: product.serial || '-' },            
+    //         { index: 8, value: product.serial_2 || '-' },            
+    //         { index: 9, value: getProductStatus(product.product_status) || '-' },   
+    //         { index: 10, value: problemsText },                       
+    //         { index: 11, value: product.product_condition || '-' },  
+    //         { index: 12, value: product.created_by_name || '-' },     
+    //         { index: 13, value: product.estimated_cost || '0' },      
+    //         { index: 14, value: product.advance_paid || '0' },       
+    //         { index: 15, value: product.items || '-' }                
+    //     ];
+        
+    //     fieldMappings.forEach(mapping => {
+    //         if (despValues[mapping.index]) {
+    //             despValues[mapping.index].textContent = mapping.value;
+    //         }
+    //     });
+    // }
+
+    function populateProductSection(product) {
+
+        console.log(product,'deepaksahani')
+        const productHeaderSpan = document.querySelector('[data-bs-target="#product"] .float-end');
+        if (productHeaderSpan) {
+            productHeaderSpan.textContent = `( ${product.type || '-'}, ${product.brand || '-'}, ${product.serial || '-'} )`;
+        }
+
+        const imageUrls = [];
+
+        if (Array.isArray(product.images)) {
+            product.images.forEach(imageObj => {
+                if (imageObj.images && Array.isArray(imageObj.images)) {
+                    imageUrls.push(...imageObj.images);
+                }
+            });
+        }
+
+        imageUrls.forEach((url, index) => {
+            console.log(`Image ${index + 1}: ${url}`);
+        });
+        
+        console.log('Images:', imageUrls);
+        
+        const despValues = document.querySelectorAll('#product .despvalue');
+        
+        const problemsText = (() => {
+            if (!product.problems) return '-';
+            if (Array.isArray(product.problems)) return product.problems.join(', ');
+            return String(product.problems);
+        })();
+    
+        const fieldMappings = [
+            { index: 0, value: product.type || '-' },                 
+            { index: 1, value: product.brand || '-' },                
+            { index: 2, value: product.model || '-' },             
+            { index: 3, value: product.model_number || '-' },         
+            { index: 4, value: product.color || '-' },               
+            { index: 5, value: product.configuration || '-' },        
+            { index: 6, value: product.password_lock_pattern || '-' }, 
+            { index: 7, value: product.serial || '-' },            
+            { index: 8, value: product.serial_2 || '-' },            
+            { index: 9, value: getProductStatus(product.product_status) || '-' },   
+            { index: 10, value: problemsText },                       
+            { index: 11, value: product.product_condition || '-' },  
+            { index: 12, value: product.created_by_name || '-' },     
+            { index: 13, value: product.estimated_cost || '0' },      
+            { index: 14, value: product.advance_paid || '0' },       
+            { index: 15, value: product.items || '-' }                
+        ];
+    
+        fieldMappings.forEach(mapping => {
+            if (despValues[mapping.index]) {
+                despValues[mapping.index].textContent = mapping.value;
+            }
+        });
+    
+        const productEditDiv = document.getElementById('product_create_quotations');
+        if (productEditDiv) {
+            const dtlsVals = productEditDiv.querySelectorAll('.dtls-val');
+        
+            const newFieldMappings = [
+                { index: 0, value: product.type || '-' },                 
+                { index: 1, value: product.brand || '-' },                
+                { index: 2, value: product.model || '-' },             
+                { index: 3, value: product.model_number || '-' },         
+                { index: 4, value: product.color || '-' },               
+                { index: 5, value: product.configuration || '-' },        
+                { index: 6, value: product.password_lock_pattern || '-' }, 
+                { index: 7, value: product.serial || '-' },            
+                { index: 8, value: product.serial_2 || '-' },            
+                { index: 9, value: getProductStatus(product.product_status) || '-' },   
+                { index: 10, value: problemsText },                       
+                { index: 11, value: product.product_condition || '-' },  
+                { index: 12, value: product.created_by_name || '-' },     
+                { index: 13, value: product.estimated_cost || '0' },      
+                { index: 14, value: product.advance_paid || '0' },       
+                { index: 15, value: product.items || '-' }                
+            ];
+            
+            newFieldMappings.forEach(mapping => {
+                if (dtlsVals[mapping.index]) {
+                    dtlsVals[mapping.index].textContent = mapping.value;
+                }
+            });
+        }
+    }
+
+
+    function formatDate(dateString) {
+        if (!dateString) return '-';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        }).replace(/ /g, '-');
+    }
+
+
+    function formatTime(dateString) {
+        if (!dateString) return '-';
+        const date = new Date(dateString);
+        return date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        });
+    }
+
+
+    $("#back_to_home_jobsheet").on('click',function(){
+        window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`;
+    });
+
+
+
+    
+
+
+</script>
+
+ 
+
+
+
+{% endblock content %}

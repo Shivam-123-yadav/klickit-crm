@@ -1,0 +1,851 @@
+{% extends "base.html" %} {% block content %}
+{% load static %}
+<div class="main-content quotation-confirm">
+
+
+    <div class="d-flex justify-content-between mb-2 no-print">
+      <button id="home_page" class="home-btn">
+          <i class="fa fa-arrow-left"></i> Back
+      </button>
+      <div>
+
+          {% if request.user.profile and request.user.profile.role|lower == 'branch admin' %}
+          
+              <button id="edit_quotation_jobsheet" class="ltgreen-btn" style="display: inline-block">
+                  <i class="fas fa-edit"></i> Edit
+              </button>
+
+            {% else %}
+
+            {% endif %}
+          
+          <button onclick="window.print()" id="" class="ltgreen-btn">
+              <i class="fas fa-print"></i> Print
+          </button>
+
+          <button id="" class="ltgreen-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#sendmailModal">
+              <i class="fas fa-share-square"></i> Send E-Mail
+          </button>
+
+          {% if quotation_status != "APPROVED" and quotation_status != "REJECTED" %}
+          <button id="" class="ltgreen-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#approveModal">
+              <i class="fa fa-check"></i> Approve
+          </button>
+
+          <button id="" class="red-btn" style="display: inline-block" data-bs-toggle="modal" data-bs-target="#cancelModal">
+              <i class="fa fa-times"></i> Cancel
+          </button>
+          {% endif %}
+      </div>
+  </div>
+
+  <!-- ================= SEND MAIL MODAL Start ================= -->
+
+      <div class="modal fade" id="sendmailModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Send Quotation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p>Are you sure you want to send the Quotation? </p>
+                </div>
+                
+  
+
+                  <div class="col-md-12">
+                    <label class="form-label">Remarks</label>
+                  <textarea id="remark_send_email" name="remark_area" class="form-control"></textarea>
+                </div>
+  
+                 
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success" id="send_email_quotations">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= SEND MAIL MODAL End ================= -->
+
+
+<!-- ================= Approval MODAL Start ================= -->
+
+      <div class="modal fade" id="approveModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Approve Quotation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p>Are you sure you want to approve the Quotation? </p>
+                </div>
+                
+  
+
+                  <div class="col-md-12">
+                    <label class="form-label">Remarks</label>
+                  <textarea id="remark_quotations" name="remark_area" class="form-control"></textarea>
+                </div>
+  
+                 
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success" id="approve_quotations">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= Approval MODAL End ================= -->
+
+<!-- ================= Cancel MODAL Start ================= -->
+
+      <div class="modal fade" id="cancelModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Cancel Quotation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <p>Are you sure you want to cancel the Quotation? </p>
+                </div>
+                
+  
+
+                  <div class="col-md-12">
+                    <label class="form-label">Remarks</label>
+                  <textarea id="" name="remark_area" class="form-control"></textarea>
+                </div>
+  
+                 
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="button" class="btn btn-success">Yes</button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+<!-- ================= Cancel MODAL End ================= -->
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+      <div class="row">
+        <div class="col-md-12"><div class="quhead">Quotation</div></div>
+        <div class="col-md-8 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo"></div>
+        
+        <div class="col-md-4 col-sm-6 col-6">
+          <div class="branchname">klick</div>
+          <div id="branch_address">Andheri Mumbai</div>
+
+          <div> Ph: <span id="branch_mobile_number">9892687807</span> | Email: <span id="branch_email_address"> deepak@klickit.co.in</span></div>
+        </div>
+      </div>
+
+      <div class="border-blue p-0"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row">
+        <div class="col-md-8 col-sm-6 col-6">
+          <div class="customer_information" style="">Customer Information</div>
+          <div id="user_name">Mr. Bapu sonar</div>
+          <div id="address">virar thane</div>
+          <div>Ph:<span id="mobile_number"> 9892687807</span></div>
+          <div>Email:<span id="email_address"> bapu44@gmail.com</span></div>
+        </div>
+        <div class="col-md-4 col-sm-6 col-6">
+          <div class="quotation_number" style="">Quotation Number:<span id="quotation_number">3Q13572</span></div>
+          <div> Quotation Date: <span id="quotation_date"> 17-Feb-2026</span></div>
+          <div> Job Sheet Number: <span id="job_sheet_number">202320016944</span></div>
+          <div>Status: <span id="quotation_status"> CREATED</span></div>
+          
+        </div>
+      </div>
+<div class="border-blue p-0"></div>
+      <div class="border-blue" id="billing_hidden_two"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sl No</th>
+              <th>Model No</th>
+              <th>Brand</th>
+               
+              <th>Product Status</th>
+              
+            </tr>
+          </thead>
+          <tbody id="products_details">
+            <tr>
+              <td>Laptop</td>
+              <td>fafa454sfd</td>
+              <td>Asus</td>
+               
+              <td>NON_WARRANTY</td>
+              
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    
+
+      <div class="border-blue" id="billing_hidden_one"></div>
+
+
+
+      <!-- Billing Information -->
+<div id="billing_hidden">
+<div class="" style="font-weight: bold;">Billing Information</div>
+  <div class="table-responsive tablecomp">
+  <table class="table open-lists table-bordered">
+      <thead>
+        <tr>
+          <th>Service Name </th>
+          <th>SAC No.</th>
+          <th>Charges</th>
+          <th>Discount  </th>
+          <th>Sub Total</th>
+          <th>Tax </th>
+          <th>Tax Amount</th>  
+          <th>Total</th>
+        </tr>
+      </thead>
+
+        <tbody id="billing_service_charges">
+          <tr>
+            <td>cleaning</td>
+            <td></td>
+            <td>1400</td>
+            <td></td>
+            <td>k</td>
+            <td>1</td>
+            
+            <td>2850</td>
+            <td>1</td>
+        
+          </tr>
+        
+        </tbody>
+      </table>
+
+    
+  </div>
+</div>
+
+
+ <!-- <div class="border-blue"></div>
+  <div class="section-title">Terms & Conditions</div> -->
+ <div class="border-blue graymedia-blue"></div>
+
+<!-- Components -->
+<div class="" style="font-weight: bold;">Components</div>
+<div class="table-responsive tablecomp">
+<table class="table open-lists table-bordered">
+  <thead>
+    <tr>
+      <th>Variant Name</th>
+      <!-- <th>Variant code</th> -->
+      <th>Warranty</th>
+      <!-- <th>Batch Name</th> -->
+      <th>HSN Code</th>
+      <th>Invoiced Quantity</th>
+      <th>Unit Price</th>
+      <th>Discount per Unit Quantity(Rs.)</th>
+      <th>Sub Total</th>
+      <th>Tax</th>
+      
+      <th>Tax Amount</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody id="component_service_charges">
+    <tr>
+      <td>Panal Fabrication</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>2850</td>
+      <td></td>
+      <td> 2850</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+      <tr>
+      <td>Service Charges</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>2250</td>
+      <td></td>
+      <td> 2250</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+    <tr>
+      <td>15.6 Laptop Screen</td>
+      <td></td>
+      <td>90 days</td>
+      <td></td>
+      <td></td>
+      <td>1</td>
+      
+      <td>1580</td>
+      <td></td>
+      <td> 1580</td>
+      <td>GST (18%)</td>
+      <td>513</td>
+      <td>3363</td>
+    </tr>
+  </tbody>
+</table>
+
+  
+      <div class="grandtotal mt-2">
+        <div>Grand Total:</div>
+        <div>300</div>
+      </div>
+      </div>
+
+ <div class="border-blue graymedia-blue"></div>
+  <div class="section-title">Terms & Conditions</div>
+ <div class="border-blue"></div>
+
+
+      <!-- SIGNATURES -->
+      <div class="row mt-4">
+        <div class="col-md-6 col-sm-6 col-6">Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-6 col-sm-6 col-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+     
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+$("#home_page").on('click',function(){
+  window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+});
+
+
+
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+
+    $.ajaxSetup({
+        headers: { "X-CSRFToken": getCookie('csrftoken') }
+    });
+
+
+      function showToast(message, type = 'info') {
+          const toast = document.createElement('div');
+          toast.className = 'simple-toast';
+          toast.textContent = message; 
+          const styles = {
+              'error': {
+                  backgroundColor: '#f44336',
+                  color: 'white'
+              },
+              'success': {
+                  backgroundColor: '#4CAF50',
+                  color: 'white'
+              },
+              'warning': {
+                  backgroundColor: '#ff9800',
+                  color: 'white'
+              },
+              'info': {
+                  backgroundColor: '#04696e',
+                  color: 'white'
+              }
+          };
+                
+            const typeStyles = styles[type] || styles.info;
+            Object.assign(toast.style, typeStyles);
+            
+            Object.assign(toast.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '12px 20px',
+                borderRadius: '4px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: '9999',
+                maxWidth: '300px',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.3s ease',
+                transform: 'translateX(120%)'
+            });
+                
+            document.body.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.style.transform = 'translateX(0)';
+            });
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+
+
+
+  // $("#send_email_quotations").on('click', function () {
+  //     const $button = $(this); 
+  //     const jobSheetId = new URLSearchParams(window.location.search).get('job_sheet_id');
+  //     const remark = $("#remark_send_email").val();
+
+  //     if (!jobSheetId) {
+  //         showToast("JobSheet ID not found");
+  //         return;
+  //     }
+
+  //     $button.prop('disabled', true);
+
+  //     $.ajax({
+  //         url: `/quotation_for_approval`,
+  //         type: "POST",
+  //         data: {
+  //             jobsheet_id: jobSheetId,
+  //             remark: remark
+  //         },
+  //         success: function(response) {
+  //                 showToast(response.message);
+             
+  //             setTimeout(function(){
+  //                 window.location.reload();
+  //             },2000);
+
+            
+  //         },
+  //         error: function(xhr) {
+  //             showToast("Error occurred");
+  //             console.log(xhr.responseText);
+
+  //             $button.prop('disabled', false);
+
+  //         },
+  //         complete: function() {
+  //             console.log('success==========')
+  //         }
+  //     });
+  // });
+
+
+  $("#send_email_quotations").on('click', function () {
+    const $button = $(this); 
+    const jobSheetId = new URLSearchParams(window.location.search).get('job_sheet_id');
+    const remark = $("#remark_send_email").val().trim(); 
+
+    if (!jobSheetId) {
+        showToast("JobSheet ID not found");
+        return;
+    }
+
+    if (!remark) {
+        showToast("Remark is required before sending for approval");
+        return;
+    }
+
+    $button.prop('disabled', true);
+
+    $.ajax({
+        url: `/quotation_for_approval`,
+        type: "POST",
+        data: {
+            jobsheet_id: jobSheetId,
+            remark: remark
+        },
+        success: function(response) {
+            showToast(response.message);
+            setTimeout(function(){
+                window.location.reload();
+            }, 2000);
+        },
+        error: function(xhr) {
+            showToast("Error occurred");
+            console.log(xhr.responseText);
+            $button.prop('disabled', false);
+        },
+        complete: function() {
+            console.log('success==========')
+        }
+    });
+});
+
+
+
+
+$("#edit_quotation_jobsheet").on('click',function(){
+
+  const quotationId = getUrlParameter('quotation_id');
+  const jobsheetId = getUrlParameter('job_sheet_id');
+  window.location.href=`https://crm.klickitsolutions.in/edit-quotation?quotation_id=${quotationId}&job_sheet_id=${jobsheetId}`
+  
+});
+
+
+
+
+
+function getUrlParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+}
+
+const quotationId = getUrlParameter('quotation_id');
+const jobsheetId = getUrlParameter('job_sheet_id');
+
+console.log('Quotation ID:', quotationId); 
+console.log('Jobsheet ID:', jobsheetId);    
+
+if (quotationId && jobsheetId) {
+    $.ajax({
+        url: 'https://crm.klickitsolutions.in/get_quotation_api',
+        method: 'GET',
+        data: {
+            quotation_id: quotationId,
+            jobsheet_id: jobsheetId
+        },
+        xhrFields: {
+            withCredentials: true  
+        },
+        success: function(response) {
+            console.log('Quotation data:', response);
+            
+            if (response.data && response.data.quotation) {
+                var quotation = response.data.quotation;
+                var jobsheet = quotation.jobsheet || {};
+                
+                $('#quotation_number').text(quotation.quotation_number || '');
+                
+                if (quotation.created_at) {
+                    var date = new Date(quotation.created_at);
+                    var options = { day: '2-digit', month: 'short', year: 'numeric' };
+                    var formattedDate = date.toLocaleDateString('en-GB', options).replace(/ /g, '-');
+                    $('#quotation_date').text(formattedDate);
+                } else {
+                    $('#quotation_date').text('');
+                }
+                
+                $('#job_sheet_number').text(jobsheet.job_sheet_number || '');
+                
+                $('#quotation_status').text(quotation.status || '');
+            }
+            
+            if (response.data && response.data.quotation && response.data.quotation.jobsheet && response.data.quotation.jobsheet.branch) {
+                var branch = response.data.quotation.jobsheet.branch;
+                
+                $('.branchname').text(branch.name || '');
+                
+                var branchAddressParts = [];
+                if (branch.address) branchAddressParts.push(branch.address);
+                if (branch.city) branchAddressParts.push(branch.city);
+                if (branch.state) branchAddressParts.push(branch.state);
+                if (branch.pincode) branchAddressParts.push(branch.pincode);
+                
+                if ($('#branch_address').length) {
+                    $('#branch_address').text(branchAddressParts.join(', ') || '');
+                } else {
+                    $('#address').text(branchAddressParts.join(', ') || '');
+                }
+                
+                var branchPhone = branch.phone || branch.mobile_number || '';
+                if ($('#branch_mobile_number').length) {
+                    $('#branch_mobile_number').text(branchPhone);
+                } else {
+                    $('#mobile_number').text(branchPhone);
+                }
+                
+                var branchEmail = branch.email || '';
+                if ($('#branch_email_address').length) {
+                    $('#branch_email_address').text(branchEmail);
+                } else {
+                    $('#branch_email_address').text(branchEmail);
+                }
+            }
+            
+            if (response.data && response.data.quotation && response.data.quotation.jobsheet && response.data.quotation.jobsheet.customer) {
+                var customer = response.data.quotation.jobsheet.customer;
+                
+                var customerName = '';
+                if (customer.surname) customerName += customer.surname + ' ';
+                if (customer.first_name) customerName += customer.first_name + ' ';
+                if (customer.last_name) customerName += customer.last_name;
+                customerName = customerName.trim() || customer.full_name || '';
+                
+                if ($('#customer_name').length) {
+                    $('#customer_name').text(customerName);
+                } else {
+                    $('#user_name').text(customerName);
+                }
+                
+                var customerAddressParts = [];
+                if (customer.address1) customerAddressParts.push(customer.address1);
+                if (customer.address2) customerAddressParts.push(customer.address2);
+                if (customer.city) customerAddressParts.push(customer.city);
+                if (customer.state) customerAddressParts.push(customer.state);
+                if (customer.pincode) customerAddressParts.push(customer.pincode);
+                
+                if ($('#customer_address').length) {
+                    $('#customer_address').text(customerAddressParts.join(', ') || '');
+                } else {
+                    $('#address').text(customerAddressParts.join(', ') || '');
+                }
+                
+                var customerPhone = customer.phone || customer.mobile_number || '';
+                if ($('#customer_mobile_number').length) {
+                    $('#customer_mobile_number').text(customerPhone);
+                } else {
+                    $('#mobile_number').text(customerPhone);
+                }
+                
+                var customerEmail = customer.email || customer.email_id || '';
+                if ($('#customer_email').length) {
+                    $('#customer_email').text(customerEmail);
+                } else {
+                    $('#email_address').text(customerEmail);
+                }
+            }
+            
+            $('#products_details').empty();
+            
+            if (response.data && response.data.quotation && response.data.quotation.jobsheet && response.data.quotation.jobsheet.product) {
+                var product = response.data.quotation.jobsheet.product;
+                
+                var warrantyStatus = product.warranty_status || product.status || '';
+                warrantyStatus = warrantyStatus.toUpperCase().replace('NONWARRANTY', 'NON_WARRANTY');
+
+                var serialNumber = product.serial_number_1 || product.serial_number_2 || product.serial_number || '';
+                var model_number = product.model_number || '';
+
+                var productRow = '<tr>' +
+                    '<td>' + (product.product_type || '') + '</td>' +
+                    '<td>' + serialNumber + '</td>' +
+                       '<td>' + model_number + '</td>' +
+                    '<td>' + (product.brand || '') + ' ' + (product.model_name || '') + '</td>' +
+                 
+                    '<td>' + warrantyStatus + '</td>' +
+                    '</tr>';
+
+                  $('#products_details').append(productRow);
+
+                } else {
+                    $('#products_details').append('<tr><td colspan="4" class="text-center">No product details found</td></tr>');
+                }
+            
+
+              $('#billing_service_charges').empty();
+              
+              var hasServiceCharges = response.data && 
+                                    response.data.service_charges && 
+                                    response.data.service_charges.length > 0;
+            
+            if (hasServiceCharges) {
+                $('.service-charges-section').show();
+                
+                response.data.service_charges.forEach(function(service) {
+                    var row = '<tr>' +
+                        '<td>' + (service.service_name || '') + '</td>' +
+                        '<td>' + (service.sac_no || '') + '</td>' +
+                        '<td>' + (service.charges || '0') + '</td>' +
+                        '<td>' + (service.discount || '0') + '</td>' +
+                        '<td>' + (service.sub_total || '0') + '</td>' +
+                        '<td>' + 'GST(' + (service.tax_percentage || '0') + '%)' + '</td>' +
+                        '<td>' + (service.tax_amount || '0') + '</td>' +
+                        '<td>' + (service.total || '0') + '</td>' +
+                        '</tr>';
+                    
+                    $('#billing_service_charges').append(row);
+                });
+            } else {
+                $('#billing_hidden').hide();
+                $('#billing_hidden_one').hide();
+                $('#billing_hidden_two').hide();
+            }
+            
+            $('#component_service_charges').empty();
+            
+            var hasComponentCharges = response.data && 
+                                     response.data.component_charges && 
+                                     response.data.component_charges.length > 0;
+            
+            if (hasComponentCharges) {
+                $('.component-charges-section').show();
+                
+                response.data.component_charges.forEach(function(component) {
+                    var componentRow = '<tr>' +
+                        '<td>' + (component.name || '') + '</td>' +
+                        '<td>' + (component.warranty || '') + '</td>' + 
+                        // '<td>' + (component.batch || '') + '</td>' +
+                        // '<td>&nbsp;</td>' + 
+                        '<td>' + (component.hsn_code || '') + '</td>' +
+                        '<td>' + (component.unit_quantity || '1') + '</td>' +
+                        '<td>' + (component.rate || '0') + '</td>' +
+                        '<td>' + (component.discount_per_unit || '0') + '</td>' +
+                        '<td>' + (component.sub_total || '0') + '</td>' +
+                        '<td>' + (component.tax_name || 'GST') + ' (' + (component.tax_percentage || '0') + '%)' + '</td>' +
+                        '<td>' + (component.tax_amount || '0') + '</td>' +
+                        '<td>' + (component.total || '0') + '</td>' +
+                        '</tr>';
+                    
+                    $('#component_service_charges').append(componentRow);
+                });
+            } else {
+                $('.component-charges-section').hide();
+            }
+            
+            if (response.data.summary && response.data.summary.grand_total) {
+                $('.grandtotal div:last-child').text(response.data.summary.grand_total);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error fetching quotation:', error);
+            if (xhr.status === 403) {
+                window.location.href = '/login/?next=' + encodeURIComponent(window.location.pathname);
+            }
+        }
+    });
+}
+
+
+
+
+
+
+$("#approve_quotations").on('click', function() {
+    var $btn = $(this);
+    
+    if ($btn.data('processing') === true || $btn.data('completed') === true) {
+        return;
+    }
+    
+    $btn.data('processing', true);
+    
+    var originalText = $btn.text();
+    $btn.text('Approving...').css('opacity', '0.7');
+    
+    var jobsheet_id = getUrlParameter('job_sheet_id');
+    var remark = $("#remark_quotations").val(); // Using the textarea from your HTML
+
+    $.ajax({
+        url: "/approve_quotation",
+        type: "POST",
+        data: { 
+            jobsheet_id: jobsheet_id, 
+            remark: remark, 
+            csrfmiddlewaretoken: '{{ csrf_token }}' 
+        },
+        success: function(response) {
+            if (response.success) {
+                $btn.data('completed', true);
+                $btn.text('Approved').css({
+                    'background-color': '#28a745',
+                    'color': 'white',
+                    'cursor': 'default',
+                    'opacity': '1'
+                });
+                showToast(response.message);
+                
+                setTimeout(function(){
+                    location.reload();
+                }, 2000);
+            } else {
+                $btn.data('processing', false);
+                $btn.text(originalText).css('opacity', '1');
+                showToast("Error: " + response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            $btn.data('processing', false);
+            $btn.text(originalText).css('opacity', '1');
+            showToast("Something went wrong: " + error);
+        }
+    });
+});
+
+
+</script>
+ 
+
+{% endblock content %}

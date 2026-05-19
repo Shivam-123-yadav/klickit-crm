@@ -1,0 +1,2197 @@
+{% extends "base.html" %}
+
+{% block content %}
+   
+
+    <div class="main-content">
+
+        <div class="whitebox">
+
+          <!-- start first phase -->
+
+
+            <div class="form-wrap opnejobsheet" id="open_phase">
+                  
+                    <div id="service" class="collapse show section-body">
+                        <div class="row">
+                            <div class="servicehead">Service</div>
+                            <div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue" id="jobSheetNumber">5J52 405</div></div>
+                            <div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue" id="jobSheetDate">12-Jan-2026</div></div>
+                            <div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue" id="jobSheetTime">02:25 PM</div></div>
+                        </div>
+                    </div>
+
+                {% if current_status == "OPEN" %}
+
+
+                  <section>
+
+      
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+                        <i class="fa fa-plus"></i> Customer Information
+                    </div>
+
+                    <div id="customer" class="collapse section-body show">
+                          
+                
+                    <div class="row mb-2">
+                      
+                      <div class="col-md-3">
+                        <label class="form-list-label">First Name<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <select class="form-select" name="customer_title" style="max-width: 80px" id="customer_title_open">
+                            <option>Select</option>
+                            <option>Mr.</option>
+                            <option>Ms.</option>
+                            <option>Mrs.</option>
+                            <option>M/S.</option>
+                          </select>
+                          <input type="text" class="form-control form-list-input" name="first_name_open" />
+                        </div>
+
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Last Name</label>
+                        <input type="text" class="form-control form-list-input" name="last_name_open"  />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Mobile Number</label>
+                        <input type="text" class="form-control form-list-input" name="mobile_number_open" />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Alternate Mobile Number</label>
+                        <input type="text" class="form-control form-list-input" name="alternate_number_open" />
+                      </div>
+
+                    </div>
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Email ID</label>
+                        <input
+                          type="email"
+                          class="form-control form-list-input"
+                          placeholder="Enter valid Email IDs only"
+                        name="email_address_open" />
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea" name="Address1_open"></textarea>
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea" name="Address2_open"></textarea>
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">GSTIN</label>
+                        <input type="text" class="form-control form-list-input" name="gstin_open" />
+                      </div>
+
+                      </div>
+              
+                    </div>
+
+
+
+
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+                        <i class="fa fa-plus"></i> Product Information
+                        
+                    </div>
+
+                    <div id="product" class="collapse section-body show">
+
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                          <label class="form-list-label">Product Type<span class="text-danger">*</span></label>
+                          <select class="form-select" name="product_types" id="product_types_open">
+                            <option>Select Product Type</option>
+                            <option>Laptop</option>
+                            <option>Desktop</option>
+                            <option>All in One</option>
+                            <option>Premium Audio</option>
+
+                          </select>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-list-label">Brand<span class="text-danger">*</span></label>
+                          <select class="form-select" name="product_brand_open">
+                            <option>Select Brand</option>
+                            <option>Acer</option>
+                            <option>Asus</option>
+                            <option>Apple</option>
+                            <option>Dell</option>
+                            <option>HP</option>
+                            <option>Lenovo</option>
+                            <option>Bose</option>
+                          </select>
+                        </div>
+
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Name</label>
+                            <input type="text" class="form-control form-list-input" name="model_name_open" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Number</label>
+                            <input type="text" class="form-control form-list-input" name="model_number_open" />
+                          </div>
+                      </div>
+
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Color of the product</label>
+                        <select class="form-select" name="color_products_open" id="color_open">
+                          <option selected disabled>Color of the Device</option>
+                          <option>Red</option>
+                          <option>Green</option>
+                          <option>Yellow</option>
+                          <option>Blue</option>
+                          <option>Orange</option>
+                          <option>Purple</option>
+                          <option>Cyan</option>
+                          <option>Magenta</option>
+                          <option>Lime</option>
+                          <option>Pink</option>
+                          <option>Teal</option>
+                          <option>Lavender</option>
+                          <option>Brown</option>
+                          <option>Beige</option>
+                          <option>Maroon</option>
+                          <option>Mint</option>
+                          <option>Olive</option>
+                          <option>Coral</option>
+                          <option>Navy</option>
+                          <option>Gray</option>
+                          <option>White</option>
+                          <option>Black</option>
+                          <option>Gold</option>
+                          <option>Silver</option>
+                        </select>
+                      </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Product Configuration</label>
+                      <input
+                        type="text"
+                        class="form-control form-list-input"
+                        placeholder="i5 Processor, 8GB ram etc." name="product_configurations_open"
+                      />
+                    </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Password/Passcode/Patten Lock </label>
+                      <input type="text" class="form-control form-list-input" name="lock_password_open" />
+                    </div>
+
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">SI No./IMEI No. 1 </label>
+                      <input type="text" class="form-control form-list-input" name="serial_number_1_open" />
+                    </div>
+                  </div>
+
+
+                <div class="row mb-2">
+                  <div class="col-md-3">
+                    <label class="form-list-label">SI No./IMEI No. 2</label>
+                    <input type="text" class="form-control form-list-input" name="serial_number_2_open" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-list-label">Status</label>
+                    <br />
+                    <label class="me-2 form-list-label">
+                      <input 
+                        type="radio"
+                        name="status"
+                        value="warranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="nonwarranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Non Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="amc"
+                        onclick="toggleWarranty()"
+                      />
+                      AMC
+                    </label>
+                    <label class="form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="return"
+                        onclick="toggleWarranty()"
+                      />
+                      Return
+                    </label>
+                  </div>
+
+                  <div class="col-md-3" id="warrantyRefBox" style="display: none">
+                    <label class="form-list-label">Warranty Reference</label>
+                    <input type="text" class="form-control form-list-input" name="warranty_reference"  />
+                  </div>
+        
+
+                <div class="col-md-3">
+                    <label class="form-list-label">Problem reported by the customer</label>
+
+                    <div class="position-relative issue-wrapper">
+                        <div class="issue-box">
+                            <span class="issue-placeholder"></span>
+
+                            <input type="text" class="issue-input" autocomplete="off" placeholder="Search or Enter Reported fault" />
+                            <input type="hidden" name="problem_reported_tags" id="problem_reported_tags" />
+                            
+                        </div>
+
+                        <div class="issue-dropdown"></div>
+                    </div>
+                </div>
+
+          
+
+                  <div class="col-md-3">
+
+                  <label class="form-list-label">
+                  Condition of the product
+                  <!-- <span style="cursor:pointer;color:#26a69a;font-size:18px; margin-left: 5px;" onclick="openCameraModal()"><i class="fas fa-camera"></i></span> -->
+                      <span style="cursor:not-allowed; color:#ccc; font-size:18px; margin-left: 5px; opacity:0.6;" onclick="return false;">
+                          <i class="fas fa-camera"></i>
+                      </span>
+                  </label>
+
+                  <input type="text" class="form-control form-list-input" placeholder="Scratches, missing screws, water damages etc." name="product_condition_open" />
+
+                  <input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none">
+
+                  <div id="photoPreview" class="d-flex flex-wrap gap-2"></div>
+
+                  </div>
+
+                <div id="receivedSection">
+                  <div class="row mb-2">
+                    <div class="col-md-3">
+                      <label class="form-list-label">Estimated Cost (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="estimated_cost_open" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-list-label">Advance Paid (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="advance_paid_open" />
+                    </div>
+                
+                  </div>
+
+                  <div class="section-title-new">Received Items</div>
+                  <div class="row tblhead">
+                    <div class="col-md-6">Name</div>
+                    <div class="col-md-5">Reference No.</div>
+                    <div class="col-md-1"></div>
+                  </div>
+                  <div id="receivedItems"></div>
+                  <button class="btn add-item-btn" onclick="addItem()">
+                    <i class="fas fa-plus"></i> ADD ITEM
+                  </button>
+                </div>
+
+                </div>
+
+
+                    </div>
+
+
+                    <div class="mt-3">
+                      <!-- <div class="form-check mt-1 mb-2">
+
+                          <input class="form-check-input" type="checkbox">
+                          <label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+                      </div> -->
+
+                      <div class="d-flex gap-1"><button class="btn btn-update">Update</button>
+                      <button class="btn btn-cancle">Cancel</button></div>
+
+                    </div>
+
+
+                  </section>
+
+
+                {% elif current_status == 'CLOSED' %}
+
+                  <section>
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+                        <i class="fa fa-plus"></i> Customer Information
+                    </div>
+
+                    <div id="customer" class="collapse section-body show">
+                          
+                
+                    <div class="row mb-2">
+                      
+                      <div class="col-md-3">
+                        <label class="form-list-label">First Name<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <select class="form-select" name="customer_title" style="max-width: 80px" id="customer_title_closed">
+                            <option>Select</option>
+                            <option>Mr.</option>
+                            <option>Ms.</option>
+                            <option>Mrs.</option>
+                            <option>M/S.</option>
+                          </select>
+                          <input type="text" class="form-control form-list-input" name="first_name_closed" />
+                        </div>
+
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Last Name</label>
+                        <input type="text" class="form-control form-list-input" name="last_name_closed"  />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Mobile Number</label>
+                        <input type="text" class="form-control form-list-input" name="mobile_number_closed" />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Alternate Mobile Number</label>
+                        <input type="text" class="form-control form-list-input" name="alternate_number_closed" />
+                      </div>
+
+                    </div>
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Email ID</label>
+                        <input
+                          type="email"
+                          class="form-control form-list-input"
+                          placeholder="Enter valid Email IDs only"
+                       name="email_address_closed" />
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea" name="Address1_closed"></textarea>
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea" name="Address2_closed"></textarea>
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">GSTIN</label>
+                        <input type="text" class="form-control form-list-input" name="gstin_closed" />
+                      </div>
+
+                      </div>
+              
+                    </div>
+
+
+
+
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+                        <i class="fa fa-plus"></i> Product Information
+                        
+                    </div>
+
+                    <div id="product" class="collapse section-body show">
+
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                          <label class="form-list-label">Product Type<span class="text-danger">*</span></label>
+                          <select class="form-select" id="product_types_closed">
+                            <option>Select Product Type</option>
+                            <option>Laptop</option>
+                            <option>Desktop</option>
+                            <option>All in One</option>
+                            <option>Premium Audio</option>
+
+                          </select>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-list-label">Brand<span class="text-danger">*</span></label>
+                          <select class="form-select"  name="product_brand_closed">
+                            <option>Select Brand</option>
+                            <option>Acer</option>
+                            <option>Asus</option>
+                            <option>Apple</option>
+                            <option>Dell</option>
+                            <option>HP</option>
+                            <option>Lenovo</option>
+                            <option>Bose</option>
+                          </select>
+                        </div>
+
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Name</label>
+                            <input type="text" class="form-control form-list-input"  name="model_name_closed" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Number</label>
+                            <input type="text" class="form-control form-list-input"  name="model_number_closed" />
+                          </div>
+                      </div>
+
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Color of the product</label>
+                        <select class="form-select"  name="color_products_closed" id="color_closed">
+                          <option selected disabled>Color of the Device</option>
+                          <option>Red</option>
+                          <option>Green</option>
+                          <option>Yellow</option>
+                          <option>Blue</option>
+                          <option>Orange</option>
+                          <option>Purple</option>
+                          <option>Cyan</option>
+                          <option>Magenta</option>
+                          <option>Lime</option>
+                          <option>Pink</option>
+                          <option>Teal</option>
+                          <option>Lavender</option>
+                          <option>Brown</option>
+                          <option>Beige</option>
+                          <option>Maroon</option>
+                          <option>Mint</option>
+                          <option>Olive</option>
+                          <option>Coral</option>
+                          <option>Navy</option>
+                          <option>Gray</option>
+                          <option>White</option>
+                          <option>Black</option>
+                          <option>Gold</option>
+                          <option>Silver</option>
+                        </select>
+                      </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Product Configuration</label>
+                      <input
+                        type="text"
+                        class="form-control form-list-input"
+                        placeholder="i5 Processor, 8GB ram etc."  name="product_configurations_closed"
+                      />
+                    </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Password/Passcode/Patten Lock </label>
+                      <input type="text" class="form-control form-list-input"  name="lock_password_closed" />
+                    </div>
+
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">SI No./IMEI No. 1 </label>
+                      <input type="text" class="form-control form-list-input"  name="serial_number_1_closed" />
+                    </div>
+                  </div>
+
+
+                <div class="row mb-2">
+                  <div class="col-md-3">
+                    <label class="form-list-label">SI No./IMEI No. 2</label>
+                    <input type="text" class="form-control form-list-input"  name="serial_number_2_closed" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-list-label">Status</label>
+                    <br />
+                    <label class="me-2 form-list-label">
+                      <input 
+                        type="radio"
+                        name="status"
+                        value="warranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="nonwarranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Non Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="amc"
+                        onclick="toggleWarranty()"
+                      />
+                      AMC
+                    </label>
+                    <label class="form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="return"
+                        onclick="toggleWarranty()"
+                      />
+                      Return
+                    </label>
+                  </div>
+
+                  <div class="col-md-3" id="warrantyRefBox" style="display: none">
+                    <label class="form-list-label">Warranty Reference</label>
+                    <input type="text" class="form-control form-list-input"  name="warranty_reference_closed"  />
+                  </div>
+        
+
+                <div class="col-md-3">
+                    <label class="form-list-label">Problem reported by the customer</label>
+
+                    <div class="position-relative issue-wrapper">
+                        <div class="issue-box">
+                            <span class="issue-placeholder"></span>
+
+                            <input type="text" class="issue-input" autocomplete="off" placeholder="Search or Enter Reported fault" />
+                            <input type="hidden" name="problem_reported_tags" id="problem_reported_tags" />
+                            
+                        </div>
+
+                        <div class="issue-dropdown"></div>
+                    </div>
+                </div>
+
+          
+
+                  <div class="col-md-3">
+
+                  <label class="form-list-label">
+                        Condition of the product
+                  <!-- <span style="cursor:pointer;color:#26a69a;font-size:18px; margin-left: 5px;" onclick="openCameraModal()"><i class="fas fa-camera"></i></span> -->
+                      <span style="cursor:not-allowed; color:#ccc; font-size:18px; margin-left: 5px; opacity:0.6;" onclick="return false;"><i class="fas fa-camera"></i></span>
+                  </label>
+
+                  <input type="text" class="form-control form-list-input" placeholder="Scratches, missing screws, water damages etc." name="product_condition_closed" />
+
+                  <input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none">
+
+                  <div id="photoPreview" class="d-flex flex-wrap gap-2"></div>
+
+                  </div>
+
+                <div id="receivedSection">
+                  <div class="row mb-2">
+                    <div class="col-md-3">
+                      <label class="form-list-label">Estimated Cost (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="estimated_cost_closed" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-list-label">Advance Paid (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="advance_paid_closed" />
+                    </div>
+                
+                  </div>
+
+                  <div class="section-title-new">Received Items</div>
+                  <div class="row tblhead">
+                    <div class="col-md-6">Name</div>
+                    <div class="col-md-5">Reference No.</div>
+                    <div class="col-md-1"></div>
+                  </div>
+                  <div id="receivedItems"></div>
+                  <button class="btn add-item-btn" onclick="addItem()">
+                    <i class="fas fa-plus"></i> ADD ITEM
+                  </button>
+                </div>
+
+                </div>
+
+
+                    </div>
+
+
+                    
+                      <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+                          <i class="fa fa-plus"></i> Initial Check Information
+                      </div>
+
+                      <div id="initial" class="collapse section-body show">
+
+                      <div class="row g-3">
+                      <div class="col-md-3">
+                      <label>Date<span>*</span></label>
+                      <div class="datepicker-box">
+                      <input placeholder="date" type="text" id="toDate" class="form-control form-list-input form-control-sm" name="int_date_closed">
+                      <i class="fas fa-calendar-alt"></i>
+                      </div>
+                      </div>
+                      <div class="col-md-3">
+                      <label>Revised Estimate</label>
+                      <input class="form-control form-list-input">
+                      </div>
+                      <div class="col-md-3">
+                      <label>Problem Diagnosed<span>*</span></label>
+                      <textarea class="form-control form-list-input" id="problem_diagnosed_closed"></textarea>
+                      </div>
+                      </div>
+                        
+                      </div>
+
+
+                      <div id="serviceInfofinal">
+                          <div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+                              <i class="fa fa-plus"></i> Service Information
+                          </div>
+                              
+                          <div id="serviceInfo" class="collapse section-body show">
+                              <div class="row g-3 mb-3">
+                                  <div class="col-md-3">
+                                      <label>Service Date<span>*</span></label>
+                                      <div class="datepicker-box">
+                                          <input placeholder="From" type="text" id="fromDate" class="form-control form-list-input form-control-sm" name="from_date_service_closed">
+                                          <i class="fas fa-calendar-alt"></i>
+                                      </div>
+                                  </div>
+                                  <div class="col-md-3">
+                                      <label>Service Remarks (Internal) </label>
+                                      <input class="form-control form-list-input" name="service_remark_internal_closed">
+                                  </div>
+                                  
+                              </div>
+
+                            <div class="table-responsive">
+                                 
+                              <table class="table table-bordered job-lists-table align-middle" id="spareTable">
+                                  <label>Spare Parts Used:</label>
+
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <!-- <th>Type</th> -->
+                                            <!-- <th>Status</th> -->
+                                            <th>Warranty</th>
+                                            <!-- <th>Available Qty</th> -->
+                                            <th>HSN</th>
+                                            <th>Sl No</th>
+                                            <th>New Warranty</th>
+                                            <th>Rate</th>
+                                            <th>Quantity</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="sparePartsTable">
+                                  
+                                    </tbody>
+                              </table>
+
+
+
+                            </div>
+
+                        </div> 
+
+                      </div>   
+
+
+                      <div class="mt-3">
+                        <!-- <div class="form-check mt-1 mb-2">
+
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+                        </div> -->
+
+                        <div class="d-flex gap-1"><button class="btn btn-update">Update</button>
+                        <button class="btn btn-cancle">Cancel</button></div>
+
+                      </div>
+
+
+                  </section>
+
+                {% elif current_status == 'DELIVERED' %}
+
+
+                  <section>
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+                        <i class="fa fa-plus"></i> Customer Information
+                    </div>
+
+                    <div id="customer" class="collapse section-body">
+                          
+                
+                    <div class="row mb-2">
+                      
+                      <div class="col-md-3">
+                        <label class="form-list-label">First Name<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <select class="form-select" name="customer_title" style="max-width: 80px" id="customer_title_delivered">
+                            <option>Select</option>
+                            <option>Mr.</option>
+                            <option>Ms.</option>
+                            <option>Mrs.</option>
+                            <option>M/S.</option>
+                          </select>
+                          <input type="text" class="form-control form-list-input"  name="first_name_delivered" />
+                        </div>
+
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Last Name</label>
+                        <input type="text" class="form-control form-list-input"  name="last_name_delivered"  />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Mobile Number</label>
+                        <input type="text" class="form-control form-list-input"  name="mobile_number_delivered" />
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Alternate Mobile Number</label>
+                        <input type="text" class="form-control form-list-input"  name="alternate_number_delivered" />
+                      </div>
+
+                    </div>
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Email ID</label>
+                        <input
+                          type="email"
+                          class="form-control form-list-input"
+                          placeholder="Enter valid Email IDs only"
+                         name="email_address_delivered" />
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea"  name="Address1_delivered"></textarea>
+                      </div>
+
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">Address</label>
+                        <textarea class="form-control form-list-textarea"  name="Address2_delivered"></textarea>
+                      </div>
+
+                      <div class="col-md-3">
+                        <label class="form-list-label">GSTIN</label>
+                        <input type="text" class="form-control form-list-input"  name="gstin_delivered" />
+                      </div>
+
+                      </div>
+              
+                    </div>
+
+
+                    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+                        <i class="fa fa-plus"></i> Product Information
+                        
+                    </div>
+
+                    <div id="product" class="collapse section-body">
+
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                          <label class="form-list-label">Product Type<span class="text-danger">*</span></label>
+                          <select class="form-select" name="product_types">
+                            <option>Select Product Type</option>
+                            <option>Laptop</option>
+                            <option>Desktop</option>
+                            <option>All in One</option>
+                            <option>Premium Audio</option>
+
+                          </select>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-list-label">Brand<span class="text-danger">*</span></label>
+                          <select class="form-select" name="product_brand">
+                            <option>Select Brand</option>
+                            <option>Acer</option>
+                            <option>Asus</option>
+                            <option>Apple</option>
+                            <option>Dell</option>
+                            <option>HP</option>
+                            <option>Lenovo</option>
+                            <option>Bose</option>
+                          </select>
+                        </div>
+
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Name</label>
+                            <input type="text" class="form-control form-list-input" name="model_name" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-list-label">Model Number</label>
+                            <input type="text" class="form-control form-list-input" name="model_number" />
+                          </div>
+                      </div>
+
+
+
+                    <div class="row mb-2">
+                      <div class="col-md-3">
+                        <label class="form-list-label">Color of the product</label>
+                        <select class="form-select" name="color_products">
+                          <option selected disabled>Color of the Device</option>
+                          <option>Red</option>
+                          <option>Green</option>
+                          <option>Yellow</option>
+                          <option>Blue</option>
+                          <option>Orange</option>
+                          <option>Purple</option>
+                          <option>Cyan</option>
+                          <option>Magenta</option>
+                          <option>Lime</option>
+                          <option>Pink</option>
+                          <option>Teal</option>
+                          <option>Lavender</option>
+                          <option>Brown</option>
+                          <option>Beige</option>
+                          <option>Maroon</option>
+                          <option>Mint</option>
+                          <option>Olive</option>
+                          <option>Coral</option>
+                          <option>Navy</option>
+                          <option>Gray</option>
+                          <option>White</option>
+                          <option>Black</option>
+                          <option>Gold</option>
+                          <option>Silver</option>
+                        </select>
+                      </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Product Configuration</label>
+                      <input
+                        type="text"
+                        class="form-control form-list-input"
+                        placeholder="i5 Processor, 8GB ram etc." name="product_configurations"
+                      />
+                    </div>
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">Password/Passcode/Patten Lock </label>
+                      <input type="text" class="form-control form-list-input" name="lock_password" />
+                    </div>
+
+
+                    <div class="col-md-3">
+                      <label class="form-list-label">SI No./IMEI No. 1 </label>
+                      <input type="text" class="form-control form-list-input" name="serial_number_1" />
+                    </div>
+                  </div>
+
+
+                <div class="row mb-2">
+                  <div class="col-md-3">
+                    <label class="form-list-label">SI No./IMEI No. 2</label>
+                    <input type="text" class="form-control form-list-input" name="serial_number_2" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-list-label">Status</label>
+                    <br />
+                    <label class="me-2 form-list-label">
+                      <input 
+                        type="radio"
+                        name="status"
+                        value="warranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="nonwarranty"
+                        onclick="toggleWarranty()"
+                      />
+                      Non Warranty
+                    </label>
+                    <label class="me-2 form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="amc"
+                        onclick="toggleWarranty()"
+                      />
+                      AMC
+                    </label>
+                    <label class="form-list-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="return"
+                        onclick="toggleWarranty()"
+                      />
+                      Return
+                    </label>
+                  </div>
+
+                  <div class="col-md-3" id="warrantyRefBox" style="display: none">
+                    <label class="form-list-label">Warranty Reference</label>
+                    <input type="text" class="form-control form-list-input" name="warranty_reference"  />
+                  </div>
+        
+
+                <div class="col-md-3">
+                    <label class="form-list-label">Problem reported by the customer</label>
+
+                    <div class="position-relative issue-wrapper">
+                        <div class="issue-box">
+                            <span class="issue-placeholder"></span>
+
+                            <input type="text" class="issue-input" autocomplete="off" placeholder="Search or Enter Reported fault" />
+                            <input type="hidden" name="problem_reported_tags" id="problem_reported_tags" />
+                            
+                        </div>
+
+                        <div class="issue-dropdown"></div>
+                    </div>
+                </div>
+
+          
+
+                  <div class="col-md-3">
+
+                  <label class="form-list-label">
+                  Condition of the product
+                  <span style="cursor:pointer;color:#26a69a;font-size:18px; margin-left: 5px;" onclick="openCameraModal()"><i class="fas fa-camera"></i></span>
+                  </label>
+
+                  <input type="text" class="form-control form-list-input" placeholder="Scratches, missing screws, water damages etc." name="product_condition" />
+
+                  <input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none">
+
+                  <div id="photoPreview" class="d-flex flex-wrap gap-2"></div>
+
+                  </div>
+
+                <div id="receivedSection">
+                  <div class="row mb-2">
+                    <div class="col-md-3">
+                      <label class="form-list-label">Estimated Cost (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="estimated_cost" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-list-label">Advance Paid (Rs.)</label>
+                      <input type="text" class="form-control form-list-input" name="advance_paid" />
+                    </div>
+                
+                  </div>
+
+                      <div class="section-title-new">Received Items</div>
+                      <div class="row tblhead">
+                        <div class="col-md-6">Name</div>
+                        <div class="col-md-5">Reference No.</div>
+                        <div class="col-md-1"></div>
+                      </div>
+                      <div id="receivedItems"></div>
+                      <button class="btn add-item-btn" onclick="addItem()">
+                        <i class="fas fa-plus"></i> ADD ITEM
+                      </button>
+                    </div>
+
+                    </div>
+
+                      </div>
+
+                      <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+                          <i class="fa fa-plus"></i> Initial Check Information
+                      </div>
+
+                      <div id="initial" class="collapse section-body">
+
+                      <div class="row g-3">
+                      <div class="col-md-3">
+                      <label>Date<span>*</span></label>
+                      <div class="datepicker-box">
+                      <input placeholder="date" type="text" id="toDate" class="form-control form-list-input form-control-sm" name="int_date_delivered">
+                      <i class="fas fa-calendar-alt"></i>
+                      </div>
+                      </div>
+                      <div class="col-md-3">
+                      <label>Revised Estimate</label>
+                      <input class="form-control form-list-input">
+                      </div>
+                      <div class="col-md-3">
+                      <label>Problem Diagnosed<span>*</span></label>
+                      <textarea class="form-control form-list-input" id="problem_diagnosed_delivered"></textarea>
+                      </div>
+                      </div>
+                        
+                      </div>
+
+
+                      <div id="serviceInfofinal">
+                          <div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+                              <i class="fa fa-plus"></i> Service Information
+                          </div>
+                              
+                    <div id="serviceInfo" class="collapse section-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <label>Service Date<span>*</span></label>
+                                <div class="datepicker-box">
+                                    <input placeholder="From" type="text" id="fromDate" class="form-control form-list-input form-control-sm" name="from_date_service">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label>Service Remarks (Internal) </label>
+                                <input class="form-control form-list-input" name="service_remark_internal">
+                            </div>
+                            
+                        </div>
+
+                      <div class="table-responsive">
+                          <table class="table table-bordered job-lists-table align-middle" id="spareTable">
+                          <label>Spare Parts Used:</label>
+                      <thead>
+                        <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Warranty</th>
+
+                        <th>Available Qty</th>
+
+                        <th>HSN</th>
+
+                        <th>Sl No</th>
+
+                        <th>New Warranty</th>
+                        <th>Rate</th>
+                        <th>Quantity</th>
+                        <th></th>
+                      </tr>
+
+
+                      <tr>
+
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="whitbg">Self</td>
+                        <td class="whitbg"><span name="component-status"></span></td>
+                        <td class="whitbg"><input type="text" name="spare_warranty_1" id="spare_warranty_1" class="form-control form-list-input part-warranty" placeholder="Enter warranty details" value=""> </td>
+                        <td class="whitbg"><span name="component-status"></span></td>
+                        <td class="whitbg"><span name="component-status"></span></td>
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="whitbg"><input class="form-control form-list-input"></td>
+                        <td class="text-center whitbg"><i class="fa fa-times remove-row"></i></td>
+
+                      </tr>
+
+                      </thead>
+                      <tbody></tbody> 
+                    </table>
+
+                  </div>
+
+              </div> 
+
+            </div>   
+
+          <!-- ================= Billing start ================= -->
+
+          <div class="section-header" data-bs-toggle="collapse" data-bs-target="#quotationInfo">
+          <i class="fa fa-minus"></i>  Billing Information (Rs.) 
+          </div>
+
+          <div id="quotationInfo" class="collapse show section-body show">
+
+        <div class="row mb-3">
+
+            <div class="mb-3">
+                <label class="form-list-label">Service Type</label>
+                <br />
+                <label class="me-3 form-list-label-name">
+                  <input
+                    type="radio"
+                    name="service"
+                    value="Free Service"
+                    
+                    onclick="toggleForm()"
+                  />
+                  Free Service
+                </label>
+                <label class="me-3 form-list-label-name">
+                  <input
+                    type="radio"
+                    name="service"
+                    value="Paid Service"
+                    checked
+                    onclick="toggleForm()"
+                  />
+                  Paid Service
+                </label>
+       
+
+          </div>
+
+
+          <div style="display: block;">
+
+          <h6 class="component-table-hdg fw-bold">Component Charges</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered job-lists-table align-middle" id="spareTable">
+                <label>Spare Parts Used:</label>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th> 	S.I No</th>
+                        <th>Warranty</th>
+                        <th> 	HSN Code</th>
+
+
+                        <th>Unit Quantity</th>
+
+                        <th>Rate</th>
+
+                        <th>Discount per Unit Quantity (Rs.)</th>
+
+                        <th>Sub Total</th>
+                        <th>Select Tax Class</th>
+                        <th>Tax(%)</th>
+                        <th>Tax Amount (Rs.)</th>
+                        <th>Total (Rs.)</th>
+                    </tr>
+
+                  <tr>
+                    <td class="whitbg"><input class="form-control form-list-input"></td>
+                    <td class="whitbg"><input class="form-control form-list-input"></td>
+                    <td class="whitbg"><input class="form-control form-list-input"></td>
+                    <td class="whitbg"><input class="form-control form-list-input"> </td>
+                      <td class="whitbg"><input class="form-control form-list-input"></td>
+                      <td class="whitbg"> <input class="form-control form-list-input"></td>
+                      <td class="whitbg"><input class="form-control form-list-input"></td>
+                      <td class="whitbg"><span name="component-status"></span></td>
+
+                      <td class="whitbg">
+                      <select class="form-select taxSelect" onchange="calculateComponent(this)">
+                      <option value="0">Select</option>
+                      <option value="18">GST 18%</option>
+                      <option value="12">GST 12%</option>
+                      </select>
+                      </td>
+                      <td class="whitbg"><span name="component-status"></span></td>
+                      <td class="whitbg"><span name="component-status"></span></td>
+                      <td class="whitbg"><span name="component-status"></span></td>
+
+
+                      <td class="text-center whitbg"><i class="fa fa-times remove-row"></i></td>
+                    </tr>
+                  </thead>
+                  
+                    <tbody></tbody> 
+
+                </table>
+
+            </div>
+
+
+              <div class="grandt mt-2">
+              Grand Total: ₹ <span id="grandTotal">0.00</span>
+              </div>
+
+
+              </div> 
+
+              </div> 
+                
+
+              <div class="row mb-1">
+
+              <div class="col-md-3"><label>Advance Paid:</label><div class="despvalue">500 </div></div>
+                  <div class="col-md-3"><label>Total Payable:</label><div class="despvalue">100</div></div>
+                  <div class="col-md-12 mb-1 mt-1">
+                          
+            </div>
+
+            <div class="col-md-3"  id="paymentField">
+
+              <label>Payment Method<span>*</span></label>
+              <select class="form-select">
+                  <option value="0">Select</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Card">Card</option>
+                  <option value="Cheque">Cheque</option>
+                  <option value="Paytm">Paytm</option>
+                  <option value="Netbanking">Netbanking</option>
+                  <option value="DD">DD</option>
+                  <option value="UPI">UPI</option>
+              </select>
+
+            </div>
+ 
+
+              <div class="col-md-3" id="gstField">
+                  <label>GSTIN</label>
+                  <input class="form-control" name="service_remark_customer"> 
+              </div>
+
+                <div class="col-md-3" id="internalRemarkField">
+                    <label>Internal Remarks  <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+                    <input class="form-control" name="service_remark_internal">
+                </div>
+
+                <div class="col-md-3" id="customerRemarkField">
+                    <label>Remarks for Customer <span>*</span></label>
+                    <input class="form-control" name="service_remark_customer">
+                </div>
+                                
+
+                <div class="mt-3">
+                      <!-- <div class="form-check mt-1 mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+                      </div> -->
+                      <div class="d-flex gap-1"><button class="btn btn-update">Update</button>
+                      <button class="btn btn-cancle">Cancel</button></div>
+                    </div>
+
+                  </div>
+                  
+                </div>
+
+                        
+                  </section>
+
+
+                {% endif %}
+
+
+
+            </div>
+
+
+
+
+            <!-- end block -->
+
+
+
+          </div> 
+
+        </div> 
+
+
+            
+
+
+
+
+            
+
+      <div id="lightbox" class="lightbox">
+
+          <span class="lightbox-close" onclick="closeLightbox()">✖</span>
+          <span class="lightbox-nav lightbox-prev" onclick="prevImage()">❮</span>
+          <img id="lightboxImage" alt="">
+          <span class="lightbox-nav lightbox-next" onclick="nextImage()">❯</span>
+
+      </div>
+
+
+
+      <div class="modal fade" id="cameraModal">
+          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+
+          <div class="modal-header">
+          <h5 class="modal-title">Capture Photo</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body text-center">
+
+          <video id="cameraVideo" autoplay playsinline style="width:100%;border-radius:6px;"></video>
+
+          <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+          <button class="btn btn-success mt-3" onclick="capturePhoto()">Capture Photo</button>
+
+          </div>
+
+        </div>
+        </div>
+
+      </div>
+
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+<!-- Datepicker --> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script> 
+
+
+
+<script>
+
+    $(function(){
+      $("#fromDate, #toDate").attr("type","text");
+
+      $("#fromDate").datepicker({
+        format:"dd-M-yyyy",
+        autoclose:true,
+        todayHighlight:true
+      }).on("changeDate", function(e){
+        $("#toDate").datepicker("setStartDate", e.date);
+        $("#toDate").val("");
+      });
+
+      $("#toDate").datepicker({
+        format:"dd-M-yyyy",
+        autoclose:true,
+        todayHighlight:true
+      });
+
+    });
+
+
+    document.querySelectorAll('.section-header').forEach(h=>{
+        h.addEventListener('click',()=>{
+        let icon=h.querySelector('i');
+        icon.classList.toggle('fa-plus');
+        icon.classList.toggle('fa-minus');
+        });
+    });
+
+ 
+    document.addEventListener("click",e=>{
+      if(e.target.classList.contains("remove-row")){
+      e.target.closest("tr").remove();
+      }
+    });
+
+
+
+
+    let images=[];
+    let currentIndex=0;
+    let stream;
+
+    function openCameraModal(){
+
+    const modal=new bootstrap.Modal(document.getElementById('cameraModal'));
+    modal.show();
+
+    navigator.mediaDevices.getUserMedia({
+    video:{facingMode:"environment"},
+    audio:false
+    })
+    .then(function(s){
+
+    stream=s;
+    document.getElementById("cameraVideo").srcObject=s;
+
+    })
+    .catch(()=>alert("Camera not supported"));
+
+    }
+
+
+    function capturePhoto(){
+
+    const video=document.getElementById("cameraVideo");
+    const canvas=document.getElementById("cameraCanvas");
+
+    canvas.width=video.videoWidth;
+    canvas.height=video.videoHeight;
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.drawImage(video,0,0);
+
+    const imgSrc=canvas.toDataURL("image/png");
+
+    images.push(imgSrc);
+
+    const index=images.length-1;
+
+    const box=document.createElement("div");
+    box.className="photo-box";
+
+    box.innerHTML=`
+    <img src="${imgSrc}">
+    <div class="photo-remove">×</div>
+    `;
+
+    box.querySelector("img").onclick=function(){
+    openLightbox(index);
+    };
+
+    box.querySelector(".photo-remove").onclick=function(e){
+    e.stopPropagation();
+    box.remove();
+    images.splice(index,1);
+    };
+
+    document.getElementById("photoPreview").appendChild(box);
+
+    }
+
+
+    document.getElementById('cameraModal').addEventListener('hidden.bs.modal',function(){
+
+    if(stream){
+    stream.getTracks().forEach(track=>track.stop());
+    }
+
+    });
+
+
+    function openLightbox(index){
+
+    currentIndex=index;
+
+    document.getElementById("lightboxImage").src=images[index];
+
+    document.getElementById("lightbox").style.display="flex";
+
+    }
+
+    function closeLightbox(){
+
+    document.getElementById("lightbox").style.display="none";
+
+    }
+
+    function nextImage(){
+
+      currentIndex++;
+
+      if(currentIndex>=images.length){
+      currentIndex=0;
+      }
+
+      document.getElementById("lightboxImage").src=images[currentIndex];
+
+      }
+
+      function prevImage(){
+
+      currentIndex--;
+
+      if(currentIndex<0){
+      currentIndex=images.length-1;
+      }
+
+      document.getElementById("lightboxImage").src=images[currentIndex];
+
+    }
+
+
+  function toggleWarranty() {
+    const status = document.querySelector(
+      'input[name="status"]:checked',
+    )?.value;
+    const refBox = document.getElementById("warrantyRefBox");
+
+    if (status === "warranty") {
+      refBox.style.display = "block";
+    } else {
+      refBox.style.display = "none";
+    }
+  }
+
+
+    document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+    const box = wrapper.querySelector(".issue-box");
+    const dropdown = wrapper.querySelector(".issue-dropdown");
+    const items = dropdown.querySelectorAll("div");
+    const placeholder = wrapper.querySelector(".issue-placeholder");
+    const input = wrapper.querySelector(".issue-input");
+
+    box.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdown.style.display = "block";
+      input.focus();
+    });
+
+    function addTag(value) {
+      if (
+        [...box.querySelectorAll(".issue-tag")].some(
+          (t) => t.dataset.value === value,
+        )
+      )
+        return;
+
+      placeholder.style.display = "none";
+
+      const tag = document.createElement("div");
+      tag.className = "issue-tag";
+      tag.dataset.value = value;
+      tag.innerHTML = `${value} <span>&times;</span>`;
+
+      tag.querySelector("span").onclick = (e) => {
+        e.stopPropagation();
+        tag.remove();
+        if (!box.querySelector(".issue-tag")) {
+          placeholder.style.display = "inline";
+        }
+      };
+
+      box.insertBefore(tag, input);
+      dropdown.style.display = "none";
+    }
+
+    items.forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addTag(item.textContent.trim());
+        input.value = "";
+      });
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && input.value.trim() !== "") {
+        e.preventDefault();
+        addTag(input.value.trim());
+        input.value = "";
+      }
+    });
+  });
+
+  document.addEventListener("click", () => {
+    document
+      .querySelectorAll(".issue-dropdown")
+      .forEach((d) => (d.style.display = "none"));
+  });
+
+
+   function toggleForm() {
+    let service = document.querySelector('input[name="service"]:checked').value;
+
+    let received = document.getElementById("receivedSection");
+
+    if (service === "pickup") {
+      received.style.display = "none";
+    } else {
+      received.style.display = "block";
+    }
+  }
+
+
+
+  // <==========================================populate details===========================================>
+
+
+      document.addEventListener('DOMContentLoaded', function() {
+          const urlParams = new URLSearchParams(window.location.search);
+          
+          const branchId = urlParams.get('branch_id');
+          const jobSheetId = urlParams.get('job_sheet_id');
+          
+          console.log('Branch ID:', branchId);
+          console.log('Job Sheet ID:', jobSheetId);
+          console.log('Full URL:', window.location.href);
+          
+          if (branchId && jobSheetId) {
+              console.log('Both parameters found!');
+              console.log(`Fetching job sheet for branch ${branchId} and job sheet ${jobSheetId}`);
+
+              fetchJobSheetData(branchId, jobSheetId);
+          } else {
+              console.log('Missing parameters:', {
+                  branchId: branchId || 'Not provided',
+                  jobSheetId: jobSheetId || 'Not provided'
+              });
+          }
+      });
+
+
+
+        let idx = 0;
+        function addItemWithData(itemName = '', referenceNumber = '') {
+          idx++;
+          
+          let row = document.createElement("div");
+          row.className = "row py-2 border-bottom";
+          row.id = "row" + idx;
+          row.innerHTML = `
+              <div class="col-md-6">
+                <input type="text" class="form-control form-list-input" name="item_name_${idx}" value="${escapeHtml(itemName)}">
+              </div>
+              <div class="col-md-5">
+                <input type="text" class="form-control form-list-input" name="reference_number_${idx}" value="${escapeHtml(referenceNumber)}">
+              </div>
+              <div class="col-md-1 text-center d-flex justify-content-center align-items-center">
+                <span onclick="document.getElementById('row${idx}').remove()" style="color:red;cursor:pointer;">✖</span>
+              </div>`;
+          
+          document.getElementById("receivedItems").appendChild(row);
+
+        }
+
+
+
+        function addItem() {
+            addItemWithData('', '');
+        }
+
+
+        function escapeHtml(str) {
+          if (str === null || str === undefined) return '';
+          if (typeof str !== 'string') {
+            str = String(str);
+          }
+          return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+
+        function addSparePartRow(part, index) {
+          let row = document.createElement("tr");
+          row.id = `spare_part_row_${index}`;
+          
+          const safeValue = (value) => {
+            if (value === null || value === undefined) return '';
+            return String(value);
+
+        };
+  
+
+        row.innerHTML = `
+            <td class="whitbg">
+              <input class="form-control form-list-input" name="spare_part_name_${index}" value="${escapeHtml(safeValue(part.part_name))}">
+            </td>
+        
+            <td class="whitbg">
+              <input type="text" name="spare_warranty_${index}" class="form-control form-list-input part-warranty" placeholder="Enter warranty details" value="${escapeHtml(safeValue(part.warranty))}">
+            </td>
+          
+            <td class="whitbg">
+                  <input class="form-control form-list-input" name="spare_hsn_code_${index}" value="${escapeHtml(safeValue(part.hsn_code))}">
+              </td>
+            <td class="whitbg">
+              <input class="form-control form-list-input" name="spare_sl_no_${index}" value="${escapeHtml(safeValue(part.serial_no))}">
+            </td>
+            <td class="whitbg">
+              <input class="form-control form-list-input" name="spare_new_warranty_${index}" value="${escapeHtml(safeValue(part.new_warranty_details))}">
+            </td>
+            <td class="whitbg">
+              <input class="form-control form-list-input" name="spare_rate_${index}" value="${escapeHtml(safeValue(part.rate))}">
+            </td>
+            <td class="whitbg">
+              <input class="form-control form-list-input" name="spare_quantity_${index}" value="${escapeHtml(safeValue(part.quantity))}">
+            </td>
+            <td class="text-center whitbg">
+              <i class="fa fa-times remove-row" onclick="this.closest('tr').remove()" style="cursor:pointer;"></i>
+            </td>`;
+  
+            document.getElementById("sparePartsTable").appendChild(row);
+
+        }
+
+
+        function fetchJobSheetData(branchId, jobSheetId) {
+          const apiUrl = `/edit_jobsheet_main?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+          
+          console.log('Fetching from:', apiUrl);
+          
+          fetch(apiUrl)
+            .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              console.log('Job sheet data loaded:', data.data);
+
+              $("#jobSheetNumber").text(data.data.job_sheet_number);
+              $("#jobSheetDate").text(data.data.job_sheet_date);
+              $("#jobSheetTime").text(data.data.job_sheet_created_time);
+            
+              const currentStatus = data.data.current_status;
+              if (currentStatus === 'OPEN') {
+                console.log('Job Sheet is OPEN - Currently being processed');
+
+                const customer = Array.isArray(data.data.customer) 
+                  ? data.data.customer[0] 
+                  : data.data.customer;
+        
+                  if (customer) {
+                    $("#customer_title_open").val(customer.surname || 'Select');
+                    $("input[name='first_name_open']").val(customer.first_name || '');
+                    $("input[name='last_name_open']").val(customer.last_name || '');
+                    $("input[name='mobile_number_open']").val(customer.mobile_number || '');
+                    $("input[name='alternate_number_open']").val(customer.alternate_mobile_number || '');
+                    $("input[name='email_address_open']").val(customer.email_id || '');
+                    $("textarea[name='Address1_open']").val(customer.address1 || '');
+                    $("textarea[name='Address2_open']").val(customer.address2 || '');
+                    $("input[name='gstin_open']").val(customer.gstin || '');
+
+                    if (Array.isArray(data.data.customer)) {
+                      data.data.customer.forEach((customer, index) => {
+                        console.log(`Customer ${index + 1}:`, customer);
+                      });
+                    }
+                  }
+
+                  const receivedItems = data.data.received_items;
+                  console.log('Received Items Data:', receivedItems);
+
+                  if (receivedItems) {
+                    const container = document.getElementById("receivedItems");
+                    if (container) {
+                      idx = 0;
+                    }
+
+                    if (Array.isArray(receivedItems)) {
+                      console.log(`Total received items: ${receivedItems.length}`);
+                      
+                      receivedItems.forEach((item, index) => {
+                        console.log(`Received Item ${index + 1}:`, item);
+                        console.log(`  - Item Name: ${item.item_name}`);
+                        console.log(`  - Reference: ${item.reference_number}`);
+                        console.log(`  - Created: ${item.created_at}`);
+                          
+                        addItemWithData(item.item_name, item.reference_number);
+                      });
+                          
+                        } else {
+                          console.log('Single received item:', receivedItems);
+                          addItemWithData(receivedItems.item_name, receivedItems.reference_number);
+                        }
+                      }
+
+                      const products = Array.isArray(data.data.products) 
+                        ? data.data.products 
+                        : (data.data.product ? [data.data.product] : []);
+
+                      if (products.length > 0) {
+                        products.forEach((product, index) => {
+                          console.log(`Product ${index + 1}:`, product);
+
+                          if (product.color) {
+                            const colorValue = product.color; 
+                            const colorSelect = $("#color_open");
+                            
+                            let selected = false;
+                            colorSelect.find('option').each(function() {
+                              const optionText = $(this).text();
+                              if (optionText.toLowerCase() === colorValue.toLowerCase()) {
+                                $(this).prop('selected', true);
+                                selected = true;
+                                console.log('Color selected:', optionText);
+                                return false;
+                              }
+                            });
+                              
+                            if (!selected) {
+                              console.log('Color not found in options:', colorValue);
+                            }
+                          }
+
+                          $(`#product_types_open`).val(product.product_type || 'Select Product Type');
+                          $(`select[name='product_brand_open']`).val(product.brand || 'Select Product Brand');
+                          $(`input[name='model_name_open']`).val(product.model_name || '');
+                          $("input[name='model_number_open']").val(product.model_number || '');
+                          $("input[name='product_configurations_open']").val(product.configuration || '');
+                          $("input[name='lock_password_open']").val(product.password_info || '');
+                          $("input[name='serial_number_1_open']").val(product.serial_number_1 || '');
+                          $("input[name='serial_number_2_open']").val(product.serial_number_2 || '');
+                          $(`input[name="status"][value="${product.status}"]`).prop('checked', true);
+                          clearAllTags();
+                          loadReportedProblems(product.reported_problems);
+                          $("input[name='product_condition_open']").val(product.product_condition);
+                          $("input[name='estimated_cost_open']").val(product.estimated_cost);
+                          $("input[name='advance_paid_open']").val(product.advance_paid);
+                        });
+                      }
+
+                      } else if (currentStatus === 'CLOSED') {
+
+
+                        console.log('Job Sheet is OPEN - Currently being processed');
+
+                        const customer = Array.isArray(data.data.customer) 
+                        ? data.data.customer[0] 
+                        : data.data.customer;
+              
+                        if (customer) {
+                          $("#customer_title_closed").val(customer.surname || 'Select');
+                          $("input[name='first_name_closed']").val(customer.first_name || '');
+                          $("input[name='last_name_closed']").val(customer.last_name || '');
+                          $("input[name='mobile_number_closed']").val(customer.mobile_number || '');
+                          $("input[name='alternate_number_closed']").val(customer.alternate_mobile_number || '');
+                          $("input[name='email_address_closed']").val(customer.email_id || '');
+                          $("textarea[name='Address1_closed']").val(customer.address1 || '');
+                          $("textarea[name='Address2_closed']").val(customer.address2 || '');
+                          $("input[name='gstin_closed']").val(customer.gstin || '');
+
+                          if (Array.isArray(data.data.customer)) {
+                            data.data.customer.forEach((customer, index) => {
+                              console.log(`Customer ${index + 1}:`, customer);
+                            });
+                          }
+                        }
+
+
+
+                      const receivedItems = data.data.received_items;
+                      console.log('Received Items Data:', receivedItems);
+
+                      if (receivedItems) {
+                        const container = document.getElementById("receivedItems");
+                        if (container) {
+                          idx = 0;
+                        }
+
+                        if (Array.isArray(receivedItems)) {
+                          console.log(`Total received items: ${receivedItems.length}`);
+                      
+                        receivedItems.forEach((item, index) => {
+                          console.log(`Received Item ${index + 1}:`, item);
+                          console.log(`  - Item Name: ${item.item_name}`);
+                          console.log(`  - Reference: ${item.reference_number}`);
+                          console.log(`  - Created: ${item.created_at}`);
+                            
+                          addItemWithData(item.item_name, item.reference_number);
+                        });
+                            
+                          } else {
+                            console.log('Single received item:', receivedItems);
+                            addItemWithData(receivedItems.item_name, receivedItems.reference_number);
+                          }
+                        }
+
+
+                        const initialCheck = data.data.initial_check;
+                        console.log('Initial Check Data:', initialCheck);
+
+                        if (initialCheck) {
+                          console.log('=== INITIAL CHECK DATA FOUND ===');
+                          $("input[name='int_date_closed']").val(initialCheck.initial_check_date)
+                          $("#problem_diagnosed_closed").val(initialCheck.problem_diagnosed)
+                    
+                          if (initialCheck.created_by) {
+                            console.log(`Created By: ${initialCheck.created_by.full_name} (${initialCheck.created_by.username})`);
+                            console.log(`Created At: ${initialCheck.created_at}`);
+                          } else {
+                            console.log('Created By: Not set');
+                          }
+                          
+                          console.log('=== END INITIAL CHECK DATA ===');
+                        } else {
+                          console.log('No initial check data available');
+                        }
+                          
+
+
+                          
+                        const service_information = data.data.service_information;
+                        console.log('Service Information Data:', service_information);
+
+                        if (service_information) {
+                          console.log('=== SERVICE INFORMATION FOUND ===');
+                          $("input[name='from_date_service_closed']").val(service_information.service_date || '')
+                          $("input[name='service_remark_internal_closed']").val(service_information.internal_remarks || '')
+
+                        } else {
+                          console.log('No service information available');
+                        }
+      
+
+                      const serviceSpareParts = Array.isArray(data.data.service_spare_parts) 
+                          ? data.data.service_spare_parts 
+                          : (data.data.service_spare_parts ? [data.data.service_spare_parts] : []);
+
+                        if (serviceSpareParts.length > 0) {
+                          const sparePartsTable = document.getElementById("sparePartsTable");
+                          if (sparePartsTable) {
+                            sparePartsTable.innerHTML = '';
+                          }
+                          
+                          serviceSpareParts.forEach((part, index) => {
+                            addSparePartRow(part, index + 1);
+                          });
+                        }
+                                         
+
+                        const products = Array.isArray(data.data.products) 
+                          ? data.data.products 
+                          : (data.data.product ? [data.data.product] : []);
+
+                          if (products.length > 0) {
+                            products.forEach((product, index) => {
+                            console.log(`Product ${index + 1}:`, product);
+
+                            if (product.color) {
+                              const colorValue = product.color; 
+                              const colorSelect = $("#color_closed");
+                              
+                              let selected = false;
+                              colorSelect.find('option').each(function() {
+                                const optionText = $(this).text();
+                                if (optionText.toLowerCase() === colorValue.toLowerCase()) {
+                                  $(this).prop('selected', true);
+                                  selected = true;
+                                  console.log('Color selected:', optionText);
+                                  return false;
+                                }
+                              });
+                                
+                              if (!selected) {
+                                console.log('Color not found in options:', colorValue);
+                              }
+
+                            }
+
+                            $(`#product_types_closed`).val(product.product_type || 'Select Product Type');
+                            $(`select[name='product_brand_closed']`).val(product.brand || 'Select Product Brand');
+                            $(`input[name='model_name_closed']`).val(product.model_name || '');
+                            $("input[name='model_number_closed']").val(product.model_number || '');
+                            $("input[name='product_configurations_closed']").val(product.configuration || '');
+                            $("input[name='lock_password_closed']").val(product.password_info || '');
+                            $("input[name='serial_number_1_closed']").val(product.serial_number_1 || '');
+                            $("input[name='serial_number_2_closed']").val(product.serial_number_2 || '');
+                            $(`input[name="status"][value="${product.status}"]`).prop('checked', true);
+                            clearAllTags();
+                            loadReportedProblems(product.reported_problems);
+                            $("input[name='product_condition_closed']").val(product.product_condition);
+                            $("input[name='estimated_cost_closed']").val(product.estimated_cost);
+                            $("input[name='advance_paid_closed']").val(product.advance_paid);
+
+                          });
+
+                        }
+
+
+                        // end closed
+
+                      } else if (currentStatus === 'DELIVERED') {
+
+                        console.log('Job Sheet is DELIVERED - Work finished');
+
+
+                          console.log('Job Sheet is OPEN - Currently being processed');
+
+                        const customer = Array.isArray(data.data.customer) 
+                        ? data.data.customer[0] 
+                        : data.data.customer;
+              
+                        if (customer) {
+                          $("#customer_title_delivered").val(customer.surname || 'Select');
+                          $("input[name='first_name_delivered']").val(customer.first_name || '');
+                          $("input[name='last_name_delivered']").val(customer.last_name || '');
+                          $("input[name='mobile_number_delivered']").val(customer.mobile_number || '');
+                          $("input[name='alternate_number_delivered']").val(customer.alternate_mobile_number || '');
+                          $("input[name='email_address_delivered']").val(customer.email_id || '');
+                          $("textarea[name='Address1_delivered']").val(customer.address1 || '');
+                          $("textarea[name='Address2_delivered']").val(customer.address2 || '');
+                          $("input[name='gstin_delivered']").val(customer.gstin || '');
+
+                          if (Array.isArray(data.data.customer)) {
+                            data.data.customer.forEach((customer, index) => {
+                              console.log(`Customer ${index + 1}:`, customer);
+                            });
+                          }
+                        }
+
+
+
+                      const receivedItems = data.data.received_items;
+                      console.log('Received Items Data:', receivedItems);
+
+                      if (receivedItems) {
+                        const container = document.getElementById("receivedItems");
+                        if (container) {
+                          idx = 0;
+                        }
+
+                        if (Array.isArray(receivedItems)) {
+                          console.log(`Total received items: ${receivedItems.length}`);
+                      
+                        receivedItems.forEach((item, index) => {
+                          console.log(`Received Item ${index + 1}:`, item);
+                          console.log(`  - Item Name: ${item.item_name}`);
+                          console.log(`  - Reference: ${item.reference_number}`);
+                          console.log(`  - Created: ${item.created_at}`);
+                            
+                          addItemWithData(item.item_name, item.reference_number);
+                        });
+                            
+                          } else {
+                            console.log('Single received item:', receivedItems);
+                            addItemWithData(receivedItems.item_name, receivedItems.reference_number);
+                          }
+                        }
+
+
+
+
+                         const initialCheck = data.data.initial_check;
+                        console.log('Initial Check Data:', initialCheck);
+
+                        if (initialCheck) {
+                          console.log('=== INITIAL CHECK DATA FOUND ===');
+                          $("input[name='int_date_delivered']").val(initialCheck.initial_check_date)
+                          $("#problem_diagnosed_delivered").val(initialCheck.problem_diagnosed)
+                    
+                          if (initialCheck.created_by) {
+                            console.log(`Created By: ${initialCheck.created_by.full_name} (${initialCheck.created_by.username})`);
+                            console.log(`Created At: ${initialCheck.created_at}`);
+                          } else {
+                            console.log('Created By: Not set');
+                          }
+                          
+                          console.log('=== END INITIAL CHECK DATA ===');
+                        } else {
+                          console.log('No initial check data available');
+                        }
+
+
+
+
+
+
+                      } else if (currentStatus === 'IN_PROGRESS') {
+
+                            console.log('Job Sheet is IN_PROGRESS - Work is ongoing');
+                     
+                      } else {
+                        console.log(`Job Sheet Status: ${currentStatus}`);
+                      }
+                        
+                    } else {
+                      console.error('Error loading job sheet:', data.error);
+                      alert('Error: ' + (data.message || data.error));
+                    }
+                  })
+                  .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Failed to fetch job sheet data. Please try again.');
+                  });
+              }
+
+
+
+              function clearAllTags() {
+                  $('.issue-tag').remove();
+                  updateHiddenTags();
+                  togglePlaceholder();
+              }
+
+
+
+              function loadReportedProblems(problems) {
+                  if (!problems) return;
+                  
+                  let problemsArray = [];
+                  
+                if (Array.isArray(problems)) {
+                    problemsArray = problems;
+                } else if (typeof problems === 'string') {
+                    problemsArray = problems.split(',').map(p => p.trim());
+                }
+                
+                problemsArray.forEach(problem => {
+                    if (problem && problem.trim()) {
+                        addIssueTag(problem);
+                    }
+                });
+            }
+
+
+            function addIssueTag(problem) {
+              const tag = $(`
+                  <div class="issue-tag" data-value="${problem}">
+                      ${problem} <span class="remove-tag">×</span>
+                  </div>
+              `);
+
+
+              
+              tag.find('.remove-tag').on('click', function() {
+                  tag.remove();
+                  updateHiddenTags();
+                  togglePlaceholder();
+                  
+                  $('.issue-input').trigger('input');
+              });
+
+                
+              $('.issue-box .issue-input').before(tag);
+                updateHiddenTags();
+                togglePlaceholder();
+              }
+
+
+            function updateHiddenTags() {
+                const tags = [];
+                $('.issue-tag').each(function() {
+                    tags.push($(this).data('value'));
+                });
+                $('#problem_reported_tags').val(tags.join(','));
+                console.log('Updated hidden tags:', tags);
+            }
+
+            function togglePlaceholder() {
+                const $placeholder = $('.issue-placeholder');
+                if ($('.issue-tag').length > 0) {
+                    $placeholder.hide();
+                } else {
+                    $placeholder.show();
+                }
+            }
+
+          $(document).on('keypress', '.issue-input', function(e) {
+              if (e.which === 13) { 
+                  e.preventDefault();
+                  const value = $(this).val().trim();
+                  if (value) {
+                      addIssueTag(value);
+                      $(this).val('');
+                  }
+              }
+          });
+
+
+
+
+</script>
+
+
+{% endblock content %}

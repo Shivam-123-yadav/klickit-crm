@@ -1,0 +1,970 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+ <!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<!-- Bootstrap Datepicker -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+ 
+<div class="service-page">
+<!-- Top Navigation Tabs -->
+<ul class="nav top-tabs px-3" role="tablist"> 
+  <li class="nav-item">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inhouse">In-house Services</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#escalated">Escalated Services</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#requests">Requests</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#customers">Customers</button>
+  </li>
+</ul>
+
+<div class="tab-content">
+
+<!-- In-house Services TAB -->
+<div class="tab-pane fade show active" id="inhouse">
+
+  <!-- Service Header -->
+  <div class="service-header d-flex justify-content-between align-items-center">
+    <div>
+      <div class="service-title">Service</div>
+      <div class="service-desc">
+        Create new job sheets, manage services and generate invoices.
+      </div>
+    </div>
+
+    <button class="btn btn-main" id="create_jobsheet">
+      <i class="fas fa-ticket-alt rotate135 me-2"></i> CREATE NEW JOB SHEET
+    </button>
+  </div><!--service-header end-->
+
+  <!-- service Box -->
+  
+    <div class="service-box">
+
+      <div class="servicelist-box"> 
+    
+    <!-- FILTER ROW -->
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-md-4">
+        <div class="input-group">
+          <select class="form-select form-select-sm" style="max-width:140px">
+            <option>Jobsheet No.</option>
+            <option>Name</option>
+            <option>Invoice No.</option>
+            <option>Email ID.</option>
+          </select>
+          <input type="text" class="form-control form-select-sm" placeholder="Search by Mobile No">
+        </div>
+      </div>
+      <div class="col-md-8 text-end">
+        <div class="d-inline-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
+          <select class="form-select form-select-sm">
+            <option value="Internal">Internal</option>
+            <option value="External">External</option>
+          </select>
+          <select class="form-select form-select-sm">
+            <option value="">Select</option>
+            <option value="Deepak">Deepak</option>
+            <option value="Bapu">Bapu</option>
+          </select>
+          <select class="form-select form-select-sm">
+            <option value="Created Date">Created Date</option>
+            <option value="Billing Date">Billing Date</option>
+          </select>
+          <!--      <input type="date" class="form-control form-control-sm">--> 
+          <!--      <input type="date" class="form-control form-control-sm">-->
+          
+          <div class="datepicker-box">
+            <input placeholder="From" type="date" id="fromDate" class="form-control form-control-sm">
+            <i class="fas fa-calendar-alt"></i></div>
+          <div class="datepicker-box">
+            <input placeholder="To" type="date" id="toDate" class="form-control form-control-sm">
+            <i class="fas fa-calendar-alt"></i></div>
+          
+          <!-- STATUS FILTER -->
+          <div class="dropdown">
+            <button class="btn filterbtn btn-light btn-sm d-flex align-items-center gap-1 "
+                data-bs-toggle="dropdown"> <span class="color-dot badge-open"></span> <span class="color-dot badge-requested"></span> <span class="color-dot badge-on-visit"></span> <span class="color-dot badge-delivered"></span> <span class="color-dot badge-out-for-delivery"></span> <span class="color-dot badge-pending-payment"></span> <span class="color-dot badge-pending"></span> <span class="color-dot badge-closed"></span> <i class="fa fa-filter"></i> </button>
+            <div class="dropdown-menu dropdown-menu-end scrollbar1 p-0" style="width:200px">
+              <label class="d-flex gap-2">
+                <input type="checkbox" value="ALL" checked onchange="filterStatus(this)">
+                <span class="badge bg-primary"></span>All </label>
+              <div id="statusList"></div>
+            </div>
+          </div>
+          
+          <!-- SETTINGS (UNCHANGED) -->
+          <div class="dropdown">
+            <button class="btn settingbtn btn-light btn-sm" data-bs-toggle="dropdown"> <i class="fa fa-gear"></i> </button>
+            <div class="dropdown-menu dropdown-menu-end p-0 scrollbar2">
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(0)">
+                Mode</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(1)">
+                Date</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(2)">
+                Job Sheet No</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(3)">
+                IMEI No</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(4)">
+                Mobile No</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(5)">
+                Product Type</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(6)">
+                Customer Name</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(7)">
+                Status</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(8)">
+                TAT</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(9)">
+                Cureent Assignee</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(10)">
+                Service Type</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(11)">
+                Invoice No.</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(12)">
+                Product Name</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(13)">
+                Model</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(14)">
+                Quotation Status</label>
+              <label>
+                <input type="checkbox" checked onclick="toggleCol(15)">
+                Escalated To</label>
+            </div>
+          </div>
+          <!--dropdown end --> 
+        </div>
+      </div>
+      <!-- col-8 end --> 
+    </div>
+    <!-- row end --> 
+    
+    <!-- PAGE SIZE -->
+    <div class="d-flex justify-content-sm-end justify-content-start mb-2">
+      <div class="text-end"> <a href="#" class="text-primary small d-block mb-1">Clear Filter</a>
+        <label class="small fw-semibold me-1">Page Size</label>
+        <select id="pageSize" class="form-select form-select-sm d-inline-block" style="width:90px">
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- TABLE -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Date</th>
+            <th>Job Sheet</th>
+            <th>IMEI</th>
+            <th>Mobile</th>
+            <th>Product Type</th>
+            <th>Customer Name</th>
+            <th>Status</th>
+            <th>TAT</th>
+            <th>Cureent Assignee</th>
+            <th>Service Type</th>
+            <th>Invoice No.</th>
+            <th>Product Name</th>
+            <th>Model</th>
+            <th>Quotation Status</th>
+            <th>Escalated To</th>
+            <th>Action</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="jobTable">
+          <tr data-status="Open">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>2-Feb-2026</td>
+            <td>IJS14</td>
+            <td></td>
+            <td>9892687870</td>
+            <td>Apple</td>
+            <td>Vinod</td>
+            <td><span class="badge badge-open">Open</span></td>
+            <td>0</td>
+            <td>Deepak</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Requested">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>2-Feb-2026</td>
+            <td>IJS14</td>
+            <td></td>
+            <td>9892687870</td>
+            <td>Apple</td>
+            <td>Vinod</td>
+            <td><span class="badge badge-requested">Requested</span></td>
+            <td>0</td>
+            <td>Deepak</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Cancelled">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>29-Jan-2026</td>
+            <td>IJS12</td>
+            <td>456</td>
+            <td>7738669775</td>
+            <td>Samsung</td>
+            <td>Sahani</td>
+            <td><span class="badge badge-cancelled">Cancelled</span></td>
+            <td>3</td>
+            <td>Deepak</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="On-Visit">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>2-Feb-2026</td>
+            <td>IJS14</td>
+            <td></td>
+            <td>9892687870</td>
+            <td>Apple</td>
+            <td>Vinod</td>
+            <td><span class="badge badge-on-visit">On-Visit</span></td>
+            <td>0</td>
+            <td>Deepak</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Picked-Up">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>2-Feb-2026</td>
+            <td>IJS14</td>
+            <td></td>
+            <td>9892687870</td>
+            <td>Apple</td>
+            <td>Vinod</td>
+            <td><span class="badge badge-picked-up">Picked-Up</span></td>
+            <td>0</td>
+            <td>Deepak</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Initial-Check">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-initial-check">Initial-Check</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Pending">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Parts-Pending">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-parts-pending">Parts-Pending</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="RWR">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-rwr">RWR</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Closed">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-closed">Closed</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Escalated">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-escalated">Escalated</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Escalation-Intrasit">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-escalation-intrasit">Escalation-Intrasit</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Escalation-Received">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-escalation-received">Escalation-Received</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Escalation-Intrasit-PNA">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-escalation-intrasit-pna">Escalation-Intrasit-PNA</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Pre-Invoice">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-pre-invoice">Pre-Invoice</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Out-For-Delivery">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-out-for-delivery">Out-For-Delivery</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Pending-Payment">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>28-Jan-2026</td>
+            <td>IJS11</td>
+            <td>9988</td>
+            <td>9876543210</td>
+            <td>OnePlus</td>
+            <td>Rahul</td>
+            <td><span class="badge badge-pending-payment">Pending-Payment</span></td>
+            <td>1</td>
+            <td>Ajay</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+          <tr data-status="Delivered">
+            <td><div class="mode-icon"><i class="fa fa-person-walking"></i></div></td>
+            <td>27-Jan-2026</td>
+            <td>IJS10</td>
+            <td>7766</td>
+            <td>9988776655</td>
+            <td>MI</td>
+            <td>Suresh</td>
+            <td><span class="badge badge-delivered">Delivered</span></td>
+            <td>2</td>
+            <td>Amit</td>
+            <td>warranty</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>44</td>
+            <td>55</td>
+            <td><button class="next-btn">Next <i class="fas fa-step-forward"></i></button></td>
+            <td data-label="Action" class="text-center"><div class="dropdown">
+                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown"> <i class="fas fa-ellipsis-v"></i> </button>
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                </ul>
+              </div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> 
+
+      
+
+      
+
+    </div><!-- service-box end -->
+  
+
+</div><!--inhouse end -->
+
+<!-- Other Tabs Dummy Content -->
+<div class="tab-pane fade" id="escalated">
+  <div class="p-4">Escalated Services Content Here...</div>
+</div><!--escalated end-->
+
+<div class="tab-pane fade" id="requests">
+  <div class="p-4">Requests Content Here...</div>
+</div><!--requests end-->
+
+<div class="tab-pane fade" id="customers">
+  <div class="p-4">Customers Content Here...</div>
+</div><!--customers end-->
+
+</div><!--tab-content end-->
+</div><!--service-page end-->
+<!-- ================= Branch MODAL ================= -->
+
+ 
+	
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script>
+
+
+$("#create_jobsheet").on('click',function(){
+  window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+});
+
+
+$("#create_jobsheet_second").on('click',function(){
+  window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+});
+
+</script>
+	 
+ 
+ 
+ 
+
+<!-- Datepicker --> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script> 
+<script>
+/* ===== CALENDAR LOGIC ONLY ===== */
+$(function(){
+  $("#fromDate, #toDate").attr("type","text");
+
+  $("#fromDate").datepicker({
+    format:"dd-M-yyyy",
+    autoclose:true,
+    todayHighlight:true
+  }).on("changeDate", function(e){
+    $("#toDate").datepicker("setStartDate", e.date);
+    $("#toDate").val("");
+  });
+
+  $("#toDate").datepicker({
+    format:"dd-M-yyyy",
+    autoclose:true,
+    todayHighlight:true
+  });
+});
+</script> 
+<script>
+/* FILTER BY COLOR AND MODE	*/
+const statuses = [
+   	
+	{name:"Open", cls:"badge-open"},
+	{name:"Requested", cls:"badge-requested"},
+	{name:"Cancelled", cls:"badge-cancelled"},
+	{name:"On-Visit", cls:"badge-on-visit"},
+	{name:"Picked-Up", cls:"badge-picked-up"},
+	{name:"Initial-Check", cls:"badge-initial-check"},
+	{name:"Pending", cls:"badge-pending"},
+	{name:"Parts-Pending", cls:"badge-parts-pending"},
+	{name:"RWR", cls:"badge-rwr"},
+	{name:"Closed", cls:"badge-closed"},
+	{name:"Escalated", cls:"badge-escalated"},
+	{name:"Escalation-Intrasit", cls:"badge-escalation-intrasit"},
+	{name:"Escalation-Received", cls:"badge-escalation-received"},
+	{name:"Escalation-Intrasit-PNA", cls:"badge-escalation-intrasit-pna"},
+	{name:"Pre-Invoice", cls:"badge-pre-invoice"},
+	{name:"Out-For-Delivery", cls:"badge-out-for-delivery"},
+	{name:"Pending-Payment", cls:"badge-pending-payment"},
+	{name:"Delivered", cls:"badge-delivered"}	
+	
+	];
+
+function buildStatusList(){
+  const list = document.getElementById("statusList");
+  list.innerHTML = "";
+  statuses.forEach(s=>{
+    const count = document.querySelectorAll(`tr[data-status="${s.name}"]`).length;
+    list.innerHTML += `
+
+      <label class="d-flex gap-2" style="">
+        <input type="checkbox" value="${s.name}" checked onchange="filterStatus(this)">
+        <span class="badge badge-icon ${s.cls}"></span>${s.name}
+        <span class="count">(${count})</span>
+      </label>
+
+`;
+  });
+}
+
+function filterStatus(el){
+  const all = document.querySelector('input[value="ALL"]');
+  const items = [...document.querySelectorAll('#statusList input')];
+
+  if(el.value==="ALL"){
+    items.forEach(i=>i.checked = el.checked);
+  }
+
+  all.checked = items.every(i=>i.checked);
+
+  const active = items.filter(i=>i.checked).map(i=>i.value);
+  localStorage.setItem("jobStatus", JSON.stringify(active));
+
+  document.querySelectorAll("#jobTable tr").forEach(r=>{
+    r.style.display = active.includes(r.dataset.status) ? "" : "none";
+  });
+}
+
+function restoreFilter(){
+  const saved = JSON.parse(localStorage.getItem("jobStatus"));
+  if(!saved) return;
+  document.querySelectorAll('#statusList input').forEach(i=>{
+    i.checked = saved.includes(i.value);
+  });
+  filterStatus({value:""});
+}
+
+function toggleCol(index){
+  document.querySelectorAll("table tr").forEach(r=>{
+    r.cells[index].classList.toggle("d-none");
+  });
+}
+
+buildStatusList();
+restoreFilter();
+</script>
+
+
+{% endblock content %}

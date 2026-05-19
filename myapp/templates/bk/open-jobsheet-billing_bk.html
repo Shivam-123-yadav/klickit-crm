@@ -1,0 +1,902 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+
+</style>
+<div class="main-content">
+    <div class="createquotation">
+         
+
+
+<!-- ================= SERVICE ================= -->
+<!-- <div class="section-header" data-bs-toggle="collapse" data-bs-target="#service">
+<i class="fa fa-minus"></i> 
+</div> -->
+
+<div id="service" class="collapse show section-body">
+<div class="row">
+  <div class="servicehead">Service</div>
+<div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue">5J52 405</div></div>
+<div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue">12-Jan-2026</div></div>
+<div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue">02:25 PM</div></div>
+</div>
+</div>
+
+<!-- ================= CUSTOMER ================= -->
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+<i class="fa fa-plus"></i> Customer Information
+<span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+</div>
+<div id="customer" class="collapse section-body">
+<div class="row g-3">
+<div class="col-md-3">
+<label>First Name:</label>
+<div class="despvalue">Bapu</div>
+</div>
+<div class="col-md-3">
+<label>Last Name:</label>
+<div class="despvalue">Sonar</div>
+</div>
+<div class="col-md-3">
+<label>Mobile Number:</label>
+<div class="despvalue">9892687807</div>
+</div>
+<div class="col-md-3">
+<label>Alternate Mobile Number:</label>
+<div class="despvalue">-</div>
+</div>  
+<div class="col-md-3">
+<label>Email ID:</label>
+<div class="despvalue">bapu44@gmail.com</div>
+</div>
+<div class="col-md-3">
+<label>Address:</label>
+<div class="despvalue">Mumbai</div>
+</div>
+	<div class="col-md-3">
+<label>Address:</label>
+<div class="despvalue">-</div>
+</div>
+</div>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+<i class="fa fa-plus"></i> Product Information
+<span class="float-end">( Premium Audio, Bose, 234567890 )</span>
+</div>
+<div id="product" class="collapse section-body">
+<div class="row g-3">
+<div class="col-md-3"><label>Product Type:</label><div class="despvalue">Premium Audio</div></div>
+<div class="col-md-3"><label>Brand:</label><div class="despvalue">Bose</div></div>
+<div class="col-md-3"><label>Model:</label><div class="despvalue">Revolve</div></div>
+<div class="col-md-3"><label>Model Number:</label><div class="despvalue">-</div></div>
+
+<div class="col-md-3"><label>Colour of the product:</label><div class="despvalue">Black</div></div>
+	<div class="col-md-3"><label>Product Configuration:</label><div class="despvalue">-</div></div>
+	<div class="col-md-3"><label>Password/Passcode/Patten Lock:</label><div class="despvalue">-</div></div>
+
+<div class="col-md-3"><label>Sl No. 1:</label><div class="despvalue">234567890</div></div>
+<div class="col-md-3"><label>Sl No. 2:</label><div class="despvalue">-</div></div>
+	
+	<div class="col-md-3"><label>Product Status</label><div class="despvalue">NON_WARRANTY</div></div>
+
+<div class="col-md-3">
+<label>Problem reported by the customer:</label>
+<div class="despvalue">Sound distortion, battery issue</div>
+</div>
+<div class="col-md-3">
+<label>Condition of the product:</label>
+<div class="despvalue">Used</div>
+</div>
+
+<div class="col-md-3"><label>Front Desk Executive:</label><div class="despvalue">-</div></div>
+<div class="col-md-3"><label>Estimated Cost (Rs.):</label><div class="despvalue">2360</div></div>
+<div class="col-md-3"><label>Advance Paid (Rs.):</label><div class="despvalue">2360</div></div>
+<div class="col-md-3"><label>Received Items:</label><div class="despvalue">Speaker</div></div>
+</div>
+</div>
+
+ 
+ <!-- ================= Initial Check Information ================= -->
+<div>
+    <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+    <i class="fa fa-plus"></i> Initial Check Information
+    <span class="float-end">( 16-Feb-2026 )</span>
+    </div>
+    <div id="initial" class="collapse section-body">
+    <div class="row g-3">
+    <div class="col-md-3">
+    <label>Date*</label>
+    <div class="despvalue">16-Feb-2026</div>
+    </div>
+    <div class="col-md-3">
+    <label>Incharge</label>
+    <div class="despvalue">-</div>
+    </div>
+    <div class="col-md-3">
+    <label>Revised Estimate</label>
+    <div class="despvalue">-</div>
+    </div>
+    
+    
+    <div class="col-md-3">
+    <label>Problem Diagnosed*</label>
+    <div class="despvalue">test</div>
+    </div>
+        
+
+    </div>
+    </div>
+</div>
+
+
+
+<!-- ================= SERVICE INFO ================= -->
+<div id="serviceInfofinal">
+	<div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+<i class="fa fa-plus"></i> Service Information
+ <span class="float-end"> ( 18-Feb-2026 )  </span>
+</div>
+	
+<div id="serviceInfo" class="collapse section-body">
+
+  <div class="row g-3">
+        <div class="col-md-3"><label>Service Date:</label><div class="despvalue">18-Feb-2026</div></div>
+        <div class="col-md-3"><label>Service Incharge:</label><div class="despvalue">--</div></div>
+        <div class="col-md-3"><label>Service Remarks(Internal):</label><div class="despvalue">--</div></div>
+
+        <div class="col-md-3"><label>Customer Remarks </label><div class="despvalue">--</div></div>
+        </div>
+ 
+
+</div> <!-- serviceinfo end-->
+	
+	</div> <!-- serviceInfofinal end  -->
+
+
+
+
+
+
+
+<!-- ================= QUOTATION ================= -->
+
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#quotationInfo">
+<i class="fa fa-minus"></i>  Billing Information (Rs.) 
+</div>
+
+<div id="quotationInfo" class="collapse show section-body">
+
+ 
+
+      
+     
+
+
+
+<div class="row mb-3">
+
+    <div class="mb-3">
+        <label class="form-list-label">Service Type</label>
+        <br />
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="Free Service"
+            
+            onclick="toggleForm()"
+          />
+          Free Service
+        </label>
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="Paid Service"
+            checked
+            onclick="toggleForm()"
+          />
+          Paid Service
+        </label>
+       
+
+<!-- <div class="col-md-4">
+<label>Quotation Number Sequence</label>
+<select class="form-select">
+<option>DEFAULT-QUOTATION5</option>
+</select>
+</div>
+
+<div class="col-md-4">
+<label>Quotation Number</label>
+<div class="mt-2 fw-bold">5Q394</div>
+</div> -->
+</div>
+
+<!-- ================= SERVICE CHARGES ================= -->
+<div style="display: block;">
+<h6 class="component-table-hdg">Service Charges</h6>
+
+<div class="table-responsive">
+<table class="table table-bordered job-lists-table align-middle" id="serviceTable">
+<thead class=" ">
+<tr>
+<th>Rate Including Tax</th>
+<th>Service Name</th>
+<th>SAC No.</th>
+<th>Charges</th>
+<th>Discount</th>
+<th>Sub Total</th>
+<th>Select Tax</th>
+<th>Tax(%)</th>
+<th>Tax Amount(Rs.)</th>
+<th>Total</th>
+<th></th>
+</tr>
+</thead>
+<tbody></tbody>
+
+<tfoot>
+<tr class="fw-bold bg-light">
+<td class="text-end">Total</td>
+   
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+<td id="serviceSubTotalTotal" class="text-center">0.00</td>
+<td></td>
+<td></td>
+<td id="serviceTaxTotal" class="text-center">0.00</td>
+<td id="serviceGrandTotal" class="text-center">0.00</td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+</div>
+
+<button class="btn add-item btn-sm mb-3" onclick="addServiceRow()"><i class="fas fa-plus"></i> ADD</button>
+
+<!-- ================= COMPONENT CHARGES ================= -->
+
+<h6 class="component-table-hdg">Component Charges</h6>
+
+<div class="table-responsive">
+<table class="table table-bordered job-lists-table align-middle" id="componentTable">
+<thead class=" ">
+<tr>
+<th>Rate Including Tax</th>
+<th>Name</th>
+<th>Batch</th>
+<th>Warranty</th>
+<th>HSN Code</th>
+<th>Unit Quantity</th>
+<th>Rate</th>
+<th>Discount per Unit Quantity (Rs.)</th>
+<th>Sub Total</th>
+<th>Select Tax Class</th>
+<th>Tax(%)</th>
+<th>Tax Amount (Rs.)</th>
+<th>Total (Rs.)</th>
+<th></th>
+</tr>
+</thead>
+<tbody></tbody>
+<tfoot>
+<tr class="fw-bold bg-light">
+    <td class="text-end">Total</td> 
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td id="componentSubTotalTotal" class="text-center">0.00</td>
+    <td></td>
+<td></td>
+    <td id="componentTaxTotal" class="text-center">0.00</td>
+<td id="componentGrandTotal" class="text-center">0.00</td>
+<td></td>
+     
+</tr>
+</tfoot>
+</table>
+</div>
+<div class="grandt mt-2">
+Grand Total: ₹ <span id="grandTotal">0.00</span>
+</div>
+<div class="d-flex gap-2 mb-2">
+<button class="btn add-item btn-sm" onclick="addInventoryRow()"><i class="fas fa-plus"></i> ADD SPARE PART FROM INVENTORY</button>
+<button class="btn add-item btn-sm" onclick="addManualRow()"><i class="fas fa-plus"></i> ADD SPARE PART</button>
+</div>
+
+</div> <!-- d-none -->
+
+</div> 
+	
+
+<div class="row mb-3">
+
+ <div class="col-md-3"><label>Advance Paid:</label><div class="despvalue">500 </div></div>
+        <div class="col-md-3"><label>Total Payable:</label><div class="despvalue">100</div></div>
+
+
+    <div class="col-md-12 mb-3 mt-2">
+        <label class="form-list-label">Move to</label>
+        <br />
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="delivery_status"
+            value="delivered"
+            checked
+            onclick="toggleForm()"
+          />
+          Delivered
+        </label>
+
+        
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+           name="delivery_status"
+            value="without_payment"
+            
+            onclick="toggleForm()"
+          />
+          Delivered without payment 
+        </label>
+       
+</div>
+
+<div class="col-md-3"  id="paymentField">
+    <label>Payment Method<span>*</span></label>
+<select class="form-select">
+<option value="0">Select</option>
+<option value="Cash">Cash</option>
+<option value="Card">Card</option>
+<option value="Cheque">Cheque</option>
+<option value="Paytm">Paytm</option>
+<option value="Netbanking">Netbanking</option>
+<option value="DD">DD</option>
+<option value="UPI">UPI</option>
+
+ 
+
+
+</select>
+
+</div>
+ 
+                        <div class="col-md-3" id="gstField">
+                            <label>GSTIN</label>
+                            <input class="form-control" name="service_remark_customer"> 
+                        </div>
+                        <div class="col-md-3" id="internalRemarkField">
+                            <label>Internal Remarks  <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+                            <input class="form-control" name="service_remark_internal">
+                        </div>
+                        <div class="col-md-3" id="customerRemarkField">
+                            <label>Remarks for Customer <span>*</span></label>
+                            <input class="form-control" name="service_remark_customer">
+                        </div>
+                     
+
+
+<div class="mt-3">
+	<div class="form-check mt-1 mb-2">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+</div>
+<div class="d-flex gap-1"><button class="btn btn-update">Submit</button>
+<button class="btn btn-cancle">Go to home</button></div>
+</div>
+
+</div>
+</div>
+         
+      
+ 
+ 
+ 
+
+ <script>
+
+// Toggle +/-
+document.querySelectorAll('.section-header').forEach(h=>{
+h.addEventListener('click',()=>{
+let icon=h.querySelector('i');
+icon.classList.toggle('fa-plus');
+icon.classList.toggle('fa-minus');
+});
+});
+
+// Remove row
+document.addEventListener("click",function(e){
+if(e.target.classList.contains("remove-row")){
+e.target.closest("tr").remove();
+calculateServiceTableTotal();
+calculateComponentTableTotal();
+calculateGrandTotal();
+}
+});
+
+//delivery status
+const radios = document.querySelectorAll('input[name="delivery_status"]');
+const paymentField = document.getElementById('paymentField');
+const customerRemarkField = document.getElementById('customerRemarkField');
+
+radios.forEach(radio => {
+    radio.addEventListener('change', function () {
+        if (this.value === 'without_payment') {
+            paymentField.style.display = 'none';
+            customerRemarkField.style.display = 'none';
+        } else {
+            paymentField.style.display = 'block';
+            customerRemarkField.style.display = 'block';
+        }
+    });
+});
+
+
+// ================= ADD SERVICE ROW =================
+
+function addServiceRow(){
+document.querySelector("#serviceTable tbody").insertAdjacentHTML("beforeend",`
+
+<tr>
+
+<td><input type="checkbox" class="form-check-input"></td>
+
+<td><input class="form-control"></td>
+
+<td><input class="form-control"></td>
+
+<td><input type="number" class="form-control serviceCharge" oninput="calculateService(this)"></td>
+
+<td><input type="number" class="form-control serviceDiscount" value="0" oninput="calculateService(this)"></td>
+
+<td class="serviceSubtotal text-center">0</td>
+
+<td>
+<select class="form-select serviceTax" onchange="calculateService(this)">
+<option value="0">Select</option>
+<option value="18">GST 18%</option>
+<option value="12">GST 12%</option>
+</select>
+</td>
+
+<td class="serviceTaxPercent text-center">0</td>
+
+<td class="serviceTaxAmount text-center">0</td>
+
+<td class="serviceTotal text-center fw-bold">0</td>
+
+<td><i class="fa fa-times remove-row"></i></td>
+
+</tr>
+
+`);
+}
+
+// ================= ADD INVENTORY ROW =================
+
+function addInventoryRow(){
+document.querySelector("#componentTable tbody").insertAdjacentHTML("beforeend",`
+
+<tr>
+
+<td><input type="checkbox" class="form-check-input"></td>
+
+<td>
+<select class="form-select">
+<option>Select Spare</option>
+<option>Speaker Driver</option>
+<option>Battery</option>
+<option>Motherboard</option>
+</select>
+</td>
+
+<td><select class="form-select"><option>Batch A</option></select></td>
+
+<td><select class="form-select"><option>Yes</option><option>No</option></select></td>
+
+<td><input class="form-control"></td>
+
+<td><input type="number" class="form-control qty" value="1" oninput="calculateComponent(this)"></td>
+
+<td><input type="number" class="form-control rate" oninput="calculateComponent(this)"></td>
+
+<td><input type="number" class="form-control discount" value="0" oninput="calculateComponent(this)"></td>
+
+<td class="subtotal text-center">0</td>
+
+<td>
+<select class="form-select taxSelect" onchange="calculateComponent(this)">
+<option value="0">Select</option>
+<option value="18">GST 18%</option>
+<option value="12">GST 12%</option>
+</select>
+</td>
+
+<td class="taxPercent text-center">0</td>
+
+<td class="taxAmount text-center">0</td>
+
+<td class="rowTotal text-center fw-bold">0</td>
+
+<td><i class="fa fa-times remove-row"></i></td>
+
+</tr>
+
+`);
+}
+
+// ================= ADD MANUAL ROW =================
+
+function addManualRow(){
+document.querySelector("#componentTable tbody").insertAdjacentHTML("beforeend",`
+
+<tr>
+
+<td><input type="checkbox" class="form-check-input"></td>
+
+<td><input class="form-control"></td>
+
+<td><input class="form-control"></td>
+
+<td><select class="form-select"><option>Yes</option><option>No</option></select></td>
+
+<td><input class="form-control"></td>
+
+<td><input type="number" class="form-control qty" value="1" oninput="calculateComponent(this)"></td>
+
+<td><input type="number" class="form-control rate" oninput="calculateComponent(this)"></td>
+
+<td><input type="number" class="form-control discount" value="0" oninput="calculateComponent(this)"></td>
+
+<td class="subtotal text-center">0</td>
+
+<td>
+<select class="form-select taxSelect" onchange="calculateComponent(this)">
+<option value="0">Select</option>
+<option value="18">GST 18%</option>
+<option value="12">GST 12%</option>
+</select>
+</td>
+
+<td class="taxPercent text-center">0</td>
+
+<td class="taxAmount text-center">0</td>
+
+<td class="rowTotal text-center fw-bold">0</td>
+
+<td><i class="fa fa-times remove-row"></i></td>
+
+</tr>
+
+`);
+}
+
+// ================= CALCULATIONS =================
+
+function calculateService(el){
+
+let row = el.closest("tr");
+
+let charge = parseFloat(row.querySelector(".serviceCharge").value) || 0;
+let discount = parseFloat(row.querySelector(".serviceDiscount").value) || 0;
+let taxPercent = parseFloat(row.querySelector(".serviceTax").value) || 0;
+
+let subtotal = charge - discount;
+let taxAmount = subtotal * (taxPercent/100);
+let total = subtotal + taxAmount;
+
+row.querySelector(".serviceSubtotal").innerText = subtotal.toFixed(2);
+row.querySelector(".serviceTaxPercent").innerText = taxPercent;
+row.querySelector(".serviceTaxAmount").innerText = taxAmount.toFixed(2);
+row.querySelector(".serviceTotal").innerText = total.toFixed(2);
+
+calculateServiceTableTotal();
+calculateGrandTotal();
+}
+
+function calculateServiceTableTotal(){
+
+let subTotalSum = 0;
+let taxSum = 0;
+let grandSum = 0;
+
+document.querySelectorAll("#serviceTable tbody tr").forEach(row=>{
+    subTotalSum += parseFloat(row.querySelector(".serviceSubtotal")?.innerText) || 0;
+    taxSum += parseFloat(row.querySelector(".serviceTaxAmount")?.innerText) || 0;
+    grandSum += parseFloat(row.querySelector(".serviceTotal")?.innerText) || 0;
+});
+
+document.getElementById("serviceSubTotalTotal").innerText = subTotalSum.toFixed(2);
+document.getElementById("serviceTaxTotal").innerText = taxSum.toFixed(2);
+document.getElementById("serviceGrandTotal").innerText = grandSum.toFixed(2);
+}
+
+function calculateComponent(el){
+let row = el.closest("tr");
+
+let qty = parseFloat(row.querySelector(".qty").value) || 0;
+let rate = parseFloat(row.querySelector(".rate").value) || 0;
+let discount = parseFloat(row.querySelector(".discount").value) || 0;
+let taxPercent = parseFloat(row.querySelector(".taxSelect").value) || 0;
+
+let subtotal = (qty * rate) - discount;
+let taxAmount = subtotal * (taxPercent/100);
+let total = subtotal + taxAmount;
+
+row.querySelector(".subtotal").innerText = subtotal.toFixed(2);
+row.querySelector(".taxPercent").innerText = taxPercent;
+row.querySelector(".taxAmount").innerText = taxAmount.toFixed(2);
+row.querySelector(".rowTotal").innerText = total.toFixed(2);
+
+calculateComponentTableTotal();
+calculateGrandTotal();
+}
+
+function calculateComponentTableTotal(){
+
+let subTotalSum = 0;
+let taxSum = 0;
+let grandSum = 0;
+
+document.querySelectorAll("#componentTable tbody tr").forEach(row=>{
+    subTotalSum += parseFloat(row.querySelector(".subtotal")?.innerText) || 0;
+    taxSum += parseFloat(row.querySelector(".taxAmount")?.innerText) || 0;
+    grandSum += parseFloat(row.querySelector(".rowTotal")?.innerText) || 0;
+});
+
+document.getElementById("componentSubTotalTotal").innerText = subTotalSum.toFixed(2);
+document.getElementById("componentTaxTotal").innerText = taxSum.toFixed(2);
+document.getElementById("componentGrandTotal").innerText = grandSum.toFixed(2);
+}
+
+function calculateGrandTotal(){
+let total = 0;
+
+document.querySelectorAll(".serviceTotal").forEach(el=>{
+total += parseFloat(el.innerText) || 0;
+});
+
+document.querySelectorAll(".rowTotal").forEach(el=>{
+total += parseFloat(el.innerText) || 0;
+});
+
+document.getElementById("grandTotal").innerText = total.toFixed(2);
+}
+
+
+
+
+
+
+
+
+            window.addEventListener('DOMContentLoaded', function() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const branchId = sessionStorage.getItem('selected_branch_id');
+                const jobSheetId = urlParams.get('job_sheet_id');
+
+                if (jobSheetId && branchId) {
+                    console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+                    
+                    fetch(`https://demo.boseservicecenter.co.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            console.log('Full Response Data:', data);
+                        
+                        const jobSheetStatus = data.job_sheet?.status;
+                        
+                        const initialCheckSection = document.querySelector('.section-header[data-bs-target="#initial"]')?.closest('.section-header')?.parentElement;
+                        
+                        if (initialCheckSection) {
+                            if (jobSheetStatus === 'OPEN') {
+                                initialCheckSection.style.display = 'none';
+                            } else {
+                                initialCheckSection.style.display = 'block';
+                            }
+                        }
+                        
+                    } else {
+                        console.log('API Response Status: failed');
+                        console.log('Error Message:', data.message || 'Unknown error');
+                        console.log('Full Error Response:', data);
+                    }
+                })
+        .catch(error => {
+            console.error('Fetch Error:', error);
+        });
+    } else {
+        console.log('Missing parameters:', {
+            jobSheetId: jobSheetId || 'missing',
+            branchId: branchId || 'missing'
+        });
+    }
+});
+
+
+
+
+
+
+
+window.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const branchId = sessionStorage.getItem('selected_branch_id');
+    const jobSheetId = urlParams.get('job_sheet_id');
+
+    if (jobSheetId && branchId) {
+        console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+        
+        fetch(`https://demo.boseservicecenter.co.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                console.log(data);
+                populateAllSections(data);
+            }
+        })
+        .catch(error => console.error('Error fetching data:', error));
+    }
+});
+
+function populateAllSections(data) {
+    // Populate Service/Job Sheet section
+    populateServiceSection(data.job_sheet);
+    
+    // Populate Customer section
+    populateCustomerSection(data.customer);
+    
+    // Populate Product section
+    populateProductSection(data.product);
+}
+
+function populateServiceSection(jobSheet) {
+    // Job Sheet Number
+    const jobSheetNumberEl = document.querySelector('#service .despvalue');
+    if (jobSheetNumberEl) {
+        jobSheetNumberEl.textContent = jobSheet.number || '-';
+    }
+    
+    // Created Date and Time
+    if (jobSheet.created_date) {
+        const dateObj = new Date(jobSheet.created_date);
+        
+        // Format date as DD-MMM-YYYY (e.g., 18-Feb-2026)
+        const formattedDate = dateObj.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        }).replace(/ /g, '-');
+        
+        // Format time as HH:MM AM/PM
+        const formattedTime = dateObj.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        });
+        
+        // Find all despvalue elements in service section and update accordingly
+        const despValues = document.querySelectorAll('#service .despvalue');
+        if (despValues.length >= 3) {
+            despValues[1].textContent = formattedDate; // Date
+            despValues[2].textContent = formattedTime; // Time
+        }
+    }
+}
+
+function populateCustomerSection(customer) {
+    // Split full name into first and last name
+    const nameParts = (customer.name || '-').split(' ');
+    const firstName = nameParts[0] || '-';
+    const lastName = nameParts.slice(1).join(' ') || '-';
+    
+    // Update customer information in the collapse header
+    const customerHeaderSpan = document.querySelector('[data-bs-target="#customer"] .float-end');
+    if (customerHeaderSpan) {
+        customerHeaderSpan.textContent = `( ${customer.name || '-'}, ${customer.mobile || '-'}, ${customer.email || '-'} )`;
+    }
+    
+    // Get all despvalue elements in customer section
+    const despValues = document.querySelectorAll('#customer .despvalue');
+    
+    // Map the elements to their corresponding fields (adjust indices based on your HTML structure)
+    const fieldMappings = [
+        { index: 0, value: firstName },                          // First Name
+        { index: 1, value: lastName },                           // Last Name
+        { index: 2, value: customer.mobile || '-' },             // Mobile
+        { index: 3, value: customer.alternate_mobile_no || '-' }, // Alternate Mobile
+        { index: 4, value: customer.email || '-' },              // Email
+        { index: 5, value: customer.address || '-' },            // Address
+        { index: 6, value: customer.address2 || '-' }            // Address 2
+    ];
+    
+    fieldMappings.forEach(mapping => {
+        if (despValues[mapping.index]) {
+            despValues[mapping.index].textContent = mapping.value;
+        }
+    });
+}
+
+function populateProductSection(product) {
+    // Update product information in the collapse header
+    const productHeaderSpan = document.querySelector('[data-bs-target="#product"] .float-end');
+    if (productHeaderSpan) {
+        productHeaderSpan.textContent = `( ${product.type || '-'}, ${product.brand || '-'}, ${product.serial || '-'} )`;
+    }
+    
+    // Get all despvalue elements in product section
+    const despValues = document.querySelectorAll('#product .despvalue');
+    
+    // Format problems array to string
+    const problemsText = product.problems && product.problems.length > 0 
+        ? product.problems.join(', ') 
+        : '-';
+    
+    // Map the elements to their corresponding fields (adjust indices based on your HTML structure)
+    const fieldMappings = [
+        { index: 0, value: product.type || '-' },                 // Product Type
+        { index: 1, value: product.brand || '-' },                // Brand
+        { index: 2, value: product.model || '-' },                // Model
+        { index: 3, value: product.model_number || '-' },         // Model Number
+        { index: 4, value: product.color || '-' },                // Color
+        { index: 5, value: product.configuration || '-' },        // Configuration
+        { index: 6, value: product.password_lock_pattern || '-' }, // Password/Pattern
+        { index: 7, value: product.serial || '-' },               // Serial No. 1
+        { index: 8, value: product.serial_2 || '-' },             // Serial No. 2
+        { index: 9, value: product.product_condition || '-' },    // Product Status/Condition
+        { index: 10, value: problemsText },                       // Problem reported
+        { index: 11, value: product.product_condition || '-' },   // Condition of product
+        { index: 12, value: product.created_by_name || '-' },     // Front Desk Executive
+        { index: 13, value: product.estimated_cost || '0' },      // Estimated Cost
+        { index: 14, value: product.advance_paid || '0' },        // Advance Paid
+        { index: 15, value: product.items || '-' }                // Received Items
+    ];
+    
+    fieldMappings.forEach(mapping => {
+        if (despValues[mapping.index]) {
+            despValues[mapping.index].textContent = mapping.value;
+        }
+    });
+}
+
+// Helper function to format date if needed (alternative approach)
+function formatDate(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    }).replace(/ /g, '-');
+}
+
+function formatTime(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+}
+
+
+</script>
+
+ 
+
+
+
+{% endblock content %}

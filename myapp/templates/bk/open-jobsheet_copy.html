@@ -1,0 +1,415 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+
+</style>
+<div class="main-content">
+    <div class="opnejobsheet">
+         
+
+
+<!-- ================= SERVICE ================= -->
+<!-- <div class="section-header" data-bs-toggle="collapse" data-bs-target="#service">
+<i class="fa fa-minus"></i> 
+</div> -->
+
+<div id="service" class="collapse show section-body">
+<div class="row">
+  <div class="servicehead">Service</div>
+<div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue">5J52 405</div></div>
+<div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue">12-Jan-2026</div></div>
+<div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue">02:25 PM</div></div>
+</div>
+</div>
+
+<!-- ================= CUSTOMER ================= -->
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+<i class="fa fa-plus"></i> Customer Information
+<span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+</div>
+<div id="customer" class="collapse section-body">
+<div class="row g-3">
+<div class="col-md-3">
+<label>First Name:</label>
+<div class="despvalue">Bapu</div>
+</div>
+<div class="col-md-3">
+<label>Last Name:</label>
+<div class="despvalue">Sonar</div>
+</div>
+<div class="col-md-3">
+<label>Mobile Number:</label>
+<div class="despvalue">9892687807</div>
+</div>
+<div class="col-md-3">
+<label>Alternate Mobile Number:</label>
+<div class="despvalue">-</div>
+</div>
+<div class="col-md-3">
+<label>Email ID:</label>
+<div class="despvalue">bapu44@gmail.com</div>
+</div>
+<div class="col-md-3">
+<label>Address:</label>
+<div class="despvalue">Mumbai</div>
+</div>
+	<div class="col-md-3">
+<label>Address:</label>
+<div class="despvalue">-</div>
+</div>
+</div>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+<i class="fa fa-plus"></i> Product Information
+<span class="float-end">( Premium Audio, Bose, 234567890 )</span>
+</div>
+<div id="product" class="collapse section-body">
+<div class="row g-3">
+<div class="col-md-3"><label>Product Type:</label><div class="despvalue">Premium Audio</div></div>
+<div class="col-md-3"><label>Brand:</label><div class="despvalue">Bose</div></div>
+<div class="col-md-3"><label>Model:</label><div class="despvalue">Revolve</div></div>
+<div class="col-md-3"><label>Model Number:</label><div class="despvalue">-</div></div>
+
+<div class="col-md-3"><label>Colour of the product:</label><div class="despvalue">Black</div></div>
+	<div class="col-md-3"><label>Product Configuration:</label><div class="despvalue">-</div></div>
+	<div class="col-md-3"><label>Password/Passcode/Patten Lock:</label><div class="despvalue">-</div></div>
+
+<div class="col-md-3"><label>Sl No. 1:</label><div class="despvalue">234567890</div></div>
+<div class="col-md-3"><label>Sl No. 2:</label><div class="despvalue">-</div></div>
+	
+	<div class="col-md-3"><label>Product Status</label><div class="despvalue">NON_WARRANTY</div></div>
+
+<div class="col-md-3">
+<label>Problem reported by the customer:</label>
+<div class="despvalue">Sound distortion, battery issue</div>
+</div>
+<div class="col-md-3">
+<label>Condition of the product:</label>
+<div class="despvalue">Used</div>
+</div>
+
+<div class="col-md-3"><label>Front Desk Executive:</label><div class="despvalue">-</div></div>
+<div class="col-md-3"><label>Estimated Cost (Rs.):</label><div class="despvalue">2360</div></div>
+<div class="col-md-3"><label>Advance Paid (Rs.):</label><div class="despvalue">2360</div></div>
+<div class="col-md-3"><label>Received Items:</label><div class="despvalue">Speaker</div></div>
+</div>
+</div>
+
+<!-- ================= INITIAL CHECK ================= -->
+<div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+<i class="fa fa-plus"></i> Initial Check Information
+<a href="#" class="ms-2 check-inventory-link">Check Inventory</a>
+</div>
+<div id="initial" class="collapse section-body">
+<div class="row g-3">
+<div class="col-md-3">
+<label>Date<span>*</span></label>
+<!-- <input type="date" class="form-control" value="2026-02-10"> -->
+ <div class="datepicker-box">
+<input placeholder="date" type="text" id="toDate" class="form-control form-control-sm" name="int_date">
+ <i class="fas fa-calendar-alt"></i>
+</div>
+</div>
+<div class="col-md-3">
+<label>Revised Estimate</label>
+<input class="form-control">
+</div>
+<div class="col-md-3">
+<label>Problem Diagnosed<span>*</span></label>
+<textarea class="form-control"></textarea>
+</div>
+</div>
+
+<div class="mt-2">
+<label>Move to:</label>
+<div class="d-flex flex-wrap gap-3 mt-1">
+<div><input type="radio" name="moveto" value="return"> <span class="movenames">Return Without Repair</span></div>
+<div><input type="radio" name="moveto" value="pending"> <span class="movenames">Pending</span></div>
+<div><input type="radio" name="moveto" value="partpending"> <span class="movenames">Parts Pending</span></div>
+<div><input type="radio" name="moveto" value="service" checked > <span class="movenames">Service</span></div>
+<div><input type="radio" name="moveto" value="saveexit"> <span class="movenames">Save and Exit</span></div>
+</div>
+</div>
+	
+		<!-- PENDING DIV -->
+<!-- ================= Return Without Repair REMARK ================= -->
+<div id="rwrRemark" class="mt-2" style="display:none;">
+<!--  <h5>Pending Information</h5>-->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label>Remarks<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+      <input class="form-control" placeholder="RWR">
+    </div>
+  </div>
+</div>
+	
+	<!-- ================= PENDING REMARK ================= -->
+<div id="pendRemark" class="mt-2" style="display:none;">
+<!--  <h5>Pending Information</h5>-->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label>Remarks<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+      <input class="form-control" placeholder="Pending">
+    </div>
+  </div>
+</div>
+	
+<!-- ================= PART PENDING REMARK ================= -->
+<div id="pendPartRemark" class="mt-2" style="display:none;">
+<!--  <h5>Pending Information</h5>-->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label>Remarks<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+      <input class="form-control" placeholder="Parts Pending">
+    </div>
+  </div>
+</div>
+
+	
+	
+	<!-- ================= PENDING REMARK ================= -->
+<div id="savExitRemark" class="mt-2" style="display:none;">
+<!--  <h5>Pending Information</h5>-->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label>Remarks<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+      <input class="form-control" placeholder="Save and Exit">
+    </div>
+  </div>
+</div>
+
+	
+	
+</div> <!-- initial end -->
+
+<!-- ================= SERVICE INFO ================= -->
+<div id="serviceInfofinal">
+	<div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+<i class="fa fa-plus"></i> Service Information
+</div>
+	
+<div id="serviceInfo" class="collapse show section-body">
+
+<div class="row g-3 mb-3">
+<div class="col-md-3">
+<label>Service Date<span>*</span></label>
+<!-- <input type="date" class="form-control" value="2026-02-10"> -->
+<div class="datepicker-box">
+<input placeholder="From" type="text" id="fromDate" class="form-control form-control-sm" name="from_date">
+ <i class="fas fa-calendar-alt"></i>
+</div>
+</div>
+<div class="col-md-3">
+<label>Service Remarks (Internal)<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+<input class="form-control">
+</div>
+<div class="col-md-3">
+<label>Service Remarks for Customer</label>
+<input class="form-control">
+</div>
+</div>
+
+<div class="table-responsive">
+<table class="table table-bordered  job-lists-table align-middle" id="spareTable">
+	<label>Spare Parts Used:</label>
+<thead class=" ">
+<tr>
+<th>Name</th><th>Type</th><th>Status</th><th>Warranty</th>
+<th>Batch</th><th>Available Qty</th><th>HSN</th>
+<th>Sl No</th><th>New Warranty</th><th>Rate</th><th>Quantity</th><th></th>
+</tr>
+</thead>
+<tbody></tbody> 
+</table>
+</div>
+
+<button class="btn add-item me-2" onclick="addInventoryRow()"><i class="fas fa-plus"></i> ADD SPARE PART FROM INVENTORY</button>
+<button class="btn add-item" onclick="addManualRow()"><i class="fas fa-plus"></i> ADD SPARE PART</button>
+
+</div> <!-- serviceinfo end-->
+	
+	</div> <!-- serviceInfofinal end  -->
+	
+
+	
+
+<div class="mt-3">
+	<div class="form-check mt-1 mb-2">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+</div>
+<button class="btn btn-update">UPDATE</button>
+<button class="btn btn-cancle">CANCEL</button>
+</div>
+
+</div>
+</div>
+         
+     <!-- ================= REMARK MODAL Start ================= -->
+
+      <div class="modal fade" id="remarkModal">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Remarks</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <p>Job Sheet No: <span id="modalJobSheetNumber">5JS2406</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Customer Name: <span id="modalCustomerName">Bapu Sonar</span></p>
+                </div>
+
+                <div class="col-md-6">
+                  <p>Current Status: <span id="modalCurrentStatus">OPEN</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Remark: <span id="modalCurrentAssignee">No Remark</span></p>
+                </div>
+                
+                 
+                 
+              </div>
+            </div><!--modal-body end-->
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="close_models_btn">Close</button>
+              
+            </div>
+          </div><!--modal-content end-->
+        </div>
+      </div>
+
+<!-- ================= REMARK MODAL End ================= -->
+ 
+ 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+<!-- Datepicker --> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script> 
+
+<Script>
+
+              $(function(){
+                $("#fromDate, #toDate").attr("type","text");
+
+                $("#fromDate").datepicker({
+                  format:"dd-M-yyyy",
+                  autoclose:true,
+                  todayHighlight:true
+                }).on("changeDate", function(e){
+                  $("#toDate").datepicker("setStartDate", e.date);
+                  $("#toDate").val("");
+                });
+
+                $("#toDate").datepicker({
+                  format:"dd-M-yyyy",
+                  autoclose:true,
+                  todayHighlight:true
+                });
+              });
+  
+</Script>
+
+<script> // add spare part & inventory
+document.querySelectorAll('.section-header').forEach(h=>{
+h.addEventListener('click',()=>{
+let icon=h.querySelector('i');
+icon.classList.toggle('fa-plus');
+icon.classList.toggle('fa-minus');
+});
+});
+
+function addInventoryRow(){
+document.querySelector("#spareTable tbody").insertAdjacentHTML("beforeend",`
+<tr>
+<td><input class="form-control"></td>
+<td>Self</td>
+<td><span name="component-status"></span></td>
+<td><select class="form-select"><option>Yes</option><option>No</option></select></td>
+<td><input class="form-control"></td>
+<td><span name="component-status"></span></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td><span name="component-status"></span></td>
+<td><input class="form-control"></td>
+<td class="text-center"><i class="fa fa-times remove-row"></i></td>
+</tr>`);
+}
+
+function addManualRow(){
+document.querySelector("#spareTable tbody").insertAdjacentHTML("beforeend",`
+<tr>
+<td><input class="form-control"></td>
+<td>Self</td>
+<td><span name="component-status"></span></td>
+<td><select class="form-select"><option>Yes</option><option>No</option></select></td>
+<td><span name="component-status"></span></td>
+<td><span name="component-status"></span></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td><input class="form-control"></td>
+<td class="text-center"><i class="fa fa-times remove-row"></i></td>
+</tr>`);
+}
+
+document.addEventListener("click",e=>{
+if(e.target.classList.contains("remove-row")){
+e.target.closest("tr").remove();
+}
+});
+	
+ 
+ 
+// MOVE TO logic
+const serviceInfofinal = document.getElementById('serviceInfofinal');
+const pendRemark = document.getElementById('pendRemark');
+const rwrRemark = document.getElementById('rwrRemark');
+	const pendPartRemark = document.getElementById('pendPartRemark');
+	const savExitRemark = document.getElementById('savExitRemark');
+
+document.querySelectorAll('input[name="moveto"]').forEach(radio=>{
+  radio.addEventListener('change',function(){
+
+    // Hide both first
+    serviceInfofinal.style.display = "none";
+    pendRemark.style.display = "none";
+	  rwrRemark.style.display = "none";
+	  pendPartRemark.style.display = "none";
+	  savExitRemark.style.display = "none";
+
+    if(this.value === 'service'){
+      serviceInfofinal.style.display = "block";
+    }
+
+    if(this.value === 'pending'){
+      pendRemark.style.display = "block";
+    }
+	  
+	  if(this.value === 'return'){
+      rwrRemark.style.display = "block";
+    }
+	  
+	   if(this.value === 'partpending'){
+      pendPartRemark.style.display = "block";
+    }
+	  
+	   if(this.value === 'saveexit'){
+      savExitRemark.style.display = "block";
+    }
+
+  });
+});
+</script>
+
+
+
+{% endblock content %}

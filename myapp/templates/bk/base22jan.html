@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- <title>Branches</title> -->
+<title>    
+    {% if 'branch' in request.path %}Branches
+      {% elif 'user' in request.path %}Users
+      {% elif 'dashboard' in request.path %}Dashboard
+        {% elif 'service/list/' in request.path %}Job Lists
+      {% else %}Default Title
+    {% endif %}
+</title>
+<meta name="keywords" content="KlickIT Branch">
+<meta name="description" content="KlickIT Branch">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" type="image/x-icon" href="https://demo.boseservicecenter.co.in/static/images/klickit-favicon.webp">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.2.0/css/all.min.css" integrity="sha512-6c4nX2tn5KbzeBJo9Ywpa0Gkt+mzCzJBrE1RB6fmpcsoN+b/w/euwIMuQKNyUoU/nToKN3a8SgNOtPrbW12fug==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	 
+<link rel="stylesheet" href="https://demo.boseservicecenter.co.in/static/css/main.css" type="text/css">
+
+
+<style></style>
+</head>
+
+<body>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<!-- MOBILE DRAWER -->
+
+<div id="mobileDrawer" class="mobile-drawer">
+  <div class="drawer-header" id="closeDrawer">Close ✕</div>
+  <ul class="drawer-menu">
+    <li class=""><a href="#"><i class="fas fa-sitemap"></i> Dashboard</a></li>
+	  <li class="active"><a href="{% url 'branch' %}"><i class="fas fa-sitemap"></i> Branches</a></li>
+    <li><a href="#"><i class="fas fa-file"></i> Reports</a></li>
+    <li id="mSettings">
+      <div><i class="fas fa-cogs"></i> Settings</div>
+      <i class="fa fa-chevron-right chevron" id="settingsChevron"></i> </li>
+    <div id="mSettingsSub" class="sub">
+      <li><a href="#"><i class="fas fa-user-circle"></i> Manage Profile</a></li>
+      <li><a href="#"><i class="fas fa-tags"></i> Taxes</a></li>
+      <li><a href="{% url 'users' %}"><i class="fas fa-users"></i> Users</a></li>
+    </div>
+	  
+	   <li><a href="#"><i class="fas fa-sign-out-alt align-middle"></i> Logout</a></li>
+	  
+  </ul>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar"> 
+  
+ 
+  
+  <ul>
+    <div class="logo">
+      <li> <i class="fa-solid"><img src="https://demo.boseservicecenter.co.in/static/images/klick-white.png" alt="logo"></i><span class="me-2">KlickIT</span></li>
+    </div>
+
+ <!-- <li id="branchMenu"> <a href="javascript:void(0)"> <i class="fas fa-store"></i><span>Andheri</span> </a> <i class="fa fa-chevron-right chevron" id="desktopChevronnew"></i> 
+ </li>
+    <div class="submenu" id="submenunew">
+      <li><a href="#"><i class="fas fa-toolbox"></i> <span>Services</span></a></li>
+    </div> -->
+
+    <style>
+      .dropbtn {
+        background-color: #3498DB;
+        color: white;
+        padding: 16px;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .dropbtn:hover, .dropbtn:focus {
+        background-color: #2980B9;
+      }
+
+      .dropdownsub {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f1f1f1;
+        min-width: 160px;
+        overflow: auto;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+      }
+
+      .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+      }
+
+      .dropdown a:hover {background-color: #ddd;}
+
+      .show {display: block;}
+</style>
+
+
+  <script>
+
+
+  function myFunction() {
+    document.getElementById("myDropdown").classList.toggle("show");
+  }
+
+
+  window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn')) {
+      var dropdowns = document.getElementsByClassName("dropdown-content");
+      var i;
+      for (i = 0; i < dropdowns.length; i++) {
+        var openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  }
+
+
+  </script>
+
+    <li id="branchMenu" style="display: none;">
+        <div class="dropdownsub">
+            <a href="javascript:void(0)" onclick="myFunction()" class="dropbtn">
+                <i class="fas fa-store"></i><span>Andheri</span>
+            </a>
+
+            <!-- <div id="myDropdown" class="dropdown-content">
+                <a href="#home">sxsxsxs</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div> -->
+              <ul id="myDropdown" class="dropdown-content" style="position: relative;visibility: visible;min-width: 160px;font-size: 14px;text-align: left;list-style: none;padding: 10px;background: dimgrey;">
+                  <!-- <li data-id="7300"><i class="fas fa-store"></i><span>sdcdcd</span></li>
+                  <li data-id="7301"><i class="fas fa-store"></i><span>checked</span></li>
+                  <li data-id="7307"><i class="fas fa-store"></i><span>tesccdcdt</span></li> -->
+              </ul>
+
+        </div>
+    </li>
+
+
+    <div class="submenu" id="submenunew">
+      <li id="job_sheet_service"><a href="#"><i class="fas fa-toolbox"></i> <span>Services</span></a></li>
+    </div> 
+
+
+    
+
+    <li class=""><a href="#" class=""><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+    <li class="active"><a href="{% url 'branch' %}"><i class="fas fa-sitemap"></i><span>Branches</span></a></li>
+<!--    <li><a href="#"><i class="fas fa-coins"></i><span>Pricing</span></a></li>-->
+<!--    <li><a href="#"><i class="fas fa-puzzle-piece"></i><span>Add Ons</span></a></li>-->
+    <li><a href="#"><i class="fas fa-file"></i><span>Reports</span></a></li>
+    <li id="settingsMenu"> <a href="javascript:void(0)"> <i class="fas fa-cogs"></i><span>Settings</span> </a> <i class="fa fa-chevron-right chevron" id="desktopChevron"></i> </li>
+    <div class="submenu" id="submenu">
+      <li><a href="#"><i class="fas fa-user-circle"></i> <span>Manage Profile</span></a></li>
+      <li><a href="#"><i class="fas fa-tags"></i> <span>Taxes</span></a></li>
+      <li><a href="{% url 'users' %}"><i class="fas fa-users"></i> <span>Users</span></a> </li>
+<!--      <li><a href="#"><i class="fas fa-users"></i> <span>Distributors</span></a> </li>-->
+    </div>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<div class="header d-flex justify-content-between align-items-center desktopview">
+  <div class="d-flex align-items-center">
+    <button class="btn btn-outline-secondary me-2 d-none d-lg-flex" id="desktopToggle"> <i class="fas fa-bars"></i> </button>
+    <button class="btn btn-outline-secondary me-2 d-lg-none" id="toggleBtn"> <i class="fas fa-bars"></i> </button>
+
+    {% if request.user.is_authenticated %}
+        Welcome, &nbsp;<span>{{ request.user.profile.company_name }}</span>
+    {% else %}
+        Welcome, &nbsp;<span>Guest</span>
+    {% endif %}
+  
+  </div>
+
+  <div class="d-flex gap-2">
+
+    <div> <span class="float-left top-hdr-name">{{ request.user.first_name }}&nbsp;{{ request.user.last_name }} &nbsp;
+    </span> 
+      <a class="ml-1 logout-btn-wrpr" id="logout" href="#">
+        <button class="btn btn-primary logout-btn"><i class="fas fa-sign-out-alt align-middle"></i> Log Out</button>
+      </a> 
+    </div>
+  </div>
+</div><!-- desktopview end-->
+
+
+<div class="mobheader">
+  <div class="header headermob1">
+    <div class="d-flex align-items-center">
+      <button class="btn btn-outline-secondary me-2 d-none d-lg-flex" id="desktopTogglemob"> <i class="fas fa-bars"></i> </button>
+      <button class="btn btn-outline-secondary me-2 d-lg-none" id="toggleBtnmob"> <i class="fas fa-bars"></i> </button>
+    </div>
+    <div class="d-flex justify-content-center align-items-center w-100"> <a href=""><img src="https://demo.boseservicecenter.co.in/static/images/klick-white.png" alt="logo"><span class="me-2">KlickIT</span></a> </div>
+  </div>
+  <!-- headermob1 end -->
+  
+  <div class="header headermob2 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">  
+
+      {% if request.user.is_authenticated %}
+        Welcome, &nbsp;<span>{{ request.user.profile.company_name }}</span>
+      {% else %}
+          Welcome, &nbsp;<span>Guest</span>
+      {% endif %}
+
+   </div>
+    <div class="d-flex gap-2">
+      <div> <span class="float-left top-hdr-name">{{ request.user.first_name }}&nbsp;{{ request.user.last_name }} &nbsp;</span> </div>
+    </div>
+  </div>
+  <!-- headermob2 endd--> 
+</div>
+<!-- mobheader end-->
+
+<div class="announce d-md-block d-none"><i class="fas fa-gift"></i> Introducing Advanced and Enterprise packages with lot more features to manage your business. </div>
+
+<!-- <div class="branch-header">
+  <div class="d-flex gap-0 align-items-start justify-content-start flex-column">
+    <h5>Branches</h5>
+    <p>Add and manage all your branches here. Click 'Enter' to create job sheets, generate invoices and manage inventory.</p>
+  </div>
+  <div class="d-flex gap-2 mt-3 mt-md-0">
+    <button class="addbranchbtn" data-bs-toggle="modal" data-bs-target="#branchModal"><i class="fas fa-store"></i> Add Branch</button>
+  </div>
+</div> -->
+
+
+	
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+
+	
+<script>
+	
+
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltipTriggerList.forEach(el => {
+      new bootstrap.Tooltip(el);
+    });
+    
+      
+    const sidebar=document.getElementById("sidebar");
+    const submenu=document.getElementById("submenu");
+    const desktopChevron=document.getElementById("desktopChevron");
+    const submenunew=document.getElementById("submenunew");
+    const desktopChevronnew=document.getElementById("desktopChevronnew");
+
+    document.getElementById("desktopToggle").onclick=()=>{
+    sidebar.classList.toggle("collapsed");
+    if(sidebar.classList.contains("collapsed")) submenu.classList.remove("show");
+    };
+
+    document.getElementById("desktopTogglemob").onclick=()=>{
+    sidebar.classList.toggle("collapsed");
+    if(sidebar.classList.contains("collapsed")) submenu.classList.remove("show");
+    };
+
+    document.getElementById("settingsMenu").onclick=()=>{
+    submenu.classList.toggle("show");
+    desktopChevron.classList.toggle("rotate");
+    };
+
+    // document.getElementById("branchMenu").onclick=()=>{
+    // submenunew.classList.toggle("show");
+    // desktopChevronnew.classList.toggle("rotate");
+    // };
+     
+
+    /* MOBILE */
+    const drawer=document.getElementById("mobileDrawer");
+    const overlay=document.getElementById("overlay");
+
+    document.getElementById("toggleBtn").onclick=()=>{
+    drawer.classList.add("open");
+    overlay.classList.add("show");
+    };
+
+    document.getElementById("toggleBtnmob").onclick=()=>{
+    drawer.classList.add("open");
+    overlay.classList.add("show");
+    };
+
+    document.getElementById("closeDrawer").onclick=closeDrawer;
+    overlay.onclick=closeDrawer;
+
+    function closeDrawer(){
+    drawer.classList.remove("open");
+    overlay.classList.remove("show");
+    }
+
+    function toggleSubmenu(subId,chevronId){
+    const sub=document.getElementById(subId);
+    const chev=document.getElementById(chevronId);
+    sub.classList.toggle("show");
+    chev.classList.toggle("rotate");
+    }
+
+  //  document.getElementById("mSettings").onclick=()=>toggleSubmenu("mSettingsSub","settingsChevron");
+
+
+
+  $("#logout").on('click', function() {
+      $.post({
+          url: `{% url 'logout_user' %}`,
+          headers: {
+              'X-CSRFToken': document.cookie.match('csrftoken=([^;]+)')?.[1] || ''
+          },
+          success: function(data) {
+              window.location.href = '/';
+              sessionStorage.removeItem('selected_branch_id');
+          },
+          error: function() {
+              window.location.href = '/';
+              sessionStorage.removeItem('selected_branch_id');
+          }
+      });
+  });
+
+
+    // $('ul > li:not(.logo)').on('click', function(e) {
+    //       e.stopPropagation();
+    //       $('ul > li').removeClass('active');
+    //       $(this).addClass('active');
+        
+    // });
+
+
+
+
+    let branch_id = sessionStorage.getItem('selected_branch_id');
+    if (branch_id) {
+        $.ajax({
+            url: `/populate_branch/${branch_id}/`,
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.success && response.branch) {
+                    const branchName = response.branch.name;
+                    
+                    const branchSpan = document.querySelector('#branchMenu span');
+                    if (branchSpan) {
+                        branchSpan.textContent = branchName;
+                    }
+                    
+                    document.getElementById('branchMenu').style.display = 'block';
+
+                    document.querySelector('#branchMenu .dropbtn').onclick = function() {
+                          document.getElementById('myDropdown').classList.toggle('show');
+                      };
+                    
+                  document.querySelectorAll('.submenu').forEach(element => {
+                  element.classList.add('show');
+              });
+
+                }
+            },
+            error: function(error) {
+                console.error('Error:', error);
+            }
+        });
+    }
+
+
+
+
+    $.ajax({
+      url: `https://demo.boseservicecenter.co.in/get_branches_api`,
+      type: 'GET',
+      dataType: 'json',
+      success: function(response) {
+      if (response && response.status === 'success' && response.branches) {
+          console.log('Total branches:', response.branches.length);
+          
+          const dropdown = document.getElementById('myDropdown');
+          
+          dropdown.innerHTML = '';
+          
+          response.branches.forEach(function(branch, index) {
+              console.log(`Branch ${index + 1}:`, branch.name);
+              
+              const li = document.createElement('li');
+              li.setAttribute('data-id', branch.id);
+              
+              li.innerHTML = `
+                  <i class="fas fa-store"></i>
+                  <span>${branch.name}</span>
+              `;
+              
+              dropdown.appendChild(li);
+          });
+          
+              dropdown.addEventListener('click', function(e) {
+                  const li = e.target.closest('li');
+                  if (li) {
+                      const branchId = li.getAttribute('data-id');
+                      
+                      sessionStorage.setItem('selected_branch_id', branchId);
+                      
+                      dropdown.querySelectorAll('li').forEach(item => {
+                          item.classList.remove('selected');
+                      });
+                      
+                      li.classList.add('selected');
+                      
+                      console.log('Selected branch ID:', branchId, 'stored in sessionStorage');
+                      window.location.href = '/service/list/';
+                  }
+              });
+              
+              console.log('Dropdown updated with dynamic content');
+              
+              let savedBranchId = sessionStorage.getItem('selected_branch_id');
+              if (savedBranchId) {
+                  const savedItem = dropdown.querySelector(`li[data-id="${savedBranchId}"]`);
+                  if (savedItem) {
+                      savedItem.classList.add('selected');
+                  }
+              }
+          }
+      }
+  });
+
+
+  $("#job_sheet_service").on('click',function(){
+    window.location.href = '/service/list/';
+  })
+
+
+    
+  $(document).ready(function() {
+    
+    const submenu = document.getElementById("submenu");
+    const desktopChevron = document.getElementById("desktopChevron");
+    const settingsMenu = document.getElementById("settingsMenu");
+    
+    function setActiveStateFromURL() {
+      const currentUrl = window.location.pathname;
+      
+      if (currentUrl.includes('/users')) {
+        submenu.classList.add("show");
+        desktopChevron.classList.add("rotate");
+        
+        $('ul > li').removeClass('active');
+        $(settingsMenu).addClass('active');
+        
+        $('#submenu li').removeClass('active');
+        $('#submenu li a[href*="users"]').closest('li').addClass('active');
+      }
+    }
+    
+   setActiveStateFromURL();  
+  
+    $('ul > li:not(.logo)').on('click', function(e) {
+      e.stopPropagation();
+      
+      if ($(this).attr('id') !== 'settingsMenu') {
+        submenu.classList.remove("show");
+        desktopChevron.classList.remove("rotate");
+      }
+      
+      $('ul > li').removeClass('active');
+      $(this).addClass('active');
+    });
+  
+
+    document.getElementById("settingsMenu").onclick = (e) => {
+    e.stopPropagation();
+    submenu.classList.toggle("show");
+    desktopChevron.classList.toggle("rotate");
+    
+      $('ul > li').removeClass('active');
+
+      if (submenu.classList.contains("show")) {
+        $(settingsMenu).addClass('active');
+      }
+
+    };
+  
+    $('#submenu li').on('click', function(e) {
+      e.stopPropagation();
+      
+      $('ul > li').removeClass('active');
+      
+      $('#submenu li').removeClass('active');
+      
+      $(this).addClass('active');
+      
+      submenu.classList.add("show");
+      desktopChevron.classList.add("rotate");
+    });
+    
+    $(document).on('click', function() {
+      submenu.classList.remove("show");
+      desktopChevron.classList.remove("rotate");
+    });
+    
+
+
+    $(submenu).on('click', function(e) {
+      e.stopPropagation();
+    });
+    
+  });
+
+
+
+</script>
+
+{% block content %}
+
+{% endblock content %}
+
+
+</body>
+</html>
+

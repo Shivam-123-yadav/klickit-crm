@@ -1,0 +1,683 @@
+{% extends "base.html" %} {% block content %}
+{% load static %}
+<div class="main-content service-report">
+  <!-- BUTTONS -->
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fas fa-home"></i> Home Page
+    </button>
+    <div>
+      
+      {% if request.user.profile and request.user.profile.role|lower == 'branch admin' %}
+      
+        <button id="service_report_printout" class="ltgreen-btn" style="display: inline-block">
+          <i class="fas fa-edit"></i> Edit
+        </button>
+
+      {% else %}
+
+      {% endif %}
+
+
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+    </div>
+  </div>
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+      <div class="row">
+        
+
+        <div class="col-md-12"><div class="quhead">Service Report</div></div>
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo"></div>
+
+        <div class="col-md-3 col-sm-6 col-6"> 
+          <div class="branchname_main" style="font-weight: 600;font-size: 14px;">klick</div>
+          <div id="branch_address">Andheri Mumbai</div>
+          <div><span id="phone_number">Ph: 9892687807</span> | <span id="email_address">deepak@klickit.co.in</span></div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row">
+        <div class="col-md-9 col-sm-6 col-6">
+          <div class="branchname">Customer Information</div>
+          <div id="customer_name">Mr. Bapu sonar</div>
+          <!-- <div id="customer_address">virar thane</div> -->
+          <div id="customer_phone">Ph: 9892687807</div>
+          <div id="customer_email">Email: bapu44@gmail.com</div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="branchname">Job sheet Number: <span id="jobsheet_number"></span></div>
+          <div>Job sheet created date: <span id="jobsheet_created_date"></span></div>
+          <div>Job sheet created time: <span id="jobsheet_created_time"></span></div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>              
+              <th>Brand</th>              
+              <th>Product Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="product_type">Laptop</td>
+              <td id="product_brand">Acer</td>
+              <td id="product_status">NON_WARRANTY</td>
+               
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+
+        <!-- DELIVERY -->
+      <div class="delivery-flex">
+        <div id="estimated_cost_service_report"><span >Estimated Cost</span><br /><span id="estimated_cost"></span></div>
+        <div id="advance_paid_service_report"><span >Advance Paid</span><br /><span id="advance_paid"></span></div>
+        <div id="problem_diagnosed_service_report"><span >Problem Diagonised</span><br /><span id="problem_diagnosed"></span></div>
+        <div id="service_remark_report"><span>Service Remarks</span><br /><span  id="service_remark"></span></div>
+      </div>
+
+      <!-- Spare parts used -->
+         
+         {% if spare_parts_exists %}
+
+              <div class="section-title">Spare Parts Used</div>
+
+              <div class="table-responsive">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Warranty </th>
+                      <th>S.I.No.</th>              
+                      <th>HSN Code</th>
+                      <th>Quantity</th>
+                      <th>Rate</th>              
+                    </tr>
+                  </thead>
+                  <tbody id="spare_parts_body">
+                  
+                  </tbody>
+                </table>
+              </div>
+
+              
+              <div class="border-blue graymedia-blue"></div>
+
+            {% else %}
+
+
+       
+
+
+            {% endif %}
+
+          <!-- SIGNATURES -->
+          <div class="row mt-2">
+            <div class="col-md-4 col-sm-4 col-4">Date: ___________________</div>
+            <!-- FRONT DESK -->
+            <div class="col-md-4 col-sm-4 col-4">
+              <div class="signature-wrapper">
+                <div class="signature-title">✍ Front Desk Executive Signature</div>
+                <div class="signature-box">
+                  <canvas id="sign1"></canvas>
+                </div>
+                <div class="mt-2 no-print">
+                  <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                    Clear
+                  </button>
+                  <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-4 col-sm-4 col-4">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+<script>
+
+      function setupCanvas(id) {
+        const canvas = document.getElementById(id);
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+
+        function resize() {
+          canvas.width = canvas.offsetWidth;
+          canvas.height = canvas.offsetHeight;
+        }
+        resize();
+
+        canvas.addEventListener("mousedown", () => (drawing = true));
+        canvas.addEventListener("mouseup", () => (drawing = false));
+        canvas.addEventListener("mouseout", () => (drawing = false));
+
+        canvas.addEventListener("mousemove", (e) => {
+          if (!drawing) return;
+          const r = canvas.getBoundingClientRect();
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "#000";
+          ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+        });
+
+        canvas.addEventListener("touchstart", () => (drawing = true));
+        canvas.addEventListener("touchend", () => (drawing = false));
+        canvas.addEventListener("touchmove", (e) => {
+          if (!drawing) return;
+          const t = e.touches[0];
+          const r = canvas.getBoundingClientRect();
+          ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+        });
+      }
+
+      setupCanvas("sign1");
+      setupCanvas("sign2");
+
+      function clearPad(id) {
+        const c = document.getElementById(id);
+        c.getContext("2d").clearRect(0, 0, c.width, c.height);
+      }
+
+      function savePad(id) {
+        const link = document.createElement("a");
+        link.download = id + "_signature.png";
+        link.href = document.getElementById(id).toDataURL();
+        link.click();
+      }
+
+
+        // integrate
+
+          $(document).ready(function() {
+            
+            function getUrlParams() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const branch_id = urlParams.get('branch_id');
+                const job_sheet_id = urlParams.get('job_sheet_id');
+                      
+              console.log('=== URL PARAMETERS ===');
+              console.log('Full URL:', window.location.href);
+              console.log('Branch ID:', branch_id);
+              console.log('Job Sheet ID:', job_sheet_id);
+              console.log('All params:', Object.fromEntries(urlParams));
+              console.log('=====================');
+              
+              return { branch_id, job_sheet_id };
+          }
+
+          function populateBranchDetails(branchData) {
+              if (!branchData) {
+                  console.warn('No branch data to populate');
+                  return;
+              }
+
+                console.log('Populating branch details:', branchData);
+                
+                $('.branchname_main').text(branchData.name || 'N/A');
+
+                const address = branchData.address || 'Address not available';
+                $('#branch_address').text(address);
+                
+                const phone = branchData.contact_no || branchData.contact_no || 'Phone not available';
+                const email = branchData.email || 'Email not available';
+                
+                $('#phone_number').text('Ph: ' + phone);
+                $('#email_address').text(email);
+          }
+
+          function populateCustomerDetails(customerData) {
+              if (!customerData) {
+                  console.warn('No customer data to populate');
+                  $('#customer_name').text('Customer name not available');
+                  // $('#customer_address').text('Address not available');
+                  $('#customer_phone').text('Phone not available');
+                  $('#customer_email').text('Email not available');
+                  return;
+              }
+
+              console.log('Populating customer details:', customerData);
+              
+              const customerName = customerData.name || customerData.customer_name || 'Name not available';
+              $('#customer_name').text(customerData.title ? customerData.title + ' ' + customerName : customerName);
+              
+              // const address = customerData.address || customerData.customer_address || 'Address not available';
+              // $('#customer_address').text(address);
+              
+              const phone = customerData.mobile || customerData.phone || customerData.contact_no || 'Phone not available';
+              $('#customer_phone').text('Ph: ' + phone);
+              
+              const email = customerData.email || customerData.customer_email || 'Email not available';
+              $('#customer_email').text('Email: ' + email);
+          }
+
+          function populateJobSheetDetails(jobSheetData) {
+              if (!jobSheetData) {
+                  console.warn('No job sheet data to populate');
+                  $('#jobsheet_number').text('N/A');
+                  $('#jobsheet_created_date').text('N/A');
+                  $('#jobsheet_created_time').text('N/A');
+                  return;
+              }
+
+              console.log('Populating job sheet details:', jobSheetData);
+              
+              $('#jobsheet_number').text(jobSheetData.number || 'N/A');
+              
+              if (jobSheetData.created_date) {
+                  const createdDate = new Date(jobSheetData.created_date);
+                  
+              if (!isNaN(createdDate.getTime())) {
+                  const day = String(createdDate.getDate()).padStart(2, '0');
+                  const month = String(createdDate.getMonth() + 1).padStart(2, '0');
+                  const year = createdDate.getFullYear();
+                  const formattedDate = `${day}/${month}/${year}`;
+                  $('#jobsheet_created_date').text(formattedDate);
+                  
+                  let hours = createdDate.getHours();
+                  const minutes = String(createdDate.getMinutes()).padStart(2, '0');
+                  const ampm = hours >= 12 ? 'PM' : 'AM';
+                  hours = hours % 12;
+                  hours = hours ? hours : 12;
+                  const formattedTime = `${hours}:${minutes} ${ampm}`;
+                  $('#jobsheet_created_time').text(formattedTime);
+                } else {
+                    console.log('Date parsing failed, trying string extraction');
+                    const dateString = jobSheetData.created_date;
+                    
+                    const dateMatch = dateString.match(/(\d{4}-\d{2}-\d{2})/);
+                    if (dateMatch) {
+                        const datePart = dateMatch[1];
+                        const [year, month, day] = datePart.split('-');
+                        $('#jobsheet_created_date').text(`${day}/${month}/${year}`);
+                    } else {
+                        $('#jobsheet_created_date').text('N/A');
+                    }
+                
+                      const timeMatch = dateString.match(/(\d{2}:\d{2}:\d{2}\.\d+\s+(?:AM|PM))/i);
+                      if (timeMatch) {
+                          const timePart = timeMatch[1];
+                          const timeComponents = timePart.match(/(\d{2}):(\d{2})/);
+                          if (timeComponents) {
+                              const hours = timeComponents[1];
+                              const minutes = timeComponents[2];
+                              const ampm = timePart.includes('PM') ? 'PM' : 'AM';
+                              $('#jobsheet_created_time').text(`${hours}:${minutes} ${ampm}`);
+                          } else {
+                              $('#jobsheet_created_time').text('N/A');
+                          }
+                      } else {
+                          $('#jobsheet_created_time').text('N/A');
+                      }
+                  }
+              } else {
+                  $('#jobsheet_created_date').text('N/A');
+                  $('#jobsheet_created_time').text('N/A');
+              }
+          }
+
+          function populateProductDetails(productData) {
+              if (!productData) {
+                  console.warn('No product data to populate');
+                  $('#product_type').text('N/A');
+                  $('#product_brand').text('N/A');
+                  $('#product_status').text('N/A');
+                  return;
+              }
+
+              console.log('Populating product details:', productData);
+              
+              $('#product_type').text(productData.type || 'N/A');
+              
+              $('#product_brand').text(productData.brand || 'N/A');
+              // let status = productData.status || 'N/A';
+              // if (status !== 'N/A') {
+              //     status = status.toUpperCase();
+              //     if (status.includes('_')) {
+              //         status = status.replace(/_/g, ' ');
+              //     }
+              // }
+              // $('#product_status').text(status);
+
+              let status = productData.status || 'N/A';
+                if (status !== 'N/A') {
+                    status = status.toUpperCase();
+                    if (status === 'NONWARRANTY') {
+                        status = 'NON_WARRANTY';
+                    } else if (status === 'WARRANTY') {
+                        status = 'WARRANTY';
+                    } else if (status === 'ARM') {
+                        status = 'ARM';
+                    } else if (status === 'RETURN') {
+                        status = 'RETURN';
+                    } else if (status.includes('_')) {
+                        status = status.replace(/_/g, ' ');
+                    }
+                }
+                $('#product_status').text(status);
+
+          }
+
+
+      // function populatePaymentDetails(productData) {
+      //     if (!productData) {
+      //         console.warn('No product data for payment details');
+      //         $('#estimated_cost').text('0');
+      //         $('#advance_paid').text('0');
+      //         return;
+      //     }
+
+      //         console.log('Populating payment details:', {
+      //             estimated_cost: productData.estimated_cost,
+      //             advance_paid: productData.advance_paid
+      //         });
+        
+      //         const estimatedCost = productData.estimated_cost || 0;
+      //         const formattedEstimatedCost = new Intl.NumberFormat('en-IN', {
+      //             style: 'currency',
+      //             currency: 'INR',
+      //             minimumFractionDigits: 0,
+      //             maximumFractionDigits: 0
+      //         }).format(estimatedCost);
+              
+      //         $('#estimated_cost').text(formattedEstimatedCost);
+              
+      //         const advancePaid = productData.advance_paid || 0;
+      //         const formattedAdvancePaid = new Intl.NumberFormat('en-IN', {
+      //             style: 'currency',
+      //             currency: 'INR',
+      //             minimumFractionDigits: 0,
+      //             maximumFractionDigits: 0
+      //         }).format(advancePaid);
+              
+      //         $('#advance_paid').text(formattedAdvancePaid);
+      //     }
+
+
+      function populatePaymentDetails(productData) {
+            if (!productData) {
+                console.warn('No product data for payment details');
+                $('#estimated_cost').text('0');
+                $('#advance_paid').text('0');
+                return;
+            }
+
+            console.log('Populating payment details:', {
+                estimated_cost: productData.estimated_cost,
+                advance_paid: productData.advance_paid
+            });
+
+
+            const estimatedCost = productData.estimated_cost;
+            const $estimatedCostElement = $('#estimated_cost');
+            const $estimatedCostContainer = $('#estimated_cost_service_report');
+              
+              if (estimatedCost && estimatedCost !== null && estimatedCost !== '' && estimatedCost !== 0) {
+                  const formattedEstimatedCost = new Intl.NumberFormat('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0
+                  }).format(estimatedCost);
+                  
+                  $estimatedCostElement.text(formattedEstimatedCost);
+                  $estimatedCostContainer.show();
+              } else {
+                  $estimatedCostContainer.hide();
+              }
+              
+              const advancePaid = productData.advance_paid;
+              const $advancePaidElement = $('#advance_paid');
+              const $advancePaidContainer = $('#advance_paid_service_report');
+              
+              if (advancePaid && advancePaid !== null && advancePaid !== '' && advancePaid !== 0) {
+                  const formattedAdvancePaid = new Intl.NumberFormat('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0
+                  }).format(advancePaid);
+                  
+                    $advancePaidElement.text(formattedAdvancePaid);
+                    $advancePaidContainer.show();
+                } else {
+                    $advancePaidContainer.hide();
+                }
+            }
+
+
+
+          function formatCurrency(amount) {
+              return new Intl.NumberFormat('en-IN', {
+                  style: 'currency',
+                  currency: 'INR',
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2
+              }).format(amount);
+          }
+
+        function fetchServiceReport(branch_id, job_sheet_id) {
+            if (!branch_id || !job_sheet_id) {
+                console.error('Missing branch_id or job_sheet_id');
+                return;
+            }
+
+            console.log('Making AJAX call to fetch service report...');
+            
+        $.ajax({
+            url: '/service_reports_populates',
+            type: 'GET',
+            data: {
+                branch_id: branch_id,
+                job_sheet_id: job_sheet_id
+            },
+            beforeSend: function(xhr) {
+                console.log('Sending request with params:', { branch_id, job_sheet_id });
+            },
+            success: function(response) {
+                console.log('=== AJAX SUCCESS RESPONSE ===');
+                console.log('Full Response:', response);
+                console.log('Response Status:', response.status);
+                console.log('Response Message:', response.message);
+                
+                if (response.status === 'success') {
+                    console.log('Branch Data:', response.branch);
+                    console.log('Customer Data:', response.customer);
+                    console.log('Product Data:', response.product);
+                    console.log('Job Sheet Data:', response.job_sheet);
+                    console.log('Received Items:', response.received_items);
+                  
+                    populateBranchDetails(response.branch);
+                    populateCustomerDetails(response.customer);
+                    populateJobSheetDetails(response.job_sheet);
+                    populateProductDetails(response.product);
+                    populatePaymentDetails(response.product); 
+
+
+                     if (response.initial_check) {
+                        $('#problem_diagnosed').text(response.initial_check.problem_diagnosed || '----');
+                        console.log('Problem diagnosed:', response.initial_check.problem_diagnosed);
+                    } else {
+                        $('#problem_diagnosed').text('----');
+                    }
+                    
+ 
+                     if (response.service_info) {
+                          $('#service_remark').text(response.service_info.internal_remarks || '----');
+                          console.log('Service remark:', response.service_info.internal_remarks);
+                      } else {
+                          $('#service_remark').text('----');
+                      }
+
+                    const sparePartsBody = $('#spare_parts_body');
+                    sparePartsBody.empty(); 
+
+                     if (response.service_info && response.service_info.spare_parts && response.service_info.spare_parts.length > 0) {
+                          const spareParts = response.service_info.spare_parts;
+                          let totalAmount = 0;
+                          
+                          spareParts.forEach(part => {
+                              const rate = part.rate || 0;
+                              const quantity = part.quantity || 1;
+                              const total = rate * quantity;
+                              totalAmount += total;
+                              
+                              const warranty = part.warranty_display || part.warranty || 'N/A';
+                              const warrantyText = warranty.charAt(0).toUpperCase() + warranty.slice(1);
+                              
+                              const row = `
+                                  <tr>
+                                      <td>${part.part_name || 'N/A'}</td>
+                                      <td>${warrantyText}</td>
+                                      <td>${part.serial_no || 'N/A'}</td>
+                                      <td>${part.hsn_code || 'N/A'}</td>
+                                      <td>${quantity}</td>
+                                      <td>${formatCurrency(rate)}</td>
+                                  </tr>
+                              `;
+                                  sparePartsBody.append(row);
+                              });
+                              
+                              console.log('Spare parts populated:', spareParts.length, 'Total amount:', totalAmount);
+                          } else {
+                             
+                              const noDataRow = `
+                                  <tr>
+                                      <td colspan="6" class="text-center">No spare parts used</td>
+                                  </tr>
+                              `;
+                              sparePartsBody.append(noDataRow);
+                              console.log('No spare parts found');
+                          }
+
+                      
+                        console.log('--- Key Information ---');
+                        console.log('Job Sheet Number:', response.job_sheet?.number);
+                        console.log('Job Sheet Created Date:', response.job_sheet?.created_date);
+                        console.log('Customer Name:', response.customer?.name);
+                        console.log('Customer Mobile:', response.customer?.mobile);
+                        console.log('Product Type:', response.product?.type);
+                        console.log('Product Brand:', response.product?.brand);
+                        console.log('Product Status:', response.product?.status);
+                        console.log('Estimated Cost:', response.product?.estimated_cost);
+                        console.log('Advance Paid:', response.product?.advance_paid);
+                        console.log('Product Problems:', response.product?.problems);
+                        console.log('Received Items List:', response.received_items);
+                        console.log('=======================');
+                      } else {
+                            console.error('API returned error:', response.message);
+                            
+                            $('#problem_diagnosed').text('Error loading data');
+                            $('#service_remark').text('Error loading data');
+                            
+                            const sparePartsBody = $('#spare_parts_body');
+                            sparePartsBody.empty();
+                            sparePartsBody.append(`
+                                <tr>
+                                    <td colspan="6" class="text-center text-danger">Failed to load spare parts data</td>
+                                </tr>
+                            `);
+                        }
+                  },
+                  error: function(xhr, status, error) {
+                      console.log('=== AJAX ERROR RESPONSE ===');
+                      console.log('Status:', status);
+                      console.log('Error:', error);
+                      console.log('Response Text:', xhr.responseText);
+                      console.log('Status Code:', xhr.status);
+                      console.log('=======================');
+                      
+                      $('#problem_diagnosed').text('Error loading data');
+                      $('#service_remark').text('Error loading data');
+                      
+                      const sparePartsBody = $('#spare_parts_body');
+                      sparePartsBody.empty();
+                      sparePartsBody.append(`
+                          <tr>
+                              <td colspan="6" class="text-center text-danger">Failed to load spare parts data</td>
+                          </tr>
+                      `);
+                  },
+                  complete: function() {
+                      console.log('AJAX request completed');
+                  }
+              });
+          }
+
+          const { branch_id, job_sheet_id } = getUrlParams();
+          
+          if (branch_id && job_sheet_id) {
+              fetchServiceReport(branch_id, job_sheet_id);
+          } else {
+              console.warn('Missing required parameters in URL');
+          }
+      });
+
+
+
+
+      $("#home_page").on('click',function(){
+        window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+      });
+
+
+
+
+
+      $("#service_report_printout").on('click',function(){
+          const urlParams = new URLSearchParams(window.location.search);
+          const branchId = urlParams.get('branch_id');
+          const jobSheetId = urlParams.get('job_sheet_id');
+          window.location.href = `https://crm.klickitsolutions.in/edit-jobsheet?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+      });
+
+
+
+</script>
+
+{% endblock content %}

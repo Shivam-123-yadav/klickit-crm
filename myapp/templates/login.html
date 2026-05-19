@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>KlickIT CRM Login</title>
+<meta name="keywords" content="KlickIT CRM Login">
+<meta name="description" content="KlickIT CRM Login">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" type="image/x-icon" href="https://crm.klickitsolutions.in/static/images/loginimg.png">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://crm.klickitsolutions.in/static/css/main.css" type="text/css">
+
+<style>
+    .spinner {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    .is-invalid {
+        border-color: #dc3545;
+    }
+    
+    .invalid-feedback {
+        display: none;
+        color: #dc3545;
+        font-size: 0.875em;
+    }
+    
+    .was-validated .form-control:invalid ~ .invalid-feedback {
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+<div class="container-fluid px-0">
+  <div class="row g-0"> 
+    
+    <div class="col-lg-8 d-none d-lg-flex justify-content-center align-items-center left-box"> 
+      <img src="https://crm.klickitsolutions.in/static/images/klickit-logo-v1.png" alt="klickit" class="img-fluid logo"> 
+      <img src="https://crm.klickitsolutions.in/static/images/loginimg.png" alt="login" class="img-fluid"> 
+    </div>
+    
+    <div class="col-lg-4 d-flex justify-content-center align-items-center bg-white flex-column"> 
+      
+      <div class="text-center mb-3 d-lg-none py-3"> 
+        <img src="https://crm.klickitsolutions.in/static/images/klickit-logo-v1.png" alt="klickit" class="img-fluid mobile-logo"> 
+      </div>
+      
+      <div class="form-box w-100 px-4">
+        <h6>Login</h6>
+        <p class="text-muted">Please sign-in to your account</p>
+        
+        <div id="errorAlert" class="alert alert-danger d-none" role="alert"></div>
+        
+        <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
+        
+        <form id="loginForm" novalidate>
+          {% csrf_token %}
+          
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="text" class="form-control" id="loginCredential" name="login_credential" required>
+            <div class="invalid-feedback">Please enter your email or username.</div>
+          </div>
+          
+          <div class="mb-2">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+          
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember" name="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <a href="{% url 'forget_password' %}" class="text-decoration-none">Forgot password?</a> 
+          </div>
+          
+          <button type="submit" class="btn btn-primary btnnew w-100 py-2" id="loginBtn">
+            <span id="loginText">Login</span>
+            <span id="loginSpinner" class="spinner d-none"></span>
+          </button>
+        </form>
+        
+        <p class="text-center mt-3"> 
+          Don't have an account? 
+          <a href="{% url 'registrations_page' %}" class="text-decoration-none">Sign Up</a> 
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+  document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginText = document.getElementById('loginText');
+      const loginSpinner = document.getElementById('loginSpinner');
+      const errorAlert = document.getElementById('errorAlert');
+      const successAlert = document.getElementById('successAlert');
+      
+      const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+      
+      function checkRememberMe() {
+          const rememberedUser = localStorage.getItem('rememberedUser');
+          const rememberCheckbox = document.getElementById('remember');
+          
+          if (rememberedUser) {
+              try {
+                  const userData = JSON.parse(rememberedUser);
+                  document.getElementById('loginCredential').value = userData.loginCredential || '';
+                  rememberCheckbox.checked = true;
+              } catch (e) {
+                  localStorage.removeItem('rememberedUser');
+              }
+          }
+      }
+      
+      function saveRememberMe(loginCredential) {
+          const rememberCheckbox = document.getElementById('remember');
+          if (rememberCheckbox.checked) {
+              localStorage.setItem('rememberedUser', JSON.stringify({
+                  loginCredential: loginCredential,
+                  rememberedAt: new Date().toISOString()
+              }));
+          } else {
+              localStorage.removeItem('rememberedUser');
+          }
+      }
+      
+      function showError(message) {
+          errorAlert.textContent = message;
+          errorAlert.classList.remove('d-none');
+          successAlert.classList.add('d-none');
+      }
+      
+      function showSuccess(message) {
+          successAlert.textContent = message;
+          successAlert.classList.remove('d-none');
+          errorAlert.classList.add('d-none');
+      }
+      
+
+      function hideAlerts() {
+          errorAlert.classList.add('d-none');
+          successAlert.classList.add('d-none');
+      }
+      
+      function setLoading(isLoading) {
+          if (isLoading) {
+              loginText.classList.add('d-none');
+              loginSpinner.classList.remove('d-none');
+              loginBtn.disabled = true;
+          } else {
+              loginText.classList.remove('d-none');
+              loginSpinner.classList.add('d-none');
+              loginBtn.disabled = false;
+          }
+      }
+      
+  
+      loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        hideAlerts();
+        
+        if (!loginForm.checkValidity()) {
+            loginForm.classList.add('was-validated');
+            return;
+        }
+        
+        const loginCredential = document.getElementById('loginCredential').value.trim();
+        const password = document.getElementById('password').value;
+        
+        setLoading(true);
+        
+        try {
+            const requestData = {
+                email: loginCredential.includes('@') ? loginCredential : null,
+                username: loginCredential.includes('@') ? null : loginCredential,
+                password: password
+            };
+            
+            Object.keys(requestData).forEach(key => {
+                if (requestData[key] === null) {
+                    delete requestData[key];
+                }
+            });
+          
+            const response = await fetch('{% url "login_user" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify(requestData),
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                showSuccess(data.message || 'Login successful!');
+                
+                saveRememberMe(loginCredential);
+                
+                setTimeout(() => {
+                    window.location.href = `https://crm.klickitsolutions.in/branch`; 
+                }, 1000);
+
+                
+            } else {
+                showError(data.error || 'Login failed. Please try again.');
+                setLoading(false);
+            }
+            
+          } catch (error) {
+
+              console.error('Login error:', error);
+              showError('Network error. Please check your connection and try again.');
+              setLoading(false);
+          }
+      });
+      
+        const inputs = loginForm.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                if (loginForm.classList.contains('was-validated')) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+        
+        loginForm.addEventListener('input', function() {
+            hideAlerts();
+        });
+        
+        checkRememberMe();
+    
+        loginForm.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                if (!loginBtn.disabled) {
+                    loginForm.dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+
+    });
+
+</script>
+
+
+</body>
+</html>

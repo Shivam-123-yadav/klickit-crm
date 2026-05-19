@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+ 
+
+<!-- <div class="branch-header"> 
+  <div class="d-flex gap-0 align-items-start justify-content-start flex-column">
+    <h5>Branches</h5>
+    <p>Add and manage all your branches here. Click 'Enter' to create job sheets, generate invoices and manage inventory.</p>
+  </div>
+  <div class="d-flex gap-2 mt-3 mt-md-0">
+    <button class="addbranchbtn" data-bs-toggle="modal" data-bs-target="#branchModal"><i class="fas fa-store"></i> Add Branch</button>
+  </div>
+</div> -->
+<div class="main-content">
+  <!-- <p>Add and manage all your branches here...</p> -->
+	<div class="whitebox">
+
+     <!-- Header -->
+  <div class="jobsheet-header">
+    Create Job Sheet
+  </div>
+
+  <!-- Card -->
+  <div class="jobsheet-search-card">
+
+    <h6>Search existing customer or create new customer</h6>
+
+    <div class="row g-2 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label searchby-list-txt">Search:</label>
+      </div>
+
+      <div class="col-md-5 col-12">
+        <input type="text" class="form-control form-list-input" placeholder="Enter Customer Mobile No. or Email ID or Name">
+      </div>
+
+      <div class="col-auto">
+        <button class="btn jobsheet-btn-teal">SEARCH</button>
+      </div>
+
+      <div class="col-auto">
+        <button class="btn jobsheet-btn-teal" id="create_customer">CREATE NEW CUSTOMER</button>
+      </div> 
+    </div>
+
+    <!-- Select Customer -->
+    <div class="section-title">Select Customer</div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead>
+          <tr>
+            <th style="width:50px">Select</th>
+            <th>Name</th>
+            <th>Mobile No.</th>
+            <th>Email ID</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Existing Customer -->
+          <tr>
+            <td><input type="radio" name="customer" class="existingCustomer"></td>
+            <td>bapu sonar</td>
+            <td>9892687807</td>
+            <td>bapu44@gmail.com</td>
+            <td></td>
+          </tr>
+
+          <!-- New Customer -->
+          <tr>
+            <td><input type="radio" name="customer" id="newCustomerRadio"></td>
+            <td colspan="4"><span>New Customer</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+     <!-- Select Device -->
+    <div id="deviceSection">
+      <div class="section-title">Select Device</div>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th style="width:50px">Select</th>
+              <th>SI No./IMEI No.</th>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Model No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="radio" name="device"></td>
+              <td colspan="4"><span>New Device</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Create Jobsheet -->
+    <button class="btn create-jobbtn" id="create_jobsheet">CREATE JOBSHEET</button>
+
+  </div><!--jobsheet-search-card end-->
+
+</div>
+
+	</div> <!-- whitebox end -->
+	 
+</div> <!--main-content end-->
+
+
+
+ 
+	
+	<!-- JS Logic when click on new customer input hide selecton device section-->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const newCustomerRadio = document.getElementById("newCustomerRadio");
+  const existingRadios = document.querySelectorAll(".existingCustomer");
+  const deviceSection = document.getElementById("deviceSection");
+
+  newCustomerRadio.addEventListener("change", function () {
+    if (this.checked) {
+      deviceSection.style.display = "none";
+    }
+  });
+
+  existingRadios.forEach(radio => {
+    radio.addEventListener("change", function () {
+      if (this.checked) {
+        deviceSection.style.display = "block";
+      }
+    });
+  });
+});
+
+
+
+$("#create_customer").on('click',function(){
+  window.location.href=`https://crm.klickitsolutions.in/jobsheetpage`
+});
+
+$("#create_jobsheet").on('click',function(){
+  window.location.href=`https://crm.klickitsolutions.in/jobsheetpage`
+});
+
+
+</script>
+	
+	 
+
+ 
+
+
+
+{% endblock content %}

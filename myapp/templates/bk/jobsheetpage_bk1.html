@@ -1,0 +1,487 @@
+{% extends "base.html" %} {% block content %}
+
+ 
+
+<div class="main-content">
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="form-wrap">
+      <h5 class="">Create New Job Sheet</h5>
+
+      <!-- Service Type -->
+      <div class="mb-3">
+        <label class="form-list-label">Service Type</label>
+        <br />
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="carry"
+            checked
+            onclick="toggleForm()"
+          />
+          Carry In
+        </label>
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="pickup"
+            onclick="toggleForm()"
+          />
+          Pick Up
+        </label>
+        <label class="form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="onsite"
+            onclick="toggleForm()"
+          />
+          On Site
+        </label>
+      </div>
+
+      <!--
+<div class="row mb-3">
+<div class="col-md-4">
+<label>Jobsheet Number Sequence</label>
+<select class="form-select">
+<option>DEFAULT-JOBSHEET1</option>
+</select>
+</div>
+<div class="col-md-4">
+<label>Jobsheet Number</label>
+<input type="text" class="form-control" value="1JSS">
+</div>
+</div>
+-->
+
+      <!-- CUSTOMER -->
+      <div id="customerSection">
+        <div class="section-title">Customer Information</div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">First Name<span class="text-danger">*</span></label>
+            <div class="input-group">
+              <select class="form-select customer-title" style="max-width: 80px">
+                <option>Select</option>
+                <option>Mr.</option>
+                <option>Ms.</option>
+                <option>Mrs.</option>
+                <option>M/S.</option>
+              </select>
+              <input type="text" class="form-control form-list-input" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Last Name</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Mobile Number*</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Alternate Mobile Number</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Email ID</label>
+            <input
+              type="email"
+              class="form-control form-list-input"
+              placeholder="Enter valid Email IDs only"
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Address</label>
+            <textarea class="form-control form-list-textarea"></textarea>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Address</label>
+            <textarea class="form-control form-list-textarea"></textarea>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">GSTIN</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+        </div>
+      </div>
+      <!--customerSection end -->
+
+      <!-- PRODUCT -->
+      <div id="productSection">
+        <div class="section-title">Product Information</div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Product Type*</label>
+            <select class="form-select">
+              <option>Select Product Type</option>
+              <option>Latop</option>
+              <option>Desktop</option>
+              <option>All in One</option>
+              <option>Speaker</option>
+              <option>Ipad</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Brand*</label>
+            <select class="form-select">
+              <option>Select Brand</option>
+              <option>Acer</option>
+              <option>Asus</option>
+              <option>Apple</option>
+              <option>Dell</option>
+              <option>HP</option>
+              <option>Lenovo</option>
+              <option>Bose</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Model Name</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Model Number</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Color of the product</label>
+            <select class="form-select">
+              <option>Color of the Device</option>
+              <option>Red</option>
+              <option>Green</option>
+              <option>Yellow</option>
+              <option>Blue</option>
+              <option>Orange</option>
+              <option>Purple</option>
+              <option>Cyan</option>
+              <option>Magenta</option>
+              <option>Lime</option>
+              <option>Pink</option>
+              <option>Teal</option>
+              <option>Lavender</option>
+              <option>Brown</option>
+              <option>Beige</option>
+              <option>Maroon</option>
+              <option>Mint</option>
+              <option>Olive</option>
+              <option>Coral</option>
+              <option>Navy</option>
+              <option>Gray</option>
+              <option>White</option>
+              <option>Black</option>
+              <option>Gold</option>
+              <option>Silver</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Product Configuration</label>
+            <input
+              type="text"
+              class="form-control form-list-input"
+              placeholder="i5 Processor, 8GB ram etc."
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Password/Passcode/Patten Lock </label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">SI No./IMEI No. 1 </label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">SI No./IMEI No. 2</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Status</label>
+            <br />
+            <label class="me-2 form-list-label">
+              <input 
+                type="radio"
+                name="status"
+                value="warranty"
+                onclick="toggleWarranty()"
+              />
+              Warranty
+            </label>
+            <label class="me-2 form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="nonwarranty"
+                onclick="toggleWarranty()"
+              />
+              Non Warranty
+            </label>
+            <label class="me-2 form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="amc"
+                onclick="toggleWarranty()"
+              />
+              AMC
+            </label>
+            <label class="form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="return"
+                onclick="toggleWarranty()"
+              />
+              Return
+            </label>
+          </div>
+
+          <div class="col-md-3" id="warrantyRefBox" style="display: none">
+            <label class="form-list-label">Warranty Reference</label>
+            <input type="text" class="form-control form-list-input"  />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-list-label">Problem reported by the customer</label>
+            <div class="position-relative issue-wrapper">
+              <div class="issue-box">
+                <span class="issue-placeholder"></span>
+                <input
+                  type="text"
+                  class="issue-input"
+                  placeholder="Search or Enter Reported fault"
+                />
+              </div>
+              <div class="issue-dropdown">
+                <div>Not powering on</div>
+                <div>Display issue</div>
+                <div>Battery problem</div>
+                <div>Speaker not working</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Condition of the product</label>
+            <!-- <textarea class="form-control" placeholder="dd"></textarea>              -->
+            <input type="text" class="form-control form-list-input" placeholder="Scratches, missing screws, water damages etc." />
+           
+          </div>
+
+          
+        </div> <!--row end-->
+      </div>
+      <!--productSection end -->
+      <!-- RECEIVED ITEMS (HIDDEN FOR PICK UP) -->
+      <div id="receivedSection">
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Estimated Cost (Rs.)</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Advance Paid (Rs.)</label>
+            <input type="text" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Expected Delivery Date</label>
+            <input type="date" class="form-control form-list-input" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Expected Delivery Time</label>
+            <div class="d-flex gap-2">
+              <select class="form-select">
+                <option value="hr">hr</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+              <select class="form-select">
+                <option value="min">min</option>
+                <option value="00">00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+                <option value="60">60</option>
+              </select>
+              <select class="form-select">
+                <option>AM</option>
+                <option>PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title-new">Received Items</div>
+        <div class="row tblhead">
+          <div class="col-md-6">Name</div>
+          <div class="col-md-5">Reference No.</div>
+          <div class="col-md-1"></div>
+        </div>
+        <div id="receivedItems"></div>
+        <button class="btn add-item-btn" onclick="addItem()">
+          <i class="fas fa-plus"></i> ADD ITEM
+        </button>
+      </div>
+
+      <!-- REMARKS -->
+      <div class="row mt-2">
+        <div class="col-md-4">
+          <label class="form-list-label">Remarks</label>
+          <input type="text" class="form-control form-list-input" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-list-label">Assign Operator/Technician</label>
+          <select class="form-select">
+            <option>Select User</option>
+            <option>Deepak User</option>
+            <option>Bapu User</option>
+            <option>Shivam User</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" />
+        <label class="form-check-label custom-control-description"
+          >Don't send SMS and E-mail alerts to the customer</label
+        >
+      </div>
+      <div class="mt-3">
+        <button class="btn form-btn">SAVE</button>
+        <button class="btn form-cancel-btn">GO TO HOME</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  //warrantyRefBox show n hide
+  function toggleWarranty() {
+    const status = document.querySelector(
+      'input[name="status"]:checked',
+    )?.value;
+    const refBox = document.getElementById("warrantyRefBox");
+
+    if (status === "warranty") {
+      refBox.style.display = "block";
+    } else {
+      refBox.style.display = "none";
+    }
+  }
+</script>
+
+<script>
+  //Problem reported by the customer
+  document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+    const box = wrapper.querySelector(".issue-box");
+    const dropdown = wrapper.querySelector(".issue-dropdown");
+    const items = dropdown.querySelectorAll("div");
+    const placeholder = wrapper.querySelector(".issue-placeholder");
+    const input = wrapper.querySelector(".issue-input");
+
+    box.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdown.style.display = "block";
+      input.focus();
+    });
+
+    function addTag(value) {
+      if (
+        [...box.querySelectorAll(".issue-tag")].some(
+          (t) => t.dataset.value === value,
+        )
+      )
+        return;
+
+      placeholder.style.display = "none";
+
+      const tag = document.createElement("div");
+      tag.className = "issue-tag";
+      tag.dataset.value = value;
+      tag.innerHTML = `${value} <span>&times;</span>`;
+
+      tag.querySelector("span").onclick = (e) => {
+        e.stopPropagation();
+        tag.remove();
+        if (!box.querySelector(".issue-tag")) {
+          placeholder.style.display = "inline";
+        }
+      };
+
+      box.insertBefore(tag, input);
+      dropdown.style.display = "none";
+    }
+
+    items.forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addTag(item.textContent.trim());
+        input.value = "";
+      });
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && input.value.trim() !== "") {
+        e.preventDefault();
+        addTag(input.value.trim());
+        input.value = "";
+      }
+    });
+  });
+
+  document.addEventListener("click", () => {
+    document
+      .querySelectorAll(".issue-dropdown")
+      .forEach((d) => (d.style.display = "none"));
+  });
+</script>
+<script>
+  // Received items script
+  function toggleForm() {
+    let service = document.querySelector('input[name="service"]:checked').value;
+
+    let received = document.getElementById("receivedSection");
+
+    if (service === "pickup") {
+      received.style.display = "none"; // Hide only Received Items for Pick Up when click on add item button
+    } else {
+      received.style.display = "block";
+    }
+  }
+
+  let idx = 0;
+  function addItem() {
+    idx++;
+    let row = document.createElement("div");
+    row.className = "row py-2 border-bottom";
+    row.id = "row" + idx;
+    row.innerHTML = `
+    <div class="col-md-6">
+      <input type="text" class="form-control form-list-input">
+    </div>
+    <div class="col-md-5">
+      <input type="text" class="form-control form-list-input">
+    </div>
+    <div class="col-md-1 text-center d-flex justify-content-center align-items-center">
+      <span onclick="document.getElementById('row${idx}').remove()" style="color:red;cursor:pointer;">✖</span>
+    </div>`;
+    document.getElementById("receivedItems").appendChild(row);
+  }
+</script>
+
+{% endblock content %}

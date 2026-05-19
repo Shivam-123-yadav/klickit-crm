@@ -1,0 +1,1936 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+
+
+    </style>
+
+        <div class="main-content">
+
+        {% if show_service_section %}
+
+            <div class="opnejobsheet">
+                <div id="service" class="collapse show section-body">
+                    <div class="row">
+                        <div class="servicehead">Service</div>
+                        <div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue" id="jobSheetNumber">5J52 405</div></div>
+                        <div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue" id="jobSheetDate">12-Jan-2026</div></div>
+                        <div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue" id="jobSheetTime">02:25 PM</div></div>
+                    </div>
+                </div>
+
+
+                <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+                    <i class="fa fa-plus"></i> Customer Information
+                    <span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+                </div>
+                <div id="customer" class="collapse section-body">
+                    <div class="row g-3">
+                        <div class="col-md-3"><label>First Name:</label><div class="despvalue">Bapu</div></div>
+                        <div class="col-md-3"><label>Last Name:</label><div class="despvalue">Sonar</div></div>
+                        <div class="col-md-3"><label>Mobile Number:</label><div class="despvalue">9892687807</div></div>
+                        <div class="col-md-3"><label>Alternate Mobile Number:</label><div class="despvalue">-</div></div>
+                        <div class="col-md-3"><label>Email ID:</label><div class="despvalue">bapu44@gmail.com</div></div>
+                        <div class="col-md-3"><label>Address:</label><div class="despvalue">Mumbai</div></div>
+                        <div class="col-md-3"><label>Address2:</label><div class="despvalue">-</div></div>
+                    </div>
+                </div>
+
+
+                <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+                <i class="fa fa-plus"></i> Product Information
+                <span class="float-end">( Premium Audio, Bose, 234567890 )</span>
+                </div>
+                <div id="product" class="collapse section-body">
+                <div class="row g-3">
+                    <div class="col-md-3"><label>Product Type:</label><div class="despvalue">Premium Audio</div></div>
+                    <div class="col-md-3"><label>Brand:</label><div class="despvalue">Bose</div></div>
+                    <div class="col-md-3"><label>Model:</label><div class="despvalue">Revolve</div></div>
+                    <div class="col-md-3"><label>Model Number:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Colour of the product:</label><div class="despvalue">Black</div></div>
+                    <div class="col-md-3"><label>Product Configuration:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Password/Passcode/Patten Lock:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Sl No. 1:</label><div class="despvalue">234567890</div></div>
+                    <div class="col-md-3"><label>Sl No. 2:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Product Status</label><div class="despvalue">NON_WARRANTY</div></div>
+                    <div class="col-md-3"><label>Problem reported by the customer:</label><div class="despvalue">Sound distortion, battery issue</div></div>
+                    <div class="col-md-3"><label>Condition of the product:</label><div class="despvalue">Used</div></div>
+                    <div class="col-md-3"><label>Front Desk Executive:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Estimated Cost (Rs.):</label><div class="despvalue">2360</div></div>
+                    <div class="col-md-3"><label>Advance Paid (Rs.):</label><div class="despvalue">2360</div></div>
+                    <div class="col-md-3"><label>Received Items:</label><div class="despvalue">Speaker</div></div>
+                    </div>
+                </div>
+
+            <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+                <i class="fa fa-plus"></i> Initial Check Information
+            </div>
+
+
+            <div id="initial" class="collapse section-body">
+
+
+                <div class="row g-3">
+
+                    {% if initial_checks %}
+                        {% for check in initial_checks %}
+                        <div class="col-md-3">
+                            <label>Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <span>{{ check.initial_check_date|date:"d-M-Y" }}</span>
+                                <input type="hidden" name="int_date" value="{{ check.initial_check_date|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Revised Estimate</label>
+                            <br>
+                            <span>{{ check.revised_estimate|default:"-" }}</span>
+                            <input type="hidden" name="revised_estimate" value="{{ check.revised_estimate|default:'' }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Problem Diagnosed<span>*</span></label>
+                            <br>
+                            <span>{{ check.problem_diagnosed|default:"-" }}</span>
+                            <input type="hidden" name="problem_diagnosed" value="{{ check.problem_diagnosed|default:'' }}">
+                        </div>
+
+                    {% endfor %}
+
+                    {% else %}
+                        <div class="col-md-3">
+                            <label>Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <input placeholder="date" type="text" id="toDate" class="form-control form-control-sm" name="int_date">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Revised Estimate</label>
+                            <input type="number" class="form-control" name="revised_estimate">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Problem Diagnosed<span>*</span></label>
+                            <textarea class="form-control" name="problem_diagnosed"></textarea>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+    
+
+            </div>
+
+
+
+            <div id="serviceInfofinal_billing">
+                <div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+                    <i class="fa fa-plus"></i> Service Information
+                </div>
+            </div>
+
+
+
+              <!-- <div id="serviceInfo" class="collapse show section-body">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label>Service Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <input placeholder="From" type="text" id="fromDate" class="form-control form-control-sm" name="from_date_service">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Service Remarks (Internal)<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+                            <input class="form-control" name="service_remark_internal">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Service Remarks for Customer</label>
+                            <input class="form-control" name="service_remark_customer">
+                        </div>
+                    </div>
+
+
+                </div>   -->
+
+                
+
+
+            
+
+        {% else %}
+
+        <div class="opnejobsheet">
+            <div id="service" class="collapse show section-body">
+                <div class="row">
+                    <div class="servicehead">Service</div>
+                    <div class="col-md-4"><label>Job Sheet Number:</label> <div class="despvalue" id="jobSheetNumber">5J52 405</div></div>
+                    <div class="col-md-4"><label>Job Sheet Created Date:</label> <div class="despvalue" id="jobSheetDate">12-Jan-2026</div></div>
+                    <div class="col-md-4"><label>Job Sheet Created Time:</label> <div class="despvalue" id="jobSheetTime">02:25 PM</div></div>
+                </div>
+            </div>
+
+
+            <div class="section-header" data-bs-toggle="collapse" data-bs-target="#customer">
+                <i class="fa fa-plus"></i> Customer Information
+                <span class="float-end">( Bapu Sonar, 9892687807, bapu44@gmail.com )</span>
+            </div>
+            <div id="customer" class="collapse section-body">
+                <div class="row g-3">
+                    <div class="col-md-3"><label>First Name:</label><div class="despvalue">Bapu</div></div>
+                    <div class="col-md-3"><label>Last Name:</label><div class="despvalue">Sonar</div></div>
+                    <div class="col-md-3"><label>Mobile Number:</label><div class="despvalue">9892687807</div></div>
+                    <div class="col-md-3"><label>Alternate Mobile Number:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Email ID:</label><div class="despvalue">bapu44@gmail.com</div></div>
+                    <div class="col-md-3"><label>Address:</label><div class="despvalue">Mumbai</div></div>
+                    <div class="col-md-3"><label>Address2:</label><div class="despvalue">-</div></div>
+                </div>
+            </div>
+
+
+            <div class="section-header" data-bs-toggle="collapse" data-bs-target="#product">
+                <i class="fa fa-plus"></i> Product Information
+                <span class="float-end">( Premium Audio, Bose, 234567890 )</span>
+            </div>
+            <div id="product" class="collapse section-body">
+                <div class="row g-3">
+                    <div class="col-md-3"><label>Product Type:</label><div class="despvalue">Premium Audio</div></div>
+                    <div class="col-md-3"><label>Brand:</label><div class="despvalue">Bose</div></div>
+                    <div class="col-md-3"><label>Model:</label><div class="despvalue">Revolve</div></div>
+                    <div class="col-md-3"><label>Model Number:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Colour of the product:</label><div class="despvalue">Black</div></div>
+                    <div class="col-md-3"><label>Product Configuration:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Password/Passcode/Patten Lock:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Sl No. 1:</label><div class="despvalue">234567890</div></div>
+                    <div class="col-md-3"><label>Sl No. 2:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Product Status</label><div class="despvalue">NON_WARRANTY</div></div>
+                    <div class="col-md-3"><label>Problem reported by the customer:</label><div class="despvalue">Sound distortion, battery issue</div></div>
+                    <div class="col-md-3"><label>Condition of the product:</label><div class="despvalue">Used</div></div>
+                    <div class="col-md-3"><label>Front Desk Executive:</label><div class="despvalue">-</div></div>
+                    <div class="col-md-3"><label>Estimated Cost (Rs.):</label><div class="despvalue">2360</div></div>
+                    <div class="col-md-3"><label>Advance Paid (Rs.):</label><div class="despvalue">2360</div></div>
+                    <div class="col-md-3"><label>Received Items:</label><div class="despvalue">Speaker</div></div>
+                </div>
+            </div>
+
+
+            <div class="section-header" data-bs-toggle="collapse" data-bs-target="#initial">
+                <i class="fa fa-plus"></i> Initial Check Information
+            </div>
+
+            <div id="initial" class="collapse section-body">
+
+
+                <div class="row g-3">
+
+                    {% if initial_checks %}
+                        {% for check in initial_checks %}
+                        <div class="col-md-3">
+                            <label>Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <span>{{ check.initial_check_date|date:"d-M-Y" }}</span>
+                                <input type="hidden" name="int_date" value="{{ check.initial_check_date|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Revised Estimate</label>
+                            <br>
+                            <span>{{ check.revised_estimate|default:"-" }}</span>
+                            <input type="hidden" name="revised_estimate" value="{{ check.revised_estimate|default:'' }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Problem Diagnosed<span>*</span></label>
+                            <br>
+                            <span>{{ check.problem_diagnosed|default:"-" }}</span>
+                            <input type="hidden" name="problem_diagnosed" value="{{ check.problem_diagnosed|default:'' }}">
+                        </div>
+
+                    {% endfor %}
+
+                    {% else %}
+                        <div class="col-md-3">
+                            <label>Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <input placeholder="date" type="text" id="toDate" class="form-control form-control-sm" name="int_date">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Revised Estimate</label>
+                            <input type="number" class="form-control" name="revised_estimate">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Problem Diagnosed<span>*</span></label>
+                            <textarea class="form-control" name="problem_diagnosed"></textarea>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+    
+
+                <div class="mt-2">
+                    <label>Move to:</label>
+                    <div class="d-flex flex-wrap gap-3 mt-1">
+                        <div><input type="radio" name="moveto" value="return_without_repair"> <span class="movenames">Return Without Repair</span></div>
+                        <div><input type="radio" name="moveto" value="pending"> <span class="movenames">Pending</span></div>
+                        <div><input type="radio" name="moveto" value="parts_pending"> <span class="movenames">Parts Pending</span></div>
+                        <!-- <div><input type="radio" name="moveto" value="service" {% if check.move_to == 'service' %} checked {% endif %}> <span class="movenames">Service</span></div> -->
+                        <div><input type="radio" name="moveto" value="service" checked> <span class="movenames">Service</span></div>
+                        <div><input type="radio" name="moveto" value="saveexit"> <span class="movenames">Save and Exit</span></div>
+                    </div>
+                </div>
+
+                <div id="singleRemarkField" class="mt-2" style="display:none;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label>Remarks<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+                            <input type="text" class="form-control" id="remarkInput" name="remarks_int" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="serviceInfofinal">
+                <div class="section-header" data-bs-toggle="collapse" data-bs-target="#serviceInfo">
+                    <i class="fa fa-plus"></i> Service Information
+                </div>
+                    
+                <div id="serviceInfo" class="collapse show section-body">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label>Service Date<span>*</span></label>
+                            <div class="datepicker-box">
+                                <input placeholder="From" type="text" id="fromDate" class="form-control form-control-sm" name="from_date_service">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Service Remarks (Internal)<span>*</span> <a href="#" data-bs-toggle="modal" data-bs-target="#remarkModal"><i class="fas fa-comment show-remarks-history"></i></a></label>
+                            <input class="form-control" name="service_remark_internal">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Service Remarks for Customer</label>
+                            <input class="form-control" name="service_remark_customer">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered job-lists-table align-middle" id="spareTable">
+                            <label>Spare Parts Used:</label>
+                            <thead>
+                                <tr>
+                                    <th>Name</th><th>Type</th><th>Status</th><th>Warranty</th>
+                                    <th>Batch</th><th>Available Qty</th><th>HSN</th>
+                                    <th>Sl No</th><th>New Warranty</th><th>Rate</th><th>Quantity</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody> 
+                        </table>
+                    </div>
+
+                    <button class="btn add-item me-2" onclick="addInventoryRow()"><i class="fas fa-plus"></i> ADD SPARE PART FROM INVENTORY</button>
+                    <button class="btn add-item" onclick="addManualRow()"><i class="fas fa-plus"></i> ADD SPARE PART</button>
+                </div> 
+            </div>   
+
+            <div class="mt-3">
+                <div class="form-check mt-1 mb-2">
+                    <input class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Don't send SMS and E-mail alerts to the customer</label>
+                </div>
+                <button class="btn btn-update" id="update_jobsheet">UPDATE</button>
+                <button class="btn btn-cancle" id="back_to_home" type="button" onclick="handleCancel()">CANCEL</button>
+            </div>
+        </div>
+
+    
+        <div class="whitebox" style="display: none;">
+            <div class="jobsheetsave">
+                <div class="container-fluid p-0">
+                    <h5 class="form-hdg mb-2">Service</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <span class="label">Jobsheet Number:</span>
+                            <span class="dtls-val">5JS2 048</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Jobsheet Created Date:</span>
+                            <span class="dtls-val">17-Feb-2026</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Jobsheet Created Time:</span>
+                            <span class="dtls-val">01:31PM</span>
+                        </div>
+                    </div>
+
+            
+                    <div class="section-title">Customer Information</div>
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">First Name:</span><span class="dtls-val">amit</span></div>
+                        <div class="col-md-3"><span class="label">Last Name:</span><span class="dtls-val">jadhav</span></div>
+                        <div class="col-md-3"><span class="label">Mobile Number:</span><span class="dtls-val">9892687807</span></div>
+                        <div class="col-md-3"><span class="label">Alternate Mobile Number:</span><span class="dtls-val">fsadfsaf</span></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Email ID:</span><span class="dtls-val">bapu44@gmail.com</span></div>
+                        <div class="col-md-3"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+                        <div class="col-md-3"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+                        <div class="col-md-3"><span class="label">GSTIN:</span><span class="dtls-val">dddd</span></div>
+                    </div>
+
+            
+                    <div class="section-title">Product Information</div>
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Product Type</span><span class="dtls-val">Laptop</span></div>
+                        <div class="col-md-3"><span class="label">Brand:</span><span class="dtls-val">Asus</span></div>
+                        <div class="col-md-3"><span class="label">Model:</span><span class="dtls-val">Asus Zenbook UX430UQ-GV019T Laptop</span></div>
+                        <div class="col-md-3"><span class="label">Model Number:</span><span class="dtls-val">12</span></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Colour of the product:</span><span class="dtls-val">Green</span></div>
+                        <div class="col-md-3"><span class="label">Product Configuration</span><span class="dtls-val">Ram HD</span></div>
+                        <div class="col-md-3"><span class="label">Password/Passcode/Pattern Lock</span><span class="dtls-val">1234</span></div>
+                        <div class="col-md-3"><span class="label">SI No. 1</span><span class="dtls-val">454</span></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">SI No. 2</span><span class="dtls-val">ddd</span></div>
+                        <div class="col-md-3"><span class="label">Product Status</span><span class="dtls-val">WARRANTY</span></div>
+                        <div class="col-md-3"><span class="label">Warranty Reference</span><span class="dtls-val">ffsd</span></div>
+                        <div class="col-md-3"><span class="label">Problem reported by the customer</span><span class="dtls-val">fafa</span></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Condition of the product</span><span class="dtls-val">fas</span></div>
+                        <div class="col-md-3"><span class="label">Estimated Cost (Rs.)</span><span class="dtls-val">110</span></div>
+                        <div class="col-md-3"><span class="label">Advance Paid (Rs.)</span><span class="dtls-val">11</span></div>
+                    </div>
+
+            
+                    <div class="section-title">Initial Check Information</div>
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                            <span class="label">Date:</span>
+                            <span class="dtls-val" id="initial_date"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Revised Estimate:</span>
+                            <span class="dtls-val">--</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Problem Diagnosed:</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Moving to:</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="label">Remark:</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                    </div>
+
+        
+                    <div class="section-title">Service Information</div>
+                    <div class="row mb-2">
+                        <div class="col-md-3">
+                            <span class="label">Service Date:</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <span class="label">Service Remarks (Internal):</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <span class="label">Service Remarks for Customer:</span>
+                            <span class="dtls-val"></span>
+                        </div>
+                    </div>
+
+            
+                    <div style="font-weight: normal;">Components:</div>
+                    <div class="table-responsive">
+                        <table class="table open-lists table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Name</th><th>Type</th><th>Status</th><th>Warranty</th>
+                                    <th>Batch</th><th>Available Quantity</th><th>HSN Code</th>
+                                    <th>SI No</th><th>New Warranty</th><th>Rate</th><th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="main_table">
+                                <tr><td></td><td></td><td></td><td></td><td></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4">
+                            <button class="btn form-btn" id="conform_service_data">CONFIRM</button>
+                            <button class="btn form-btn-edit" id="edit_service_date">EDIT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            
+        {% endif %}
+
+
+
+            
+        </div>
+         
+            <!-- ================= REMARK MODAL Start ================= -->
+
+            <div class="modal fade" id="remarkModal">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title">Remarks</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+                    </div>
+                    <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                        <p>Job Sheet No: <span id="modalJobSheetNumber">5JS2406</span></p>
+                        </div>
+                        <div class="col-md-6">
+                        <p>Customer Name: <span id="modalCustomerName">Bapu Sonar</span></p>
+                        </div>
+
+                        <div class="col-md-6">
+                        <p>Current Status: <span id="modalCurrentStatus">OPEN</span></p>
+                        </div>
+                        <!-- <div class="col-md-6">
+                        <p>Remark: <span id="modalCurrentAssignee">No Remark</span></p>
+                        </div> -->
+                
+                    </div>
+
+                </div><!--modal-body end-->
+
+                <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="close_models_btn">Close</button>
+                
+                </div>
+            </div><!--modal-content end-->
+            </div>
+        </div>
+
+<!-- ================= REMARK MODAL End ================= -->
+ 
+ 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+<!-- Datepicker --> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script> 
+
+
+
+<script> 
+
+
+
+    $(function(){
+        $("#fromDate, #toDate").attr("type","text");
+        
+        var currentDate = new Date();
+
+        var day = String(currentDate.getDate()).padStart(2, '0');
+        var month = String(currentDate.getMonth() + 1).padStart(2, '0');
+        var year = currentDate.getFullYear();
+        var formattedDate = day + '/' + month + '/' + year;
+        $("#fromDate").datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            todayHighlight: true,
+            startDate: currentDate,
+            endDate: currentDate,
+            maxViewMode: 0,
+            minViewMode: 0
+        }).on("changeDate", function(e) {
+            $("#toDate").datepicker("setStartDate", e.date);
+            $("#toDate").val("");
+            
+            var selectedDate = e.date;
+            var day = String(selectedDate.getDate()).padStart(2, '0');
+            var month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+            var year = selectedDate.getFullYear();
+            var formattedDate = day + '/' + month + '/' + year;
+            console.log("From Date selected:", formattedDate);
+        });
+
+        $("#toDate").datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            todayHighlight: true,
+            startDate: currentDate,
+            endDate: currentDate,
+            maxViewMode: 0,
+            minViewMode: 0
+        }).on("changeDate", function(e) {
+            var selectedDate = e.date;
+            var day = String(selectedDate.getDate()).padStart(2, '0');
+            var month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+            var year = selectedDate.getFullYear();
+            var formattedDate = day + '/' + month + '/' + year;
+            console.log("To Date selected:", formattedDate);
+        });
+    });
+    
+
+
+
+    $(document).ready(function() {
+        `{% if initial_checks %}`
+            $('input[name="moveto"][value="saveexit"]').closest('div').hide();
+        `{% endif %}`
+    });
+
+
+
+    function handleCancel() {
+        window.location.href = 'https://demo.boseservicecenter.co.in/service/list/';
+    }
+
+
+    document.querySelectorAll('.section-header').forEach(h=>{
+    h.addEventListener('click',()=>{
+    let icon=h.querySelector('i');
+    icon.classList.toggle('fa-plus');
+    icon.classList.toggle('fa-minus');
+    });
+    });
+
+    // function addInventoryRow(){
+    // document.querySelector("#spareTable tbody").insertAdjacentHTML("beforeend",`
+    // <tr>
+    // <td><input class="form-control"></td>
+    // <td>Self</td>
+    // <td><span name="component-status"></span></td>
+    // <td><select class="form-select"><option>Yes</option><option>No</option></select></td>
+    // <td><input class="form-control"></td>
+    // <td><span name="component-status"></span></td>
+    // <td><input class="form-control"></td>
+    // <td><input class="form-control"></td>
+    // <td><input class="form-control"></td>
+    // <td><span name="component-status"></span></td>
+    // <td><input class="form-control"></td>
+    // <td class="text-center"><i class="fa fa-times remove-row"></i></td>
+    // </tr>`);
+    // }
+
+
+
+    // spare part
+
+        let spareRowCounter = document.querySelectorAll("#spareTable tbody tr").length;
+        function addManualRow() {
+            const tbody = document.querySelector("#spareTable tbody");
+            spareRowCounter++; 
+            const idx = spareRowCounter;
+
+            const rowHtml = `
+                <tr id="row_${idx}">
+                    <td><input name="spare_name_${idx}" id="spare_name_${idx}" class="form-control part-name"></td>
+                    <td><input name="spare_type_${idx}" id="spare_type_${idx}" class="form-control" value="Self" readonly></td>
+                    <td><span id="status_${idx}" class="component-status"></span></td>
+                    <td>
+                        <select name="spare_warranty_${idx}" id="spare_warranty_${idx}" class="form-select part-warranty">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </td>
+                    <td><input name="spare_batch_${idx}" id="spare_batch_${idx}" class="form-control part-batch"></td>
+                    <td><span id="qty_available_${idx}" class="available-qty">0</span></td>
+                    <td><input name="spare_hsn_${idx}" id="spare_hsn_${idx}" class="form-control part-hsn"></td>
+                    <td><input name="spare_serial_${idx}" id="spare_serial_${idx}" class="form-control part-serial"></td>
+                    <td><input name="spare_new_warranty_${idx}" id="spare_new_warranty_${idx}" class="form-control part-new-warranty"></td>
+                    <td><input type="text" name="spare_rate_${idx}" id="spare_rate_${idx}" class="form-control part-rate" value=""></td>
+                    <td><input type="text" name="spare_qty_${idx}" id="spare_qty_${idx}" class="form-control part-qty" value=""></td>
+                    <td class="text-center">
+                        <i class="fa fa-times text-danger remove-row" style="cursor:pointer;"></i>
+                    </td>
+                </tr>`;
+            
+                tbody.insertAdjacentHTML("beforeend", rowHtml);
+            }
+
+            document.addEventListener("click", e => {
+                if (e.target.classList.contains("remove-row")) {
+                    const row = e.target.closest("tr");
+                    row.remove();
+                    
+                    if (typeof calculateGrandTotal === "function") {
+                        calculateGrandTotal(); 
+                    }
+                }
+            });
+      
+ 
+  
+      // move to
+
+    //   const serviceInfofinal = document.getElementById('serviceInfofinal');
+    //   const singleRemarkField = document.getElementById('singleRemarkField');
+    //   const remarkInput = document.getElementById('remarkInput');
+
+    //   serviceInfofinal.style.display = "none";
+
+    //   document.querySelectorAll('input[name="moveto"]').forEach(radio => {
+    //     radio.addEventListener('change', function() {
+          
+    //   serviceInfofinal.style.display = "none";
+    //   singleRemarkField.style.display = "none";
+
+    //   if (this.value === 'service') {
+    //     serviceInfofinal.style.display = "block";
+    //   } else {
+    //     singleRemarkField.style.display = "block";
+        
+    //     switch(this.value) {
+    //       case 'pending':
+    //         remarkInput.placeholder = "Pending";
+    //         break;
+    //       case 'return_without_repair':
+    //         remarkInput.placeholder = "Return Without Repair";
+    //         break;
+    //       case 'parts_pending':
+    //         remarkInput.placeholder = "Parts Pending";
+    //         break;
+    //       case 'saveexit':
+    //         remarkInput.placeholder = "Save and Exit";
+    //         break;
+    //       default:
+    //         remarkInput.placeholder = "Enter remarks";
+    //           }
+    //         }
+    //       });
+    //     });
+
+    //     document.querySelector('input[name="moveto"][value="service"]').dispatchEvent(new Event('change'));
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+    const serviceInfofinal = document.getElementById('serviceInfofinal');
+    const singleRemarkField = document.getElementById('singleRemarkField');
+    const remarkInput = document.getElementById('remarkInput');
+    
+    if (serviceInfofinal) {
+        serviceInfofinal.style.display = "none";
+    }
+    
+    if (singleRemarkField) {
+        singleRemarkField.style.display = "none";
+    }
+    
+    const moveToRadios = document.querySelectorAll('input[name="moveto"]');
+
+    if (moveToRadios.length > 0) {
+        moveToRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (serviceInfofinal) {
+                    serviceInfofinal.style.display = "none";
+                }
+                    
+                if (singleRemarkField) {
+                    singleRemarkField.style.display = "none";
+                }
+
+                if (this.value === 'service') {
+                    if (serviceInfofinal) {
+                        serviceInfofinal.style.display = "block";
+                    }
+                } else {
+                    if (singleRemarkField && remarkInput) {
+                        singleRemarkField.style.display = "block";
+                            
+                        switch(this.value) {
+                            case 'pending':
+                                remarkInput.placeholder = "Enter remarks for Pending";
+                                break;
+                            case 'return_without_repair':
+                                remarkInput.placeholder = "Enter remarks for Return Without Repair";
+                                break;
+                            case 'parts_pending':
+                                remarkInput.placeholder = "Enter remarks for Parts Pending";
+                                break;
+                            case 'saveexit':
+                                remarkInput.placeholder = "Enter remarks for Save and Exit";
+                                        break;
+                                    default:
+                                        remarkInput.placeholder = "Enter remarks";
+                                }
+                            }
+                        }
+                    });
+                });
+
+                const defaultRadio = document.querySelector('input[name="moveto"][value="service"]');
+                if (defaultRadio) {
+                    defaultRadio.dispatchEvent(new Event('change'));
+                }
+            }
+        });
+
+
+
+            document.addEventListener('DOMContentLoaded', function() {
+
+                const serviceInfofinal = document.getElementById('serviceInfofinal_billing');
+                
+                if (serviceInfofinal) {
+                    serviceInfofinal.style.display = "block";
+                }
+
+            })
+
+
+
+        window.addEventListener('DOMContentLoaded', function() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const branchId = sessionStorage.getItem('selected_branch_id');
+          const jobSheetId = urlParams.get('job_sheet_id');
+
+        if (jobSheetId && branchId) {
+              console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+        
+        fetch(`https://demo.boseservicecenter.co.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                console.log(data,'pppppppppppppppppppppppppppppppp');
+                
+                if (data.job_sheet) {
+                    $('#jobSheetNumber').text(data.job_sheet.number || '-');
+                    $('#modalJobSheetNumber').text(data.job_sheet.number || '-');
+                    if (data.job_sheet.created_date) {
+                        const date = new Date(data.job_sheet.created_date);
+                        $('#jobSheetDate').text(date.toLocaleDateString('en-GB', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                        }).replace(/ /g, '-'));
+                        $('#jobSheetTime').text(date.toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true
+                        }));
+                    }
+                }
+
+
+
+                if (data.customer) {
+                    $('#modalCustomerName').text(data.customer.name || '-');
+                }
+
+                if (data.job_sheet) {
+                    $('#modalCurrentStatus').text(data.job_sheet.status || '-');
+                }
+
+
+                if (data.customer) {
+                const customerHeader = $('.section-header[data-bs-target="#customer"] span.float-end');
+                const customerName = data.customer.name || '-';
+                const customerMobile = data.customer.mobile || '-';
+                const customerEmail = data.customer.email || '-';
+                customerHeader.text(`( ${customerName}, ${customerMobile}, ${customerEmail} )`);
+
+                const nameParts = (data.customer.name || '').split(' ');
+                $('#customer .despvalue').each(function() {
+                    const label = $(this).siblings('label').text().trim();
+                    switch(label) {
+                        case 'First Name:':
+                            $(this).text(nameParts[0] || '-');
+                            break;
+                        case 'Last Name:':
+                            $(this).text(nameParts.slice(1).join(' ') || '-');
+                            break;
+                        case 'Mobile Number:':
+                            $(this).text(data.customer.mobile || '-');
+                            break;
+                        case 'Alternate Mobile Number:':
+                            $(this).text(data.customer.alternate_mobile_no || '-');
+                            break;
+
+                            
+                        case 'Email ID:':
+                            $(this).text(data.customer.email || '-');
+                            break;
+                        case 'Address:':
+                            $(this).text(data.customer.address || '-');
+                            break;
+
+                        case 'Address2:':
+                            $(this).text(data.customer.address2 || '-');
+                            break;
+                    }
+                });
+            }
+
+              if (data.product) {
+                console.log(data.product.password_lock_pattern,'=========================')
+                  const productHeader = $('.section-header[data-bs-target="#product"] span.float-end');
+                  productHeader.text(`( ${data.product.type || '-'}, ${data.product.brand || '-'}, ${data.product.serial || '-'} )`);
+
+                  $('#product .despvalue').each(function() {
+                      const label = $(this).siblings('label').text().trim();
+                      switch(label) {
+                          case 'Product Type:':
+                              $(this).text(data.product.type || '-');
+                              break;
+                          case 'Brand:':
+                              $(this).text(data.product.brand || '-');
+                              break;
+                          case 'Model:':
+                              $(this).text(data.product.model || '-');
+                              break;
+
+                          case 'Model Number:':
+                             $(this).text(data.product.model_number || '-');
+                              break;
+                          case 'Password/Passcode/Patten Lock:':
+                             $(this).text(data.product.password_lock_pattern || '-');
+                              break;
+
+                          case 'Colour of the product:':
+                              $(this).text(data.product.color || '-');
+                              break;
+                          case 'Product Configuration:':
+                              $(this).text(data.product.configuration || '-');
+                              break;
+                          case 'Sl No. 1:':
+                              $(this).text(data.product.serial || '-');
+                              break;
+                          case 'Sl No. 2:':
+                              $(this).text(data.product.serial_2 || '-');
+                              break;
+
+                              
+                          case 'Product Status':
+                              $(this).text(data.job_sheet?.status || '-');
+                              break;
+                          case 'Problem reported by the customer:':
+                                let problems = data.product.problems || [];
+                                
+                                if (typeof problems === 'string') {
+                                    try {
+                                        problems = JSON.parse(problems);
+                                    } catch (e) {
+                                        if (problems.startsWith('[') && problems.endsWith(']')) {
+                                            problems = problems.slice(1, -1)
+                                                .split(',')
+                                                .map(item => item.trim().replace(/['"]/g, ''))
+                                                .filter(item => item !== '');
+                                        } else {
+                                            problems = problems ? [problems] : [];
+                                        }
+                                    }
+                                }
+                                
+                                if (!Array.isArray(problems)) {
+                                    problems = problems ? [String(problems)] : [];
+                                }
+                                
+                                $(this).text(problems.length > 0 ? problems.join(', ') : '-');
+                                break;
+
+                          case 'Condition of the product:':
+                              $(this).text(data.product.product_condition || '-');
+                              break;
+
+                          case 'Estimated Cost (Rs.):':
+                              $(this).text(data.product.estimated_cost || '0');
+                              break;
+
+                          case 'Advance Paid (Rs.):':
+                              $(this).text(data.product.advance_paid || '0');
+                              break;
+
+                          case 'Received Items:':
+
+                            if (data.received_items && data.received_items.length > 0) {
+                                const items = data.received_items.map(item => 
+                                    `${item.item_name}${item.reference_number ? `(${item.reference_number})` : ''}`
+                                ).join(', ');
+                                $(this).text(items || data.product.items || '-');
+                            } else {
+                                $(this).text(data.product.items || '-');
+                            }
+                            break;
+
+                          case 'Front Desk Executive:':
+
+                            let executiveText = '-';
+                            if (data.product.created_by_name) {
+                                executiveText = data.product.created_by_name;
+                                if (data.product.created_by_role) {
+                                    executiveText += ` (${data.product.created_by_role})`;
+                                }
+                            }
+                            $(this).text(executiveText);
+                            break;
+
+                                }
+                            });
+                        }
+
+                    if (data.branch) {
+                        console.log('Branch Info:', data.branch);
+                    }
+
+                } else {
+                    console.error('Failed to fetch data:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+            });
+            } else {
+                console.error('Missing parameters in URL!');
+            }
+        });
+
+
+
+
+
+
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            document.getElementById('toDate').value = `${day}/${month}/${year}`;
+            
+            const jobSheetId = getUrlParameter('job_sheet_id');
+            console.log('Job Sheet ID from URL:', jobSheetId);
+            $('#update_jobsheet').data('job-sheet-id', jobSheetId);
+        });
+
+
+
+        $(document).ready(function() {
+            var today = new Date();
+            var day = String(today.getDate()).padStart(2, '0');
+            var month = String(today.getMonth() + 1).padStart(2, '0');
+            var year = today.getFullYear();
+            var formattedDate = day + '/' + month + '/' + year;
+            $("input[name='from_date']").val(formattedDate);
+
+        });
+
+        $(document).ready(function() {
+            var today = new Date();
+            var day = String(today.getDate()).padStart(2, '0');
+            var month = String(today.getMonth() + 1).padStart(2, '0');
+            var year = today.getFullYear();
+            var formattedDate = day + '/' + month + '/' + year;
+            $("input[name='from_date_service']").val(formattedDate);
+
+        });
+
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'simple-toast';
+            toast.textContent = message; 
+            const styles = {
+                'error': {
+                    backgroundColor: '#f44336',
+                    color: 'white'
+                },
+                'success': {
+                    backgroundColor: '#4CAF50',
+                    color: 'white'
+                },
+                'warning': {
+                    backgroundColor: '#ff9800',
+                    color: 'white'
+                },
+                'info': {
+                    backgroundColor: '#2196F3',
+                    color: 'white'
+                }
+            };
+            
+            const typeStyles = styles[type] || styles.info;
+            Object.assign(toast.style, typeStyles);
+            
+            Object.assign(toast.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '12px 20px',
+                borderRadius: '4px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: '9999',
+                maxWidth: '300px',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.3s ease',
+                transform: 'translateX(120%)'
+            });
+            
+            document.body.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.style.transform = 'translateX(0)';
+            });
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+
+        // phase 1st
+
+        
+        
+            
+        $("#update_jobsheet").on('click', function() {
+    
+            const problemDiagnosed = $("textarea[name='problem_diagnosed']").val() || 
+                                    $("input[type='hidden'][name='problem_diagnosed']").val() || '';
+            const visibleDate = $("#toDate").val() || '';
+            const moveTo = $("input[name='moveto']:checked").val();
+            const serviceDate = $("input[name='from_date_service']").val() || '';
+            const serviceRemarksInternal = $("input[name='service_remark_internal']").val() || '';
+            const remarksInt = $("input[name='remarks_int']").val() || '';
+            
+            function getCurrentDateInDDMMYYYY() {
+                const today = new Date();
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const year = today.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            function getCurrentDateInYYYYMMDD() {
+                const today = new Date();
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const year = today.getFullYear();
+                return `${year}-${month}-${day}`;
+            }
+
+            function formatDateForDisplay(dateString) {
+                if (!dateString) return '-';
+        
+                if (dateString.includes('-')) {
+                    const dateParts = dateString.split('-');
+                    if (dateParts.length === 3) {
+                        return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+                    }
+                }
+                else if (dateString.includes('/')) {
+                    return dateString;
+                }
+                return dateString;
+            }
+
+            const finalVisibleDate = visibleDate || getCurrentDateInDDMMYYYY();
+            const finalServiceDate = (moveTo === 'service' && !serviceDate) ? getCurrentDateInDDMMYYYY() : serviceDate;
+            
+            const backendDate = visibleDate ? visibleDate : getCurrentDateInDDMMYYYY();
+            const backendServiceDate = (moveTo === 'service' && !serviceDate) ? getCurrentDateInYYYYMMDD() : serviceDate;
+
+            if (!problemDiagnosed || problemDiagnosed.trim() === '') {
+                showToast('Problem Diagnosed is required');
+                console.log('Validation failed: Problem Diagnosed is empty');
+                return;
+            }
+    
+            if (moveTo === 'service') {
+                if (!finalServiceDate || finalServiceDate.trim() === '') {
+                    showToast('Service Date is required');
+                    console.log('Validation failed: Service Date is empty');
+                    return;
+                }
+                
+                if (!serviceRemarksInternal || serviceRemarksInternal.trim() === '') {
+                    showToast('Service Remarks (Internal) is required');
+                    console.log('Validation failed: Service Remarks (Internal) is empty');
+                    return;
+                }
+                
+                console.log('Service-specific validation passed');
+            } 
+            else if (moveTo === 'return_without_repair' || moveTo === 'pending' || moveTo === 'parts_pending' || moveTo === 'saveexit') {
+                if (!remarksInt || remarksInt.trim() === '') {
+                    let fieldName = 'Remarks';
+                    if (moveTo === 'parts_pending') {
+                        fieldName = 'Parts Pending remarks';
+                    } else if (moveTo === 'pending') {
+                        fieldName = 'Pending remarks';
+                    } else if (moveTo === 'return_without_repair') {
+                        fieldName = 'Return Without Repair remarks';
+                    }
+                    else if (moveTo === 'saveexit') {
+                        fieldName = 'saveexit remarks';
+                    }
+                    showToast(`${fieldName} is required`);
+                    console.log(`Validation failed: ${fieldName} is empty`);
+                    return;
+                }
+                
+                console.log(`${moveTo} validation passed`);
+            }
+            else {
+                console.log('No specific validation for moveTo:', moveTo);
+            }
+
+            console.log('=== FETCHING ALL DATA ===');
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const branchId = sessionStorage.getItem('selected_branch_id');
+            const jobSheetId = urlParams.get('job_sheet_id');
+            
+            console.log('URL Parameters:');
+            console.log('- Job Sheet ID:', jobSheetId);
+            console.log('- Branch ID:', branchId);
+
+            if (jobSheetId && branchId) {
+                fetch(`https://demo.boseservicecenter.co.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('=== API RESPONSE DATA ===');
+                    console.log('Full API Response:', data);
+                    
+                    if (data.status === 'success') {
+                        
+                    populateWhitebox(data, {
+                        visibleDate: finalVisibleDate,
+                        serviceDate: finalServiceDate,
+                        revisedEstimate: $("input[name='revised_estimate']").not('[type=hidden]').val() || 
+                                    $("input[type='hidden'][name='revised_estimate']").val() || '',
+                        problemDiagnosed,
+                        moveTo,
+                        serviceRemarksInternal,
+                        serviceRemarksCustomer: $("input[name='service_remark_customer']").val() || '',
+                        remarksInt
+                    });
+                
+                    console.log('=== JOB SHEET INFORMATION ===');
+                    if (data.job_sheet) {
+                        console.log('Job Sheet Number:', data.job_sheet.number || '-');
+                        console.log('Job Sheet Status:', data.job_sheet.status || '-');
+                        console.log('Created Date:', data.job_sheet.created_date || '-');
+                        console.log('Full Job Sheet Data:', data.job_sheet);
+                    }
+                
+                    console.log('=== CUSTOMER INFORMATION ===');
+                    if (data.customer) {
+                        console.log('Customer Name:', data.customer.name || '-');
+                        console.log('Customer Mobile:', data.customer.mobile || '-');
+                        console.log('Customer Email:', data.customer.email || '-');
+                        console.log('Alternate Mobile:', data.customer.alternate_mobile_no || '-');
+                        console.log('Customer Address:', data.customer.address || '-');
+                        console.log('Customer Address 2:', data.customer.address2 || '-');
+                        console.log('Full Customer Data:', data.customer);
+                    }
+                
+                    console.log('=== PRODUCT INFORMATION ===');
+                    if (data.product) {
+                        console.log('Product Type:', data.product.type || '-');
+                        console.log('Product Brand:', data.product.brand || '-');
+                        console.log('Product Model:', data.product.model || '-');
+                        console.log('Model Number:', data.product.model_number || '-');
+                        console.log('Serial Number 1:', data.product.serial || '-');
+                        console.log('Serial Number 2:', data.product.serial_2 || '-');
+                        console.log('Product Color:', data.product.color || '-');
+                        console.log('Product Configuration:', data.product.configuration || '-');
+                        console.log('Password/Pattern Lock:', data.product.password_lock_pattern || '-');
+                        console.log('Product Condition:', data.product.product_condition || '-');
+                        console.log('Estimated Cost:', data.product.estimated_cost || '0');
+                        console.log('Advance Paid:', data.product.advance_paid || '0');
+                        console.log('Created By:', data.product.created_by_name || '-');
+                        console.log('Created By Role:', data.product.created_by_role || '-');
+                        
+                        let problems = data.product.problems || [];
+                        if (typeof problems === 'string') {
+                            try {
+                                problems = JSON.parse(problems);
+                            } catch (e) {
+                                if (problems.startsWith('[') && problems.endsWith(']')) {
+                                    problems = problems.slice(1, -1)
+                                        .split(',')
+                                        .map(item => item.trim().replace(/['"]/g, ''))
+                                        .filter(item => item !== '');
+                                } else {
+                                    problems = problems ? [problems] : [];
+                                }
+                            }
+                        }
+                        if (!Array.isArray(problems)) {
+                            problems = problems ? [String(problems)] : [];
+                        }
+                        console.log('Problems Reported:', problems.length > 0 ? problems.join(', ') : '-');
+                        console.log('Full Product Data:', data.product);
+                    }
+                    
+                    console.log('=== RECEIVED ITEMS ===');
+                    if (data.received_items && data.received_items.length > 0) {
+                        console.log('Received Items Count:', data.received_items.length);
+                        data.received_items.forEach((item, index) => {
+                            console.log(`Item ${index + 1}:`, {
+                                name: item.item_name || '-',
+                                reference: item.reference_number || '-'
+                            });
+                        });
+                    } else {
+                        console.log('Received Items: None');
+                    }
+                
+                        console.log('=== BRANCH INFORMATION ===');
+                        if (data.branch) {
+                            console.log('Branch Data:', data.branch);
+                        }
+                        
+                    } else {
+                        console.log('API Error:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+            } else {
+                console.log('Missing jobSheetId or branchId');
+            }
+    
+            console.log('=== FORM DATA ===');
+            
+            const hiddenDate = $("input[type='hidden'][name='int_date']").val();
+            
+            console.log('Dates:');
+            console.log('- Hidden Date:', hiddenDate || 'Not found');
+            console.log('- Visible Date:', visibleDate || `Empty - Using current date: ${finalVisibleDate}`);
+            console.log('- Service Date:', serviceDate || (moveTo === 'service' ? `Empty - Using current date: ${finalServiceDate}` : 'Not found'));
+            
+            const revisedEstimate = $("input[name='revised_estimate']").not('[type=hidden]').val() || 
+                                $("input[type='hidden'][name='revised_estimate']").val() || '';
+
+            const serviceRemarksCustomer = $("input[name='service_remark_customer']").val() || '';
+        
+            console.log('Text Inputs:');
+            console.log('- Revised Estimate:', revisedEstimate);
+            console.log('- Problem Diagnosed:', problemDiagnosed);
+            console.log('- Service Remarks (Internal):', serviceRemarksInternal);
+            console.log('- Service Remarks (Customer):', serviceRemarksCustomer);
+            console.log('- Remarks (Internal):', remarksInt);
+            
+            console.log('- Move To:', moveTo || 'Not selected');
+            
+            const noAlerts = $("input[type='checkbox']").is(":checked");
+            console.log('- No Alerts:', noAlerts);
+            
+            console.log('=== SPARE PARTS DATA ===');
+            const spareParts = [];
+            const rows = document.querySelectorAll("#spareTable tbody tr");
+    
+            rows.forEach(row => {
+                const rowId = row.id;
+                if (rowId && rowId.startsWith('row_')) {
+                    const idx = rowId.split('_')[1];
+                    
+                    const partName = $(`#spare_name_${idx}`).val();
+                    
+                    if (partName && partName.trim() !== '') {
+                        const sparePart = {
+                            name: partName,
+                            type: $(`#spare_type_${idx}`).val() || 'Self',
+                            status: $(`#status_${idx}`).text() || '',
+                            warranty: $(`#spare_warranty_${idx}`).val() || 'yes',
+                            batch: $(`#spare_batch_${idx}`).val() || '',
+                            hsn: $(`#spare_hsn_${idx}`).val() || '',
+                            si_no: $(`#spare_serial_${idx}`).val() || '',
+                            new_warranty: $(`#spare_new_warranty_${idx}`).val() || '',
+                            rate: parseFloat($(`#spare_rate_${idx}`).val()) || 0,
+                            quantity: parseInt($(`#spare_qty_${idx}`).val()) || 1
+                        };
+                    
+                        spareParts.push(sparePart);
+                    }
+                }
+            });
+            
+            console.log('Spare Parts Count:', spareParts.length);
+            console.log('Spare Parts Details:', spareParts);
+            
+            console.log('=== DATA FETCHING COMPLETE ===');
+            
+            $(".opnejobsheet").hide();
+            $(".whitebox").show();
+        });
+
+        function populateWhitebox(data, formData) {
+            console.log('Populating whitebox with data:', data);
+            console.log('Form data:', formData);
+
+            function formatDate(dateString) {
+                if (!dateString) return '-';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                }).replace(/ /g, '-');
+            }
+
+            function formatDisplayDate(dateString) {
+                if (!dateString) return '-';
+
+                if (dateString.includes('/')) {
+                    return dateString;
+                }
+        
+                try {
+                    const date = new Date(dateString);
+                    if (!isNaN(date.getTime())) {
+                        const day = String(date.getDate()).padStart(2, '0');
+                        const month = String(date.getMonth() + 1).padStart(2, '0');
+                        const year = date.getFullYear();
+                        return `${day}/${month}/${year}`;
+                    }
+                } catch (e) {
+                    console.log('Error formatting date:', e);
+                }
+                
+                return dateString;
+            }
+            
+            function formatTime(dateString) {
+                if (!dateString) return '-';
+                const date = new Date(dateString);
+                return date.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            }
+
+            const nameParts = (data.customer?.name || '').split(' ');
+            const firstName = nameParts[0] || '-';
+            const lastName = nameParts.slice(1).join(' ') || '-';
+    
+            let problems = data.product?.problems || [];
+            if (typeof problems === 'string') {
+                try {
+                    problems = JSON.parse(problems);
+                } catch (e) {
+                    if (problems.startsWith('[') && problems.endsWith(']')) {
+                        problems = problems.slice(1, -1)
+                            .split(',')
+                            .map(item => item.trim().replace(/['"]/g, ''))
+                            .filter(item => item !== '');
+                    } else {
+                        problems = problems ? [problems] : [];
+                    }
+                }
+            }
+            if (!Array.isArray(problems)) {
+                problems = problems ? [String(problems)] : [];
+            }
+            const problemsText = problems.length > 0 ? problems.join(', ') : '-';
+
+            let receivedItemsText = '-';
+            if (data.received_items && data.received_items.length > 0) {
+                receivedItemsText = data.received_items.map(item => 
+                    `${item.item_name || ''}${item.reference_number ? ` (${item.reference_number})` : ''}`
+                ).join(', ');
+            }
+
+            const spareParts = [];
+            const rows = document.querySelectorAll("#spareTable tbody tr");
+
+            rows.forEach(row => {
+                const rowId = row.id;
+                if (rowId && rowId.startsWith('row_')) {
+                    const idx = rowId.split('_')[1];
+                    
+                    const partName = $(`#spare_name_${idx}`).val();
+                    
+                    if (partName && partName.trim() !== '') {
+                        const sparePart = {
+                            name: partName,
+                            type: $(`#spare_type_${idx}`).val() || 'Self',
+                            status: $(`#status_${idx}`).text() || '',
+                            warranty: $(`#spare_warranty_${idx}`).val() || 'yes',
+                            batch: $(`#spare_batch_${idx}`).val() || '',
+                            hsn: $(`#spare_hsn_${idx}`).val() || '',
+                            si_no: $(`#spare_serial_${idx}`).val() || '',
+                            new_warranty: $(`#spare_new_warranty_${idx}`).val() || '',
+                            rate: parseFloat($(`#spare_rate_${idx}`).val()) || 0,
+                            quantity: parseInt($(`#spare_qty_${idx}`).val()) || 1
+                        };
+                        
+                        spareParts.push(sparePart);
+                    }
+                }
+            });
+
+            const $whitebox = $(".whitebox");
+
+            $whitebox.find('.row:first .col-md-3:first .dtls-val').text(data.job_sheet?.number || '-');
+            $whitebox.find('.row:first .col-md-3:eq(1) .dtls-val').text(formatDate(data.job_sheet?.created_date));
+            $whitebox.find('.row:first .col-md-3:eq(2) .dtls-val').text(formatTime(data.job_sheet?.created_date));
+            
+            const customerRows = $whitebox.find('.section-title:contains("Customer Information")').nextAll('.row');
+            
+            customerRows.eq(0).find('.col-md-3:eq(0) .dtls-val').text(firstName);
+            customerRows.eq(0).find('.col-md-3:eq(1) .dtls-val').text(lastName);
+            customerRows.eq(0).find('.col-md-3:eq(2) .dtls-val').text(data.customer?.mobile || '-');
+            customerRows.eq(0).find('.col-md-3:eq(3) .dtls-val').text(data.customer?.alternate_mobile_no || '-');
+            
+            customerRows.eq(1).find('.col-md-3:eq(0) .dtls-val').text(data.customer?.email || '-');
+            customerRows.eq(1).find('.col-md-3:eq(1) .dtls-val').text(data.customer?.address || '-');
+            customerRows.eq(1).find('.col-md-3:eq(2) .dtls-val').text(data.customer?.address2 || '-');
+            customerRows.eq(1).find('.col-md-3:eq(3) .dtls-val').text(data.customer?.gstin || '-');
+
+            const productRows = $whitebox.find('.section-title:contains("Product Information")').nextAll('.row');
+            
+            productRows.eq(0).find('.col-md-3:eq(0) .dtls-val').text(data.product?.type || '-');
+            productRows.eq(0).find('.col-md-3:eq(1) .dtls-val').text(data.product?.brand || '-');
+            productRows.eq(0).find('.col-md-3:eq(2) .dtls-val').text(data.product?.model || '-');
+            productRows.eq(0).find('.col-md-3:eq(3) .dtls-val').text(data.product?.model_number || '-');
+            
+            productRows.eq(1).find('.col-md-3:eq(0) .dtls-val').text(data.product?.color || '-');
+            productRows.eq(1).find('.col-md-3:eq(1) .dtls-val').text(data.product?.configuration || '-');
+            productRows.eq(1).find('.col-md-3:eq(2) .dtls-val').text(data.product?.password_lock_pattern || '-');
+            productRows.eq(1).find('.col-md-3:eq(3) .dtls-val').text(data.product?.serial || '-');
+            
+            productRows.eq(2).find('.col-md-3:eq(0) .dtls-val').text(data.product?.serial_2 || '-');
+            productRows.eq(2).find('.col-md-3:eq(1) .dtls-val').text(data.job_sheet?.status || '-');
+            productRows.eq(2).find('.col-md-3:eq(2) .dtls-val').text(data.product?.warranty_reference || '-');
+            productRows.eq(2).find('.col-md-3:eq(3) .dtls-val').text(problemsText);
+            
+            productRows.eq(3).find('.col-md-3:eq(0) .dtls-val').text(data.product?.product_condition || '-');
+            productRows.eq(3).find('.col-md-3:eq(1) .dtls-val').text(data.product?.estimated_cost || '0');
+            productRows.eq(3).find('.col-md-3:eq(2) .dtls-val').text(data.product?.advance_paid || '0');
+
+            const initialCheckRows = $whitebox.find('.section-title:contains("Initial Check Information")').nextAll('.row');
+            
+            const displayDate = formatDisplayDate(formData.visibleDate);
+            
+            initialCheckRows.eq(0).find('.col-md-3:eq(0) .dtls-val').text(displayDate);
+            
+            const $initialDateSpan = $("#initial_date");
+            if ($initialDateSpan.length > 0) {
+                $initialDateSpan.text(displayDate);
+                console.log('Updated #initial_date span with:', displayDate);
+            }
+    
+            $('#initial-date-value').text(displayDate);
+
+            initialCheckRows.eq(0).find('.col-md-3:eq(1) .dtls-val').text(formData.revisedEstimate || '--');
+            initialCheckRows.eq(0).find('.col-md-3:eq(2) .dtls-val').text(formData.problemDiagnosed || '-');
+            
+            let moveToValue = formData.moveTo || '--';
+            if (moveToValue === 'service') {
+                moveToValue = 'CLOSED'; 
+            } else if (moveToValue === 'saveexit') {
+                moveToValue = 'initial_check';
+            }
+
+                initialCheckRows.eq(0).find('.col-md-3:eq(3) .dtls-val').text(moveToValue);
+
+                const remarkColumn = initialCheckRows.eq(0).find('.col-md-3:eq(4)');
+                if (remarkColumn.length > 0) {
+                    if (formData.moveTo === 'return_without_repair' || formData.moveTo === 'pending' || formData.moveTo === 'parts_pending' || formData.moveTo === 'saveexit') {
+                        remarkColumn.show();
+                        remarkColumn.find('.dtls-val').text(formData.remarksInt || '--');
+                        const labelSpan = remarkColumn.find('.label');
+                        if (labelSpan.length > 0) {
+                            let labelText = 'Remark:';
+                            if (formData.moveTo === 'parts_pending') {
+                                labelText = 'Remark:';
+                            } else if (formData.moveTo === 'pending') {
+                                labelText = 'Remark:';
+                            } else if (formData.moveTo === 'return_without_repair') {
+                                labelText = 'Remark:';
+                            }
+                            else if (formData.moveTo === 'saveexit') {
+                                labelText = 'Remark:';
+                            }
+                            labelSpan.text(labelText);
+                        }
+                    } else {
+                        remarkColumn.hide();
+                    }
+                }
+    
+                const serviceRows = $whitebox.find('.section-title:contains("Service Information")').nextAll('.row');
+                const serviceSection = $whitebox.find('.section-title:contains("Service Information")');
+
+                if (formData.moveTo === 'service') {
+                    serviceSection.show();
+                    serviceRows.show();
+
+                    const displayServiceDate = formatDisplayDate(formData.serviceDate);
+                    
+                    serviceRows.eq(0).find('.col-md-3:eq(0) .dtls-val').text(displayServiceDate || '-');
+                    serviceRows.eq(0).find('.col-md-4:eq(0) .dtls-val').text(formData.serviceRemarksInternal || '-');
+                    serviceRows.eq(0).find('.col-md-5:eq(0) .dtls-val').text(formData.serviceRemarksCustomer || '-');
+
+                } else {
+                    serviceSection.hide();
+                    serviceRows.hide();
+                }
+
+                const $tableBody = $whitebox.find('table tbody');
+                $tableBody.empty(); 
+
+                if (formData.moveTo !== 'service') {
+                    $tableBody.append('<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>');
+                } else {
+                    if (spareParts.length > 0) {
+                        spareParts.forEach(part => {
+                            const row = `
+                                <tr>
+                                    <td>${part.name}</td>
+                                    <td>${part.type}</td>
+                                    <td>${part.status}</td>
+                                    <td>${part.warranty}</td>
+                                    <td>${part.batch || '-'}</td>
+                                    <td></td>
+                                    <td>${part.hsn || '-'}</td>
+                                    <td>${part.si_no || '-'}</td>
+                                    <td>${part.new_warranty || '-'}</td>
+                                    <td>${part.rate}</td>
+                                    <td>${part.quantity}</td>
+                                </tr>
+                            `;
+                            $tableBody.append(row);
+                        });
+                    }
+                }
+            }
+
+                    
+     
+
+
+        $(document).on('click', '#edit_service_date', function() {
+            $(".whitebox").hide();
+            $(".opnejobsheet").show();
+        });
+
+
+        
+       
+        $("#conform_service_data").on('click', function() {
+
+            const $btn = $(this);
+            const originalText = $btn.text();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const jobSheetId = urlParams.get('job_sheet_id');
+            const branchId = urlParams.get('branch_id');
+            
+            let dateValue = '';
+            let revised_estimate = '';
+            let problem_diagnosed = '';
+            let service_date = '';
+            let service_remarks_internal = '';
+            let service_remarks_customer = '';
+            let moveTo = '';
+            let remarks_int = '';
+            let noAlerts = false;
+
+            const $hiddenDate = $("input[type='hidden'][name='int_date']");
+            const $visibleDate = $("#toDate");
+
+            function getCurrentDateInDDMMYYYY() {
+                const today = new Date();
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const year = today.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            function convertToYYYYMMDD(dateString) {
+                if (dateString.includes('/')) {
+                    const dateParts = dateString.split('/');
+                    if (dateParts.length === 3) {
+                        return `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+                    }
+                }
+                return dateString;
+            }
+
+            function formatDateForDisplay(dateString) {
+                if (dateString && dateString.includes('-')) {
+                    const dateParts = dateString.split('-');
+                    if (dateParts.length === 3) {
+                        return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+                    }
+                }
+                return dateString;
+            }
+
+            if ($hiddenDate.length > 0) {
+                dateValue = $hiddenDate.val() || '';
+                revised_estimate = $("input[type='hidden'][name='revised_estimate']").val() || '';
+                problem_diagnosed = $("input[type='hidden'][name='problem_diagnosed']").val() || '';
+                
+                if (!dateValue) {
+                    const currentDate = getCurrentDateInDDMMYYYY();
+                    dateValue = convertToYYYYMMDD(currentDate);
+                    console.log('Edit mode - empty date, using current date:', dateValue);
+                }
+                
+                console.log('Edit mode - using hidden values');
+            } 
+            else if ($visibleDate.length > 0) {
+                let displayDate = $visibleDate.val();
+
+                if (!displayDate) {
+                    displayDate = getCurrentDateInDDMMYYYY();
+                    console.log('New entry mode - empty date, using current date:', displayDate);
+                }
+
+                if (displayDate) {
+                    if (displayDate.includes('/')) {
+                        const dateParts = displayDate.split('/');
+                        if (dateParts.length === 3) {
+                            dateValue = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+                        }
+                    } else if (displayDate.includes('-')) {
+                        dateValue = displayDate;
+                    }
+                }
+
+                const $revisedEstimate = $("input[name='revised_estimate']").not('[type=hidden]');
+                revised_estimate = $revisedEstimate.length > 0 ? $revisedEstimate.val() : '';
+                
+                const $problemDiagnosed = $("textarea[name='problem_diagnosed']");
+                problem_diagnosed = $problemDiagnosed.length > 0 ? $problemDiagnosed.val().trim() : '';
+                    
+                console.log('New entry mode - using visible inputs');
+            }
+
+            moveTo = $("input[name='moveto']:checked").val() || 'service';
+            
+            let spareParts = [];
+    
+            if (moveTo === 'service') {
+                let displayServiceDate = $("input[name='from_date_service']").val() || '';
+                
+                if (!displayServiceDate) {
+                    displayServiceDate = getCurrentDateInDDMMYYYY();
+                    console.log('Empty service date, using current date:', displayServiceDate);
+                }
+                
+                if (displayServiceDate) {
+                    if (displayServiceDate.includes('/')) {
+                        const dateParts = displayServiceDate.split('/');
+                        if (dateParts.length === 3) {
+                            service_date = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+                        }
+                    } else if (displayServiceDate.includes('-')) {
+                        service_date = displayServiceDate;
+                    }
+                }
+        
+                service_remarks_internal = $("input[name='service_remark_internal']").val() || '';
+                service_remarks_customer = $("input[name='service_remark_customer']").val() || '';
+                
+                const rows = document.querySelectorAll("#spareTable tbody tr");
+
+                rows.forEach(row => {
+                    const rowId = row.id;
+                    if (rowId && rowId.startsWith('row_')) {
+                        const idx = rowId.split('_')[1];
+                        
+                        const partName = $(`#spare_name_${idx}`).val();
+                    
+                    if (partName && partName.trim() !== '') {
+                        const sparePart = {
+                            name: partName,
+                            type: $(`#spare_type_${idx}`).val() || 'Self',
+                            status: $(`#status_${idx}`).text() || '',
+                            warranty: $(`#spare_warranty_${idx}`).val() || 'yes',
+                            batch: $(`#spare_batch_${idx}`).val() || '',
+                            hsn: $(`#spare_hsn_${idx}`).val() || '',
+                            si_no: $(`#spare_serial_${idx}`).val() || '',
+                            new_warranty: $(`#spare_new_warranty_${idx}`).val() || '',
+                            rate: parseFloat($(`#spare_rate_${idx}`).val()) || 0,
+                            quantity: parseInt($(`#spare_qty_${idx}`).val()) || 1
+                        };
+                        
+                        spareParts.push(sparePart);
+                    }
+                }
+                });
+                
+                console.log('Spare Parts collected for service:', spareParts);
+            } else {
+                service_date = '';
+                service_remarks_internal = '';
+                service_remarks_customer = '';
+                spareParts = [];
+                console.log('Non-service moveTo - cleared service fields and spare parts');
+            }
+
+            remarks_int = $("input[name='remarks_int']").val() || '';
+            noAlerts = $("input[type='checkbox']").is(":checked");
+
+            const formData = {
+                job_sheet_id: jobSheetId, 
+                moveTo: moveTo,
+                remarks: remarks_int || $('#remarks').val() || '',
+                noAlerts: noAlerts,
+                dateValue: dateValue,
+                problem_diagnosed: problem_diagnosed,
+                revised_estimate: revised_estimate,
+                service_date: service_date,
+                service_remarks_internal: service_remarks_internal,
+                service_remarks_customer: service_remarks_customer,
+                spare_parts: spareParts  
+            };
+
+            const $initialDateSpan = $("#initial_date");
+            if ($initialDateSpan.length > 0) {
+                const displayDate = formatDateForDisplay(dateValue);
+                $initialDateSpan.text(displayDate);
+                console.log('Appended date to #initial_date span:', displayDate);
+            }
+
+            console.log('=== FORM DATA ===');
+            console.log('Job Sheet ID from URL:', jobSheetId);
+            console.log('Mode:', $hiddenDate.length > 0 ? 'Edit Mode' : 'New Entry Mode');
+            console.log('Move To:', moveTo);
+            console.log('Problem Diagnosed:', problem_diagnosed);
+            console.log('Initial Check Date:', dateValue);
+            console.log('Revised Estimate:', revised_estimate);
+            console.log('Service Date:', service_date);
+            console.log('Service Remarks Internal:', service_remarks_internal);
+            console.log('Service Remarks Customer:', service_remarks_customer);
+            console.log('Remarks (Internal):', remarks_int);
+            console.log('No Alerts:', noAlerts);
+            console.log('Spare Parts:', spareParts);
+            console.log('Complete Form Data Object:', formData);
+            console.log('=== END LOG ===');
+
+            $btn.prop('disabled', true).text('Processing...');
+
+            $.ajax({
+                url: '/update_initial_check',
+                type: 'POST',
+                data: JSON.stringify(formData),
+                contentType: 'application/json',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                success: function(response) {
+                  
+                    //  if (response.status === 'success') {
+                    //     if (moveTo === 'service') {
+                    //         showToast('success', response.message || 'Service data saved successfully!');      
+                    //         setTimeout(() => {
+                    //             const serviceReportUrl = `https://demo.boseservicecenter.co.in/service-report?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+                    //             window.location.href = serviceReportUrl;
+                    //         }, 1500); 
+                    //     } else if (response.redirect) {
+                    //         window.location.href = response.redirect_url;
+                    //     } else if (response.ui_action === 'service_completed') {
+                    //         setTimeout(() => location.reload(), 2000);
+                    //     } else {
+                    //         showToast('success', response.message);
+                    //         if (response.current_status) {
+                    //             $('#current_status').text(response.current_status);
+                    //         }
+                    //     }
+                    // }
+
+                    if (response.status === 'success') {
+                        if (moveTo === 'service') {
+                            showToast('success', response.message || 'Service data saved successfully!');
+                            
+                            setTimeout(() => {
+                                const serviceReportUrl = `https://demo.boseservicecenter.co.in/service-report?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+                                window.location.href = serviceReportUrl;
+                            }, 1500); 
+
+                        } else {
+
+                             showToast('success', response.message || 'Operation completed successfully!');
+
+                                setTimeout(() => {
+                                    window.location.href = 'https://demo.boseservicecenter.co.in/service/list/';
+                                }, 1500);
+                            }
+
+                        }
+
+
+                    },
+                    error: function(xhr) {
+                        console.error('API Error:', xhr.responseJSON);
+                        showToast('error', xhr.responseJSON?.message || 'An error occurred');
+                    },
+                    complete: function() {
+                        $btn.prop('disabled', false).text(originalText);
+                    }
+                });
+            });
+
+
+
+
+
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+
+</script>
+
+
+
+{% endblock content %}

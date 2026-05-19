@@ -1,0 +1,260 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation Email</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f4; font-family: Arial, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f4; padding:20px 0;">
+  <tr>
+    <td align="center">
+
+      <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border:1px solid #ddd;">
+
+
+        <tr>
+          <td align="center" style="padding:20px 0;">
+            <img src="images/klickit-logo-b.jpg" alt="Klick IT Solutions" width="150" style="display:block;">
+          </td>
+        </tr>
+
+  
+        <tr>
+          <td style="border-top:3px solid #1ba0c4;"></td>
+        </tr>
+
+     
+        <tr>
+          <td style="padding:30px; color:#333;">
+
+            <h2 style="margin:0 0 15px 0; font-size:20px;">Hi amit,</h2>
+
+            <p style="font-size:14px; line-height:22px; margin:0 0 25px 0;">
+              Below is a link to the quotation for your service request. Please click on the button and approve the quote for us to proceed with service/repair.
+            </p>
+
+       
+            <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:20px auto;">
+              <tr>
+                <td align="center" bgcolor="#1ba0c4" style="border-radius:5px;">
+                  <a href="https://www.servecircle.com/token/customerReport?id=1800820&tkn=YOURTOKEN"
+                     target="_blank"
+                     style="display:inline-block; padding:12px 30px; font-size:14px; color:#ffffff; text-decoration:none; font-weight:bold; letter-spacing:2px;">
+                    QUOTATION
+                  </a>
+                </td>
+              </tr>
+            </table>
+
+            <hr style="border:none; border-top:1px solid #ddd; margin:30px 0;">
+
+            <p style="font-size:13px; color:#555;">
+              If the button above doesn’t work, paste the below link into your browser.
+            </p>
+
+            <p style="font-size:13px;">
+              <a href="https://www.servecircle.com/token/customerReport?id=1800820&tkn=YOURTOKEN"
+                 style="color:#1a73e8; word-break:break-all;">
+                https://www.servecircle.com/token/customerReport?id=1800820&tkn=YOURTOKEN
+              </a>
+            </p>
+
+            <p style="margin-top:20px; font-size:14px;">Thank you,</p>
+
+
+            <p style="font-size:13px; line-height:20px; margin-top:10px;">
+              <strong>KlickIT Solutions and Services</strong><br>
+               505, 5th Floor, Morya Landmark, 1,<br>
+				Off Link Rd, Veera Desai Industrial Estate,<br>
+				Andheri West, Mumbai, Maharashtra 400053
+              
+              
+              Ph: 7738669775<br>
+				
+ 
+				
+				
+				
+              Email: <a href="mailto:klickit@gmail.com" style="color:#1a73e8;">klickit@gmail.com</a>
+            </p>
+
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation Email</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f4; font-family: Arial, sans-serif;">
+
+<!-- Container where dynamic content will load -->
+<div id="email_preview"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+function getUrlParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+}
+
+const quotationId = getUrlParameter('quotation_id');
+const jobsheetId = getUrlParameter('job_sheet_id');
+
+if (quotationId && jobsheetId) {
+
+    $.ajax({
+        url: 'https://demo.boseservicecenter.co.in/get_quotation_api',
+        method: 'GET',
+        data: {
+            quotation_id: quotationId,
+            jobsheet_id: jobsheetId
+        },
+        success: function(response) {
+
+            if (!response.data || !response.data.quotation) return;
+
+            var quotation = response.data.quotation;
+            var jobsheet = quotation.jobsheet || {};
+            var branch = jobsheet.branch || {};
+            var customer = jobsheet.customer || {};
+
+            // ✅ Customer Name
+            var customerName = `${customer.surname || ''} ${customer.first_name || ''} ${customer.last_name || ''}`.trim();
+
+            // ✅ Quotation Link
+            var quotation_link = `https://demo.boseservicecenter.co.in/quotation_send_email_phase1?quotation_id=${quotationId}&job_sheet_id=${jobsheetId}`;
+
+            // ✅ Branch Address Format
+            var branchAddressParts = [];
+            if (branch.address) branchAddressParts.push(branch.address);
+            if (branch.city) branchAddressParts.push(branch.city);
+            if (branch.state) branchAddressParts.push(branch.state);
+            if (branch.pincode) branchAddressParts.push(branch.pincode);
+
+            var branchAddress = branchAddressParts.join(', ');
+
+            // Optional: split address every 45 chars
+            function splitAddress(address, limit = 45) {
+                if (!address) return '';
+                let result = '';
+                for (let i = 0; i < address.length; i += limit) {
+                    result += address.substring(i, i + limit) + '<br>';
+                }
+                return result;
+            }
+
+            var formattedAddress = splitAddress(branchAddress);
+
+            var branchPhone = branch.phone || branch.mobile_number || 'N/A';
+            var branchEmail = branch.email || 'N/A';
+            var branchName = branch.name || 'KlickIT Solutions and Services';
+
+            // ✅ FINAL HTML
+            var htmlContent = `
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f4; padding:20px 0;">
+              <tr>
+                <td align="center">
+
+                  <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border:1px solid #ddd;">
+
+                    <!-- Logo -->
+                    <tr>
+                      <td align="center" style="padding:20px 0;">
+                        <img src="images/klickit-logo-b.jpg" alt="Klick IT Solutions" width="150" style="display:block;">
+                      </td>
+                    </tr>
+
+                    <!-- Top Border -->
+                    <tr>
+                      <td style="border-top:3px solid #1ba0c4;"></td>
+                    </tr>
+
+                    <!-- Content -->
+                    <tr>
+                      <td style="padding:30px; color:#333;">
+
+                        <h2 style="margin:0 0 15px 0; font-size:20px;">Hi ${customerName || 'Customer'},</h2>
+
+                        <p style="font-size:14px; line-height:22px; margin:0 0 25px 0;">
+                          Below is a link to the quotation for your service request. Please click on the button and approve the quote for us to proceed with service/repair.
+                        </p>
+
+                        <!-- Button -->
+                        <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:20px auto;">
+                          <tr>
+                            <td align="center" bgcolor="#1ba0c4" style="border-radius:5px;">
+                              <a href="${quotation_link}"
+                                 target="_blank"
+                                 style="display:inline-block; padding:12px 30px; font-size:14px; color:#ffffff; text-decoration:none; font-weight:bold; letter-spacing:2px;">
+                                QUOTATION
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+
+                        <hr style="border:none; border-top:1px solid #ddd; margin:30px 0;">
+
+                        <p style="font-size:13px; color:#555;">
+                          If the button above doesn’t work, paste the below link into your browser.
+                        </p>
+
+                        <p style="font-size:13px;">
+                          <a href="${quotation_link}"
+                             style="color:#1a73e8; word-break:break-all;">
+                            ${quotation_link}
+                          </a>
+                        </p>
+
+                        <p style="margin-top:20px; font-size:14px;">Thank you,</p>
+
+                        <!-- Footer -->
+                        <p style="font-size:13px; line-height:20px; margin-top:10px;">
+                          <strong>${branchName}</strong><br>
+                          ${formattedAddress}<br>
+                          Ph: ${branchPhone}<br>
+                          Email: <a href="mailto:${branchEmail}" style="color:#1a73e8;">${branchEmail}</a>
+                        </p>
+
+                      </td>
+                    </tr>
+
+                  </table>
+
+                </td>
+              </tr>
+            </table>
+            `;
+
+            // ✅ Inject into page
+            $('#email_preview').html(htmlContent);
+        },
+
+        error: function(xhr) {
+            console.error("Error loading quotation", xhr);
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1789 @@
+{% extends "base.html" %} {% block content %}
+
+ 
+
+<div class="main-content" id="main_section">
+  <div class="whitebox">
+    <div class="form-wrap">
+      <h5 class="">Create New Job Sheet</h5>
+
+      <div class="mb-3">
+        <label class="form-list-label">Service Type</label>
+        <br />
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="Carry In"
+            checked
+            onclick="toggleForm()"
+          />
+          Carry In
+        </label>
+        <label class="me-3 form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="Pick Up"
+            onclick="toggleForm()"
+          />
+          Pick Up
+        </label>
+        <label class="form-list-label-name">
+          <input
+            type="radio"
+            name="service"
+            value="On Site"
+            onclick="toggleForm()"
+          />
+          On Site
+        </label>
+      </div>
+
+
+      <div id="customerSection">
+        <div class="section-title">Customer Information</div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">First Name<span class="text-danger">*</span></label>
+            <div class="input-group">
+              <select class="form-select customer-title" name="customer_title" style="max-width: 80px">
+                <option>Select</option>
+                <option>Mr.</option>
+                <option>Ms.</option>
+                <option>Mrs.</option>
+                <option>M/S.</option>
+              </select>
+              <input type="text" class="form-control form-list-input" name="first_name" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Last Name</label>
+            <input type="text" class="form-control form-list-input" name="last_name"  />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Mobile Number*</label>
+            <input type="text" class="form-control form-list-input" name="mobile_number" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Alternate Mobile Number</label>
+            <input type="text" class="form-control form-list-input" name="alternate_number" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Email ID</label>
+            <input
+              type="email"
+              class="form-control form-list-input"
+              placeholder="Enter valid Email IDs only"
+            name="email_address" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Address</label>
+            <textarea class="form-control form-list-textarea" name="Address1"></textarea>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Address</label>
+            <textarea class="form-control form-list-textarea" name="Address2"></textarea>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">GSTIN</label>
+            <input type="text" class="form-control form-list-input" name="gstin" />
+          </div>
+        </div>
+      </div>
+
+      <div id="productSection">
+        <div class="section-title">Product Information</div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Product Type*</label>
+            <select class="form-select" name="product_types">
+              <option>Select Product Type</option>
+              <option>Laptop</option>
+              <option>Desktop</option>
+              <option>All in One</option>
+              <option>Premium Audio</option>
+              <!-- <option>Ipad</option> -->
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Brand*</label>
+            <select class="form-select" name="product_brand">
+              <option>Select Brand</option>
+              <option>Acer</option>
+              <option>Asus</option>
+              <option>Apple</option>
+              <option>Dell</option>
+              <option>HP</option>
+              <option>Lenovo</option>
+              <option>Bose</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Model Name</label>
+            <input type="text" class="form-control form-list-input" name="model_name" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Model Number</label>
+            <input type="text" class="form-control form-list-input" name="model_number" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Color of the product</label>
+            <select class="form-select" name="color_products">
+              <!-- <option>Color of the Device</option> -->
+              <option selected disabled>Color of the Device</option>
+              <option>Red</option>
+              <option>Green</option>
+              <option>Yellow</option>
+              <option>Blue</option>
+              <option>Orange</option>
+              <option>Purple</option>
+              <option>Cyan</option>
+              <option>Magenta</option>
+              <option>Lime</option>
+              <option>Pink</option>
+              <option>Teal</option>
+              <option>Lavender</option>
+              <option>Brown</option>
+              <option>Beige</option>
+              <option>Maroon</option>
+              <option>Mint</option>
+              <option>Olive</option>
+              <option>Coral</option>
+              <option>Navy</option>
+              <option>Gray</option>
+              <option>White</option>
+              <option>Black</option>
+              <option>Gold</option>
+              <option>Silver</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Product Configuration</label>
+            <input
+              type="text"
+              class="form-control form-list-input"
+              placeholder="i5 Processor, 8GB ram etc." name="product_configurations"
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Password/Passcode/Patten Lock </label>
+            <input type="text" class="form-control form-list-input" name="lock_password" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">SI No./IMEI No. 1 </label>
+            <input type="text" class="form-control form-list-input" name="serial_number_1" />
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">SI No./IMEI No. 2</label>
+            <input type="text" class="form-control form-list-input" name="serial_number_2" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Status</label>
+            <br />
+            <label class="me-2 form-list-label">
+              <input 
+                type="radio"
+                name="status"
+                value="warranty"
+                onclick="toggleWarranty()"
+              />
+              Warranty
+            </label>
+            <label class="me-2 form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="nonwarranty"
+                onclick="toggleWarranty()"
+              />
+              Non Warranty
+            </label>
+            <label class="me-2 form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="amc"
+                onclick="toggleWarranty()"
+              />
+              AMC
+            </label>
+            <label class="form-list-label">
+              <input
+                type="radio"
+                name="status"
+                value="return"
+                onclick="toggleWarranty()"
+              />
+              Return
+            </label>
+          </div>
+
+          <div class="col-md-3" id="warrantyRefBox" style="display: none">
+            <label class="form-list-label">Warranty Reference</label>
+            <input type="text" class="form-control form-list-input" name="warranty_reference"  />
+          </div>
+ 
+
+        <div class="col-md-3">
+            <label class="form-list-label">Problem reported by the customer</label>
+
+            <div class="position-relative issue-wrapper">
+                <div class="issue-box">
+                    <span class="issue-placeholder"></span>
+
+                    <input type="text" class="issue-input" autocomplete="off" placeholder="Search or Enter Reported fault" />
+                    <input type="hidden" name="problem_reported_tags" id="problem_reported_tags" />
+                    
+                </div>
+
+                <div class="issue-dropdown"></div>
+            </div>
+        </div>
+
+
+            
+
+
+          <div class="col-md-3">
+            <label class="form-list-label">Condition of the product</label>
+
+            <input type="text" class="form-control form-list-input" placeholder="Scratches, missing screws, water damages etc." name="product_condition" />
+           
+          </div>
+
+          
+        </div> 
+      </div>
+
+      <div id="receivedSection">
+        <div class="row mb-2">
+          <div class="col-md-3">
+            <label class="form-list-label">Estimated Cost (Rs.)</label>
+            <input type="text" class="form-control form-list-input" name="estimated_cost" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-list-label">Advance Paid (Rs.)</label>
+            <input type="text" class="form-control form-list-input" name="advance_paid" />
+          </div>
+       
+        </div>
+
+        <div class="section-title-new">Received Items</div>
+        <div class="row tblhead">
+          <div class="col-md-6">Name</div>
+          <div class="col-md-5">Reference No.</div>
+          <div class="col-md-1"></div>
+        </div>
+        <div id="receivedItems"></div>
+        <button class="btn add-item-btn" onclick="addItem()">
+          <i class="fas fa-plus"></i> ADD ITEM
+        </button>
+      </div>
+
+
+      <div class="row mt-2">
+        <div class="col-md-4">
+          <label class="form-list-label">Remarks</label>
+          <input type="text" class="form-control form-list-input" name="remarks_first" />
+
+
+        </div>
+        <div class="col-md-4">
+          <label class="form-list-label">Assign Operator/Technician</label>
+          <select class="form-select" name="assigned_users">
+
+
+          </select>
+        </div>
+      </div>
+
+
+      <div class="form-check mt-2">
+          <input class="form-check-input" type="checkbox" name="send_notifications" />
+          <label class="form-check-label custom-control-description">
+              Send SMS and E-mail alerts to the customer
+          </label>
+      </div>
+
+
+      <div class="mt-3">
+        <button class="btn form-btn" id="save_to_confirm">SAVE</button>
+        <button class="btn form-cancel-btn" id="go_to_home">GO TO HOME</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- confirm page -->
+
+
+
+    <div class="form-section">
+        <form id="serviceForm">
+
+
+
+        </form>
+    </div>
+
+
+    <!-- <div class="confirmation-section" style="display: none;"> -->
+        <div class="main-content confirmation-section" style="display: none;">
+            <div class="whitebox">
+                <div class="jobsheetsave">
+                    <div class="container-fluid p-0">
+                        <h5 class="form-hdg mb-2">Create Job Sheet</h5>
+                        
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Service Type</span><span class="dtls-val">CARRYIN</span></div>
+                        </div>
+
+                        <div class="section-title">Customer Information</div>
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">First Name:</span><span class="dtls-val">amit</span></div>
+                            <div class="col-md-3"><span class="label">Last Name:</span><span class="dtls-val">jadhav</span></div>
+                            <div class="col-md-3"><span class="label">Mobile Number:</span><span class="dtls-val">9892687807</span></div>
+                            <div class="col-md-3"><span class="label">Alternate Mobile Number:</span><span class="dtls-val">fsadfsaf</span></div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Email ID:</span><span class="dtls-val">bapu44@gmail.com</span></div>
+                            <div class="col-md-3"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+                            <div class="col-md-3"><span class="label">Address:</span><span class="dtls-val">virar</span></div>
+                            <div class="col-md-3"><span class="label">GSTIN:</span><span class="dtls-val">dddd</span></div>
+                        </div>
+
+                        <div class="section-title">Product Information</div>
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Product Type</span><span class="dtls-val">Laptop</span></div>
+                            <div class="col-md-3"><span class="label">Brand:</span><span class="dtls-val">Asus</span></div>
+                            <div class="col-md-3"><span class="label">Model:</span><span class="dtls-val">Asus Zenbook UX430UQ-GV019T Laptop</span></div>
+                            <div class="col-md-3"><span class="label">Model Number:</span><span class="dtls-val">12</span></div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Colour of the product:</span><span class="dtls-val">Green</span></div>
+                            <div class="col-md-3"><span class="label">Product Configuration</span><span class="dtls-val">Ram HD</span></div>
+                            <div class="col-md-3"><span class="label">Password/Passcode/Pattern Lock</span><span class="dtls-val">1234</span></div>
+                            <div class="col-md-3"><span class="label">SI No. 1</span><span class="dtls-val">454</span></div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">SI No. 2</span><span class="dtls-val">ddd</span></div>
+                            <div class="col-md-3"><span class="label">Product Status</span><span class="dtls-val">WARRANTY</span></div>
+                            <div class="col-md-3"><span class="label">Warranty Reference</span><span class="dtls-val">ffsd</span></div>
+                            <div class="col-md-3"><span class="label">Problem reported by the customer</span><span class="dtls-val">fafa</span></div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Condition of the product</span><span class="dtls-val">fas</span></div>
+                            <div class="col-md-3"><span class="label">Estimated Cost (Rs.)</span><span class="dtls-val">110</span></div>
+                            <div class="col-md-3"><span class="label">Advance Paid (Rs.)</span><span class="dtls-val">11</span></div>
+                        </div>
+
+
+                        <div class="section-title">Received Items</div>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Reference No.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <span class="label">Remarks</span><span class="dtls-val">test</span>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="label">Assign Operator/Technician</span><span class="dtls-val">Deepak</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn form-btn" name="confirm_smt">CONFIRM</button>
+                            <button class="btn form-btn-edit">EDIT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+
+
+<!-- end page -->
+
+
+<script>
+
+
+    $(document).ready(function() {
+
+
+        window.toggleWarranty = function() {
+            const status = document.querySelector('input[name="status"]:checked')?.value;
+            
+            const refBox = document.getElementById("warrantyRefBox");
+            
+            if (refBox) {
+                if (status === "warranty") {
+                    refBox.style.display = "block";
+                } else {
+                    refBox.style.display = "none";
+                }
+            } else {
+                console.error("Element 'warrantyRefBox' not found!");
+            }
+        };
+
+
+        window.toggleForm = function() {
+            const serviceRadio = document.querySelector('input[name="service"]:checked');
+            
+            if (serviceRadio) {
+                const service = serviceRadio.value;
+                
+                const received = document.getElementById("receivedSection");
+                
+                if (received) {
+                    if (service === "pickup") {
+                        received.style.display = "none"; 
+                    } else {
+                            received.style.display = "block";
+                        }
+                    } else {
+                        console.error("Element 'receivedSection' not found!");
+                    }
+                }
+            };
+
+  
+            window.idx = 0;
+            window.addItem = function() {
+            window.idx++;
+            
+            let row = document.createElement("div");
+            row.className = "row py-2 border-bottom";
+            row.id = "row" + window.idx;
+            row.innerHTML = `
+            <div class="col-md-6">
+                <input type="text" class="form-control form-list-input" name="received_item_name${window.idx}">
+            </div>
+            <div class="col-md-5">
+                <input type="text" class="form-control form-list-input" name="reference_number${window.idx}">
+            </div>
+            <div class="col-md-1 text-center d-flex justify-content-center align-items-center">
+                <span onclick="document.getElementById('row${window.idx}').remove()" style="color:red;cursor:pointer;">✖</span>
+            </div>`;
+            
+            const container = document.getElementById("receivedItems");
+            if (container) {
+                container.appendChild(row);
+            } else {
+                console.error("Element 'receivedItems' not found!");
+            }
+        };
+
+
+        $(document).ready(function() {
+        
+          
+
+          toggleWarranty();
+          
+          toggleForm();
+          
+          document.querySelectorAll('input[name="status"]').forEach(radio => {
+              radio.addEventListener('change', toggleWarranty);
+          });
+          
+          document.querySelectorAll('input[name="service"]').forEach(radio => {
+              radio.addEventListener('change', toggleForm);
+          });
+          
+
+          document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+              const box = wrapper.querySelector(".issue-box");
+              const dropdown = wrapper.querySelector(".issue-dropdown");
+              const items = dropdown.querySelectorAll("div");
+              const placeholder = wrapper.querySelector(".issue-placeholder");
+              const input = wrapper.querySelector(".issue-input");
+
+              function addTag(value) {
+                  if (
+                      [...box.querySelectorAll(".issue-tag")].some(
+                          (t) => t.dataset.value === value,
+                      )
+                  )
+                      return;
+
+                  placeholder.style.display = "none";
+
+                  const tag = document.createElement("div");
+                  tag.className = "issue-tag";
+                  tag.dataset.value = value;
+                  tag.innerHTML = `${value} <span>&times;</span>`;
+
+                  tag.querySelector("span").onclick = (e) => {
+                      e.stopPropagation();
+                      tag.remove();
+                      if (!box.querySelector(".issue-tag")) {
+                          placeholder.style.display = "inline";
+                      }
+                  };
+
+                  box.insertBefore(tag, input);
+                  dropdown.style.display = "none";
+              }
+
+              box.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  dropdown.style.display = "block";
+                  input.focus();
+              });
+
+              items.forEach((item) => {
+                  item.addEventListener("click", (e) => {
+                      e.stopPropagation();
+                      addTag(item.textContent.trim());
+                      input.value = "";
+                  });
+              });
+
+              input.addEventListener("keydown", (e) => {
+                  if (e.key === "Enter" && input.value.trim() !== "") {
+                      e.preventDefault();
+                          addTag(input.value.trim());
+                          input.value = "";
+                      }
+                  });
+              });
+
+              document.addEventListener("click", () => {
+                  document
+                      .querySelectorAll(".issue-dropdown")
+                      .forEach((d) => (d.style.display = "none"));
+              });
+              
+
+          });
+
+
+
+
+        
+
+            $("select[name='product_types']").on('change', function() {
+                var selectedValue = $(this).val();
+                var brandSelect = $("select[name='product_brand']");
+                
+                if (selectedValue === "Premium Audio") {
+
+                    brandSelect.find('option').each(function() {
+                        var optionText = $(this).text();
+                        if (optionText === "Select Brand" || optionText === "Bose") {
+                            $(this).show();
+                        } else {
+                            $(this).hide();
+                        }
+                    });
+                    
+                    brandSelect.val("Bose");
+                    
+                } else {
+
+                    brandSelect.find('option').each(function() {
+                        var optionText = $(this).text();
+                        if (optionText === "Bose") {
+                            $(this).hide(); 
+                        } else {
+                            $(this).show(); 
+                        }
+                    });
+                    
+                    brandSelect.val("Select Brand");
+                }
+            });
+                    
+
+
+
+        const mobile_num = sessionStorage.getItem('mobile_num');
+        if (mobile_num) {
+            $("input[name='mobile_number']").val(mobile_num);
+        } else {
+            console.log('Mobile number is not available in sessionStorage');
+            $("input[name='mobile_number']").val(''); 
+        }
+        
+
+        async function fetchReportedProblems() {
+            try {
+                const response = await fetch('https://demo.boseservicecenter.co.in/get_all_products_api');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.status === 'success' && Array.isArray(data.reported_problems)) {
+                    return data.reported_problems;
+                }
+                return [];
+            } catch (error) {
+                console.error('Error fetching reported problems:', error);
+                return [];
+            }
+        }
+
+        async function initializeIssueWrappers() {
+            try {
+            const reportedProblems = await fetchReportedProblems();
+            
+            document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+            const box = wrapper.querySelector(".issue-box");
+            const dropdown = wrapper.querySelector(".issue-dropdown");
+            const placeholder = wrapper.querySelector(".issue-placeholder");
+            const input = wrapper.querySelector(".issue-input");
+            
+            if (reportedProblems.length > 0) {
+                dropdown.innerHTML = '';
+                
+                reportedProblems.forEach(problem => {
+                    const item = document.createElement("div");
+                    item.textContent = problem;
+                    item.className = "dropdown-item";
+                    dropdown.appendChild(item);
+                });
+            }
+            
+            const items = dropdown.querySelectorAll("div");
+            
+            function addTag(value) {
+                if (!value.trim()) return;
+                
+                if ([...box.querySelectorAll(".issue-tag")].some(
+                    (t) => t.dataset.value === value
+                )) return;
+                
+                placeholder.style.display = "none";
+                
+                const tag = document.createElement("div");
+                tag.className = "issue-tag";
+                tag.dataset.value = value;
+                tag.innerHTML = `${value} <span>&times;</span>`;
+                
+                tag.querySelector("span").onclick = (e) => {
+                    e.stopPropagation();
+                    tag.remove();
+                    if (!box.querySelector(".issue-tag")) {
+                        placeholder.style.display = "inline";
+                    }
+                };
+                
+                box.insertBefore(tag, input);
+                dropdown.style.display = "none";
+                input.value = "";
+            }
+            
+            box.addEventListener("click", (e) => {
+                e.stopPropagation();
+                dropdown.style.display = "block";
+                input.focus();
+            });
+            
+            items.forEach((item) => {
+                item.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    addTag(item.textContent.trim());
+                });
+            });
+            
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && input.value.trim() !== "") {
+                    e.preventDefault();
+                    addTag(input.value.trim());
+                }
+            });
+            
+            input.addEventListener("input", function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                const allItems = dropdown.querySelectorAll("div");
+                
+                if (!searchTerm) {
+                    allItems.forEach(item => item.style.display = "block");
+                    return;
+                }
+                
+                let hasVisibleItems = false;
+                allItems.forEach(item => {
+                    if (item.textContent.toLowerCase().includes(searchTerm)) {
+                        item.style.display = "block";
+                        hasVisibleItems = true;
+                    } else {
+                        item.style.display = "block";
+                    }
+                });
+                
+                        dropdown.style.display = hasVisibleItems ? "block" : "block";
+                    });
+                });
+                
+                    document.addEventListener("click", () => {
+                        document.querySelectorAll(".issue-dropdown").forEach((d) => {
+                            d.style.display = "none";
+                        });
+                    });
+                    
+                    console.log(`Loaded ${reportedProblems.length} reported problems from API`);
+                    
+                } catch (error) {
+                    console.error('Error initializing issue wrappers:', error);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeIssueWrappers);
+            } else {
+                initializeIssueWrappers();
+            }
+
+
+
+            async function initIssueTags() {
+            const problems = await fetchReportedProblems();
+
+            document.querySelectorAll(".issue-wrapper").forEach(wrapper => {
+            const box = wrapper.querySelector(".issue-box");
+            const input = wrapper.querySelector(".issue-input");
+            const dropdown = wrapper.querySelector(".issue-dropdown");
+            const placeholder = wrapper.querySelector(".issue-placeholder");
+            const hiddenInput = document.getElementById("problem_reported_tags");
+
+            dropdown.innerHTML = "";
+            problems.forEach(p => {
+                const d = document.createElement("div");
+                d.className = "dropdown-item";
+                d.textContent = p;
+                dropdown.appendChild(d);
+            });
+
+            function updateHiddenInput() {
+                const values = [...box.querySelectorAll(".issue-tag")]
+                    .map(t => t.dataset.value);
+                hiddenInput.value = values.join(", ");
+            }
+
+            function addTag(value) {
+                value = value.trim();
+                if (!value) return;
+
+                if ([...box.querySelectorAll(".issue-tag")]
+                    .some(t => t.dataset.value === value)) return;
+
+                placeholder.style.display = "none";
+
+                const tag = document.createElement("div");
+                tag.className = "issue-tag";
+                tag.dataset.value = value;
+                tag.innerHTML = `${value} <span>&times;</span>`;
+
+                tag.querySelector("span").onclick = e => {
+                    e.stopPropagation();
+                    tag.remove();
+                    if (!box.querySelector(".issue-tag")) {
+                        placeholder.style.display = "inline";
+                    }
+                    updateHiddenInput();
+                };
+
+                box.insertBefore(tag, input);
+                input.value = "";
+                dropdown.style.display = "none";
+                updateHiddenInput();
+            }
+
+            box.addEventListener("click", e => {
+                e.stopPropagation();
+                dropdown.style.display = "block";
+                input.focus();
+            });
+
+
+            dropdown.addEventListener("click", e => {
+                if (e.target.classList.contains("dropdown-item")) {
+                    addTag(e.target.textContent);
+                }
+            });
+
+            input.addEventListener("keydown", e => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    addTag(input.value);
+                }
+            });
+
+            input.addEventListener("input", () => {
+                const val = input.value.toLowerCase();
+                [...dropdown.children].forEach(item => {
+                        item.style.display =
+                            item.textContent.toLowerCase().includes(val)
+                                ? "block"
+                                : "none";
+                    });
+                });
+            });
+
+
+            document.addEventListener("click", () => {
+                document.querySelectorAll(".issue-dropdown")
+                    .forEach(d => d.style.display = "none");
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", initIssueTags);
+
+
+
+
+        function collectTagValues() {
+            const allTags = [];
+            
+            document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+                const tags = wrapper.querySelectorAll(".issue-tag");
+                tags.forEach(tag => {
+                    const value = tag.dataset.value;
+                    if (value && value.trim()) {
+                        allTags.push(value.trim());
+                    }
+                });
+            });
+            
+            return allTags;
+        }
+
+        function updateProblemReportedInput() {
+            const tagValues = collectTagValues();
+            const hiddenInput = document.getElementById('problem_reported_tags');
+            const originalInput = document.querySelector('input[name="problem_reported_by_customer"]');
+            
+            const tagString = tagValues.join(', ');
+            hiddenInput.value = tagString;
+            
+            if (originalInput) {
+                originalInput.value = tagString;
+            }
+            
+            return tagString;
+        }
+
+
+        document.querySelectorAll(".issue-wrapper").forEach((wrapper) => {
+            const box = wrapper.querySelector(".issue-box");
+            const dropdown = wrapper.querySelector(".issue-dropdown");
+            const items = dropdown.querySelectorAll("div");
+            const placeholder = wrapper.querySelector(".issue-placeholder");
+            const input = wrapper.querySelector(".issue-input");
+
+            function addTag(value) {
+                if (
+                    [...box.querySelectorAll(".issue-tag")].some(
+                        (t) => t.dataset.value === value,
+                    )
+                )
+                    return;
+
+                placeholder.style.display = "none";
+
+                const tag = document.createElement("div");
+                tag.className = "issue-tag";
+                tag.dataset.value = value;
+                tag.innerHTML = `${value} <span>&times;</span>`;
+
+                tag.querySelector("span").onclick = (e) => {
+                    e.stopPropagation();
+                    tag.remove();
+                    if (!box.querySelector(".issue-tag")) {
+                        placeholder.style.display = "inline";
+                    }
+                    updateProblemReportedInput();
+                };
+
+                    box.insertBefore(tag, input);
+                    dropdown.style.display = "none";
+                    input.value = "";
+                    
+                    updateProblemReportedInput();
+                }
+
+                box.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    dropdown.style.display = "block";
+                    input.focus();
+                });
+
+                items.forEach((item) => {
+                    item.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        addTag(item.textContent.trim());
+                    });
+                });
+
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" && input.value.trim() !== "") {
+                        e.preventDefault();
+                        addTag(input.value.trim());
+                    }
+                });
+            });
+
+            document.addEventListener("click", () => {
+                document
+                    .querySelectorAll(".issue-dropdown")
+                    .forEach((d) => (d.style.display = "none"));
+            });
+
+
+            function getProblemReportedValues() {
+                return updateProblemReportedInput();
+            }
+
+
+            function getProblemReportedArray() {
+                const valueString = updateProblemReportedInput();
+                return valueString ? valueString.split(',').map(item => item.trim()).filter(item => item) : [];
+            }
+
+
+
+        
+        // fetch user details
+
+
+        $(document).ready(function() {
+              const branch_id = sessionStorage.getItem('selected_branch_id');
+              
+              $.ajax({
+                  url: 'https://demo.boseservicecenter.co.in/api/branch-users/',
+                  type: 'GET',
+                  data: { branch_id: branch_id },
+                  success: function(response) {
+                      console.log('SUCCESS:', response);
+                      populateUserDropdown(response.users);
+                  },
+                  error: function(xhr, status, error) {
+                      console.log('ERROR:', error);
+                      console.log('Status:', status);
+                      console.log('Response:', xhr.responseText);
+                  }
+              });
+              
+              function populateUserDropdown(users) {
+                    const $select = $('select[name="assigned_users"]');
+                    
+                    $select.empty().append('<option value="">Select User</option>');
+
+                    users.forEach(user => {
+                        $select.append(
+                            `<option value="${user.id}">${user.full_name}</option>`
+                        );
+                    });
+
+
+                    $select.on('change', function() {
+                    selectedUserId = $(this).val();
+                    const selectedUserName = $(this).find('option:selected').text();
+                    
+                    if (selectedUserId && selectedUserId !== 'Select User' && selectedUserId !== '') {
+                        console.log('Selected User ID:', selectedUserId, 'Name:', selectedUserName);
+                        
+                        const userData = {
+                            id: selectedUserId,
+                            name: selectedUserName
+                        };
+                            sessionStorage.setItem("assigned_user", JSON.stringify(userData));
+                            sessionStorage.setItem("assigned_id", selectedUserId);
+                        } else {
+                            console.log('No user selected or invalid selection');
+                            sessionStorage.removeItem("assigned_user");
+                            sessionStorage.removeItem("assigned_id");
+                        }
+                    });
+
+
+
+                  
+              }
+          });
+        
+
+
+          const urlParams = new URLSearchParams(window.location.search);
+          const customerId = urlParams.get('customer_id');
+          const productId = urlParams.get('product_id');
+
+          console.log(`Customer ID: ${customerId || 'None'}`);
+          console.log(`Product ID: ${productId || 'None'}`);
+
+            if (customerId) {
+                fetchData(customerId, productId);
+            }
+
+            function fetchData(customerId, productId) {
+                const apiUrl = 'https://demo.boseservicecenter.co.in/get_customer_product_data_post_api';
+                
+                const requestData = { customer_id: customerId };
+                if (productId) requestData.product_id = productId;
+              
+              console.log('API Request:', requestData);
+              
+              fetch(apiUrl, {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'X-CSRFToken': getCSRFToken()
+                  },
+                  body: JSON.stringify(requestData)
+              })
+              .then(response => {
+                  console.log('Status:', response.status);
+                  return response.json();
+              })
+
+                .then(data => {
+                  if (data.status === 'success') {
+                    const disableIfHasValue = (selector, value) => {
+                        const $element = $(selector);
+                        if (value && value.trim() !== '') {
+                            $element.val(value).prop('disabled', true);
+                        } else {
+                            $element.val('').prop('disabled', false);
+                        }
+                    };
+
+                
+
+                    const titleSelect = $('.customer-title');
+                    if (data.customer.surname && data.customer.surname.trim() !== '') {
+                        if (titleSelect.find(`option[value='${data.customer.surname}']`).length === 0) {
+                            titleSelect.append(`<option value="${data.customer.surname}">${data.customer.surname}</option>`);
+                        }
+                        titleSelect.val(data.customer.surname).prop('disabled', true);
+                    } else {
+                        titleSelect.val('').prop('disabled', false);
+                    }
+                    
+        
+                  disableIfHasValue("input[name='first_name']", data.customer.first_name);
+                  disableIfHasValue("input[name='last_name']", data.customer.last_name);
+                  disableIfHasValue("input[name='mobile_number']", data.customer.phone);
+                  disableIfHasValue("input[name='alternate_number']", data.customer.alternate_mobile);
+                  disableIfHasValue("textarea[name='Address1']", data.customer.address1);
+                  disableIfHasValue("textarea[name='Address2']", data.customer.address2);
+                  disableIfHasValue("input[name='email_address']", data.customer.email);
+                  disableIfHasValue("input[name='gstin']", data.customer.gstin);
+                  
+                  if (data.product) {
+                      const productTypeSelect = $("select[name='product_types']");
+                      if (data.product.type && data.product.type.trim() !== '') {
+                          if (productTypeSelect.find(`option[value='${data.product.type}']`).length === 0) {
+                              productTypeSelect.append(`<option value="${data.product.type}">${data.product.type}</option>`);
+                          }
+                          productTypeSelect.val(data.product.type).prop('disabled', true);
+                      } else {
+                          productTypeSelect.val('').prop('disabled', false);
+                      }
+            
+                    const productBrandSelect = $("select[name='product_brand']");
+                    if (data.product.brand && data.product.brand.trim() !== '') {
+                        if (productBrandSelect.find(`option[value='${data.product.brand}']`).length === 0) {
+                            productBrandSelect.append(`<option value="${data.product.brand}">${data.product.brand}</option>`);
+                        }
+                        productBrandSelect.val(data.product.brand).prop('disabled', true);
+                    } else {
+                        productBrandSelect.val('').prop('disabled', false);
+                    }
+                    
+                    const $modelName = $("input[name='model_name']");
+                    const $modelNumber = $("input[name='model_number']");
+                    const color_products = $("select[name='color_products']");
+                    const product_configurations = $("input[name='product_configurations']");
+                    const lock_password = $("input[name='lock_password']");
+                    const serial_number_1 = $("input[name='serial_number_1']");
+                    const serial_number_2 = $("input[name='serial_number_2']");
+
+                    if (data.product.model_name && data.product.model_name.trim() !== '') {
+                        $modelName.val(data.product.model_name).prop('disabled', true);
+                    } else {
+                        $modelName.val('').prop('disabled', false);
+                    }
+                    
+                    if (data.product.model_number && data.product.model_number.trim() !== '') {
+                        $modelNumber.val(data.product.model_number).prop('disabled', true);
+                    } else {
+                        $modelNumber.val('').prop('disabled', false);
+                    }
+
+
+                    if (data.product.color && data.product.color.trim() !== '') {
+                        color_products.val(data.product.color).prop('disabled', true);
+                    } else {
+                        color_products.val('').prop('disabled', false);
+                    }
+
+                    if (data.product.configuration && data.product.configuration.trim() !== '') {
+                        product_configurations.val(data.product.configuration).prop('disabled', true);
+                    } else {
+                        product_configurations.val('').prop('disabled', false);
+                    }
+
+                    if (data.product.password_info && data.product.password_info.trim() !== '') {
+                        lock_password.val(data.product.password_info).prop('disabled', true);
+                    } else {
+                        lock_password.val('').prop('disabled', false);
+                    }
+
+                    if (data.product.serial_number_1 && data.product.serial_number_1.trim() !== '') {
+                        serial_number_1.val(data.product.serial_number_1).prop('disabled', true);
+                    } else {
+                        serial_number_1.val('').prop('disabled', false);
+                    }
+
+                    if (data.product.serial_number_2 && data.product.serial_number_2.trim() !== '') {
+                        serial_number_2.val(data.product.serial_number_2).prop('disabled', true);
+                    } else {
+                        serial_number_2.val('').prop('disabled', false);
+                    }
+
+
+
+
+                      } else {
+                          $("select[name='product_types'], select[name='product_brand'], input[name='model_name'], input[name='model_number']")
+                              .val('')
+                              .prop('disabled', false);
+                      }
+                      
+                      } else {
+                          console.error('Error:', data.message);
+                          $("input, select, textarea").not(':button, :submit, :reset, :hidden')
+                              .prop('disabled', false);
+                      }
+                  })
+
+
+                    .catch(error => console.error('Fetch Error:', error))
+                    .finally(() => console.log('API done'));
+                }
+
+                function getCSRFToken() {
+                    const name = 'csrftoken';
+                    const cookies = document.cookie.split(';');
+                    for (let cookie of cookies) {
+                        cookie = cookie.trim();
+                        if (cookie.startsWith(name + '=')) {
+                            return decodeURIComponent(cookie.substring(name.length + 1));
+                          }
+                      }
+                      return null;
+                  }
+
+
+     
+              function showToast(message, type = 'info') {
+                  const toast = document.createElement('div');
+                  toast.className = 'simple-toast';
+                  toast.textContent = message; 
+                  const styles = {
+                      'error': {
+                          backgroundColor: '#f44336',
+                          color: 'white'
+                      },
+                      'success': {
+                          backgroundColor: '#4CAF50',
+                          color: 'white'
+                      },
+                      'warning': {
+                          backgroundColor: '#ff9800',
+                          color: 'white'
+                      },
+                      'info': {
+                          backgroundColor: '#2196F3',
+                          color: 'white'
+                      }
+                  };
+                  
+                  const typeStyles = styles[type] || styles.info;
+                  Object.assign(toast.style, typeStyles);
+                  
+                  Object.assign(toast.style, {
+                      position: 'fixed',
+                      top: '20px',
+                      right: '20px',
+                      padding: '12px 20px',
+                      borderRadius: '4px',
+                      boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                      zIndex: '9999',
+                      maxWidth: '300px',
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      transition: 'all 0.3s ease',
+                      transform: 'translateX(120%)'
+                  });
+                  
+                  document.body.appendChild(toast);
+                  
+                  requestAnimationFrame(() => {
+                      toast.style.transform = 'translateX(0)';
+                  });
+                  
+                  setTimeout(() => {
+                      toast.style.transform = 'translateX(120%)';
+                      setTimeout(() => {
+                          if (toast.parentNode) {
+                              document.body.removeChild(toast);
+                          }
+                      }, 300);
+                  }, 3000);
+              }
+
+       
+
+          function getSelectedServiceType() {
+              const selectedRadio = document.querySelector('input[name="service"]:checked');
+              return selectedRadio ? selectedRadio.value : null;
+          }
+
+          function getSelectedStatus() {
+              const selectedRadio = document.querySelector('input[name="status"]:checked');
+              return selectedRadio ? selectedRadio.value : null;
+          }
+
+          let formDataToSubmit = null;
+          let isConfirmationPopulated = false;
+
+          function showConfirmationSection(data) {
+            $('.jobsheetsave .dtls-val:contains("CARRYIN")').first().text(data.job_sheet.service_type || '-');
+              
+            let customerData = data.customer;
+            if (!customerData && customerId) {
+
+                customerData = {
+                    first_name: $("input[name='first_name']").val() || '-',
+                    last_name: $("input[name='last_name']").val() || '-',
+                    mobile_number: $("input[name='mobile_number']").val() || '-',
+                    alternate_mobile_number: $("input[name='alternate_number']").val() || '-',
+                    email_id: $("input[name='email_address']").val() || '-',
+                    address1: $("textarea[name='Address1']").val() || '-',
+                    address2: $("textarea[name='Address2']").val() || '-',
+                    gstin: $("input[name='gstin']").val() || '-'
+                };
+            }
+              
+              const customerRow1 = $('.section-title:contains("Customer Information")').next('.row');
+              $(customerRow1).find('.dtls-val').eq(0).text(customerData.first_name || '-');
+              $(customerRow1).find('.dtls-val').eq(1).text(customerData.last_name || '-');
+              $(customerRow1).find('.dtls-val').eq(2).text(customerData.mobile_number || '-');
+              $(customerRow1).find('.dtls-val').eq(3).text(customerData.alternate_mobile_number || '-');
+              
+              const customerRow2 = $(customerRow1).next('.row');
+              $(customerRow2).find('.dtls-val').eq(0).text(customerData.email_id || '-');
+              $(customerRow2).find('.dtls-val').eq(1).text(customerData.address1 || '-');
+              $(customerRow2).find('.dtls-val').eq(2).text(customerData.address2 || '-');
+              $(customerRow2).find('.dtls-val').eq(3).text(customerData.gstin || '-');
+
+              const productSection = $('.section-title:contains("Product Information")');
+              const productRow1 = $(productSection).next('.row');
+              $(productRow1).find('.dtls-val').eq(0).text(data.product.product_type || '-');
+              $(productRow1).find('.dtls-val').eq(1).text(data.product.brand || '-');
+              $(productRow1).find('.dtls-val').eq(2).text(data.product.model_name || '-');
+              $(productRow1).find('.dtls-val').eq(3).text(data.product.model_number || '-');
+              
+              const productRow2 = $(productRow1).next('.row');
+              $(productRow2).find('.dtls-val').eq(0).text(data.product.color || '-');
+              $(productRow2).find('.dtls-val').eq(1).text(data.product.configuration || '-');
+              $(productRow2).find('.dtls-val').eq(2).text(data.product.password_info || '-');
+              $(productRow2).find('.dtls-val').eq(3).text(data.product.serial_number_1 || '-');
+
+              const productRow3 = $(productRow2).next('.row');
+              $(productRow3).find('.dtls-val').eq(0).text(data.product.serial_number_2 || '-');
+              $(productRow3).find('.dtls-val').eq(1).text(data.product.status || '-');
+              $(productRow3).find('.dtls-val').eq(2).text(data.product.warranty_reference || '-');
+              $(productRow3).find('.dtls-val').eq(3).text(data.product.problem_description || '-');
+              
+              const productRow4 = $(productRow3).next('.row');
+              $(productRow4).find('.dtls-val').eq(0).text(data.product.product_condition || '-');
+              $(productRow4).find('.dtls-val').eq(1).text(data.product.estimated_cost || '0');
+              $(productRow4).find('.dtls-val').eq(2).text(data.product.advance_paid || '0');
+              $(productRow4).find('.dtls-val').eq(3).text(data.product.expected_delivery_date || '-');
+              
+              const productRow5 = $(productRow4).next('.row');
+              $(productRow5).find('.dtls-val').eq(0).text(data.product.expected_delivery_time || '-');
+              
+              const receivedTableBody = $('.jobsheetsave table tbody');
+              receivedTableBody.empty();
+
+              if (data.received_items && data.received_items.length > 0) {
+                  data.received_items.forEach(item => {
+                      const row = `<tr>
+                          <td>${item.item_name || '-'}</td>
+                          <td>${item.reference_number || '-'}</td>
+                      </tr>`;
+                      receivedTableBody.append(row);
+                  });
+              } else {
+                  receivedTableBody.append('<tr><td colspan="2">No items received</td></tr>');
+              }
+              
+                    const remarksRow = $('.jobsheetsave table').next('.row');
+                    $(remarksRow).find('.dtls-val').eq(0).text(data.job_sheet.remarks || '-');
+
+                    const assignedUserStr = sessionStorage.getItem("assigned_user");
+                    let displayText = '-';
+
+                    if (assignedUserStr) {
+                        try {
+                            const assignedUser = JSON.parse(assignedUserStr);
+                            displayText = assignedUser.name || '-';
+                        } catch(e) {
+                            console.error('Error parsing assigned_user JSON:', e);
+                            displayText = '-';
+                        }
+                    }
+
+
+                    $(remarksRow).find('.dtls-val').eq(1).text(displayText);
+
+                    $('.form-section').hide();
+                    $('.confirmation-section').show();
+                    
+                    $('html, body').animate({
+                        scrollTop: $('.confirmation-section').offset().top
+                    }, 500);
+
+                    isConfirmationPopulated = true;
+                }
+
+                function showFormSection() {
+                    $('.confirmation-section').hide();
+                    $('.form-section').show();
+                    
+                    $('html, body').animate({
+                        scrollTop: $('.form-section').offset().top
+                    }, 500);
+                }
+
+
+                function prepareFormData() {
+                    const serviceValue = getSelectedServiceType();
+                    const statusValue = getSelectedStatus();
+                    const branch_id = sessionStorage.getItem('selected_branch_id');
+                    const send_notifications = $("input[name='send_notifications']").is(':checked');
+
+                    const assignedUserStr = sessionStorage.getItem("assigned_user");
+                    let assigneeName = '';
+                    let assigneeId = null;
+
+
+                    if (assignedUserStr) {
+                        try {
+                            const assignedUser = JSON.parse(assignedUserStr);
+                            assigneeId = assignedUser.id ? parseInt(assignedUser.id) : null;
+                            assigneeName = assignedUser.name || '';
+                        } catch(e) {
+                            console.error('Error parsing assigned_user:', e);
+                            assigneeId = null;
+                            assigneeName = '';
+                        }
+                    }
+
+                    
+                    if (!serviceValue) {
+                        showToast('Please select a service type');
+                        return null;
+                    }
+                    
+                    // if (!statusValue) {
+                    //     showToast('Please select a status');
+                    //     return null;
+                    // }
+
+                    const customer_title = $("select[name='customer_title']").val();
+                    const firstName = $("input[name='first_name']").val();
+                    const lastName = $("input[name='last_name']").val();
+                    const mobileNumber = $("input[name='mobile_number']").val();
+                    const alternateNumber = $("input[name='alternate_number']").val();
+                    const email_address = $("input[name='email_address']").val();
+                    const address1 = $("textarea[name='Address1']").val();
+                    const address2 = $("textarea[name='Address2']").val();
+                    const gstin = $("input[name='gstin']").val();
+
+                    const productType = $("select[name='product_types']").val();
+                    const brand = $("select[name='product_brand']").val();
+                    const modelName = $("input[name='model_name']").val();
+                    const modelnumber = $("input[name='model_number']").val();
+                    const color_products = $("select[name='color_products']").val();
+                    const product_configurations = $("input[name='product_configurations']").val();
+                    const lock_password = $("input[name='lock_password']").val();
+                    const serial_number_1 = $("input[name='serial_number_1']").val();
+                    const serial_number_2 = $("input[name='serial_number_2']").val();
+    
+                    const problem_reported_by_customer = getProblemReportedValues(); 
+                    const reportedProblemsArray = getProblemReportedArray(); 
+                    
+                    const product_condition = $("input[name='product_condition']").val();
+                    const estimated_cost = $("input[name='estimated_cost']").val();
+                    const advance_paid = $("input[name='advance_paid']").val();
+                    const warranty_reference = $("input[name='warranty_reference']").val();
+
+                    const remarks_first = $("input[name='remarks_first']").val();
+
+                    if (!firstName || !lastName || !email_address || !mobileNumber) {
+                        showToast('Please fill all required customer fields: First Name, Last Name, Email, and Mobile Number');
+                        return null;
+                    }
+
+                    if (!productType || productType.trim() === '' || productType === 'Select Product Type') {
+                        showToast('Please select Product Type');
+                        return null;
+                    }
+
+                    if (!brand || brand.trim() === '' || brand === 'Select Brand') {
+                        showToast('Please select Brand');
+                        return null;
+                    }
+
+                    $("#main_section").hide();
+
+                    const receivedItems = [];
+                    $("input[name^='received_item_name']").each(function() {
+                        const nameAttr = $(this).attr('name');
+                        const index = nameAttr.replace('received_item_name', '');
+                        
+                        const itemName = $(this).val();
+                        const refNumber = $(`input[name='reference_number${index}']`).val();
+                        
+                        if (itemName && itemName.trim() !== '') {
+                            receivedItems.push({
+                                item_name: itemName.trim(),
+                                reference_number: refNumber ? refNumber.trim() : ''
+                            });
+                        }
+                    });
+
+
+
+                    if (customerId) {
+                        return {
+                            customer_id: customerId, 
+                            product: {
+                                id:productId,
+                                product_type: productType.trim(),
+                                brand: brand.trim(),
+                                model_name: modelName ? modelName.trim() : '',
+                                model_number: modelnumber ? modelnumber.trim() : '',
+                                serial_number_1: serial_number_1 ? serial_number_1.trim() : '',
+                                serial_number_2: serial_number_2 ? serial_number_2.trim() : '',
+                                color: color_products ? color_products.trim() : '',
+                                configuration: product_configurations ? product_configurations.trim() : '',
+                                password_info: lock_password ? lock_password.trim() : '',
+                                status: statusValue,
+                                warranty_reference: warranty_reference ? warranty_reference.trim() : '',
+                                reported_problems: reportedProblemsArray, 
+                                problem_description: problem_reported_by_customer ? problem_reported_by_customer.trim() : '',
+                                product_condition: product_condition ? product_condition.trim() : '',
+                                estimated_cost: estimated_cost ? parseFloat(estimated_cost) : 0,
+                                advance_paid: advance_paid ? parseFloat(advance_paid) : 0,
+                                branch_id: parseInt(branch_id)
+                            },
+                            received_items: receivedItems,
+                            job_sheet: {
+                                service_type: serviceValue,
+                                send_notifications: send_notifications,
+                                remarks: remarks_first ? remarks_first.trim() : '',
+                                assignee_id: assigneeId 
+                            }
+                        };
+                    } else {
+                        return {
+                        customer: {
+                            surname: customer_title.trim(),
+                            first_name: firstName.trim(),
+                            last_name: lastName.trim(),
+                            email_id: email_address.trim(),
+                            mobile_number: mobileNumber.trim(),
+                            alternate_mobile_number: alternateNumber ? alternateNumber.trim() : '',
+                            address1: address1 ? address1.trim() : '',
+                            address2: address2 ? address2.trim() : '',
+                            gstin: gstin ? gstin.trim() : ''
+                        },
+                        product: {
+                            product_type: productType.trim(),
+                            brand: brand.trim(),
+                            model_name: modelName ? modelName.trim() : '',
+                            model_number: modelnumber ? modelnumber.trim() : '',
+                            serial_number_1: serial_number_1 ? serial_number_1.trim() : '',
+                            serial_number_2: serial_number_2 ? serial_number_2.trim() : '',
+                            color: color_products ? color_products.trim() : '',
+                            configuration: product_configurations ? product_configurations.trim() : '',
+                            password_info: lock_password ? lock_password.trim() : '',
+                            status: statusValue,
+                            warranty_reference: warranty_reference ? warranty_reference.trim() : '',
+                            reported_problems: reportedProblemsArray,
+                            problem_description: problem_reported_by_customer ? problem_reported_by_customer.trim() : '',
+                            product_condition: product_condition ? product_condition.trim() : '',
+                            estimated_cost: estimated_cost ? parseFloat(estimated_cost) : 0,
+                            advance_paid: advance_paid ? parseFloat(advance_paid) : 0,
+                            branch_id: parseInt(branch_id)
+                        },
+                        received_items: receivedItems,
+                        job_sheet: {
+                            service_type: serviceValue,
+                            send_notifications: send_notifications,
+                            remarks: remarks_first ? remarks_first.trim() : '',
+                            assignee_id: assigneeId 
+                        }
+                    };
+                }
+            }
+
+
+            $(window).on('beforeunload', function() {
+                sessionStorage.removeItem("assigned_id");
+                sessionStorage.removeItem('assigned_user');
+            });
+
+
+            $("#save_to_confirm").on('click', function(){
+
+                $('.form-section').hide();
+                
+                formDataToSubmit = prepareFormData();
+                if (!formDataToSubmit) {
+                    $('.form-section').show();
+                    return;
+                }
+                
+                showConfirmationSection(formDataToSubmit);
+                
+                  $(this).prop('disabled', true).text('Data Prepared').hide();
+              });
+
+
+
+        // back to main page
+
+            $("#go_to_home").on('click',function(){
+            window.location.href=`https://demo.boseservicecenter.co.in/service/list/`
+            });
+
+        
+        // end back 
+
+
+        $(document).on('click', '.form-btn[name="confirm_smt"]', function(e) {
+            e.preventDefault();
+            
+            if (!isConfirmationPopulated) {
+                showToast('Please first save and review your data before confirming.');
+                return;
+            }
+            
+            if (!formDataToSubmit) {
+                showToast('No data to submit. Please fill the form first.');
+                return;
+            }
+            
+            const button = $(this);
+            const originalText = button.text();
+            const csrftoken = getCookie('csrftoken');
+            
+            button.prop('disabled', true).text('Submitting...');
+
+            const apiUrl = customerId 
+                ? 'https://demo.boseservicecenter.co.in/add_product_api'
+                : 'https://demo.boseservicecenter.co.in/create_service_job_api';
+
+            console.log('Using API:', apiUrl);
+            console.log('Submitting data:', JSON.stringify(formDataToSubmit, null, 2));
+
+            $.ajax({
+                url: apiUrl,
+                type: 'POST',
+                contentType: 'application/json',
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                data: JSON.stringify(formDataToSubmit),
+                success: function(response) {
+                    console.log('API Response:', response);
+
+                    if (response.status === 'success') {
+                        showToast('Service job created successfully!');
+                        
+                        let jobId = null;
+                        let branchId = null;
+    
+                        if (response.job_sheet && response.job_sheet.id) {
+                            jobId = response.job_sheet.id;
+                            console.log('Using job_sheet.id:', jobId);
+                        } else if (response.job_sheet_id) {
+                            jobId = response.job_sheet_id;
+                            console.log('Using job_sheet_id:', jobId);
+                        } else if (response.job_sheet_number) {
+                            jobId = response.job_sheet_number;
+                            console.log('Using job_sheet_number:', jobId);
+                        }
+                        
+                        if (formDataToSubmit && formDataToSubmit.branch_id) {
+                            branchId = formDataToSubmit.branch_id;
+                        } else {
+                            branchId = sessionStorage.getItem('selected_branch_id');
+                        }
+                        
+                        console.log('Branch ID:', branchId);
+                        console.log('Final jobId for redirect:', jobId);
+
+                        setTimeout(function() {
+                            let redirectUrl = 'https://demo.boseservicecenter.co.in/jobsheet_save_confirm';
+                            
+                            if (jobId && branchId) {
+                                redirectUrl += `?branch_id=${encodeURIComponent(branchId)}&job_sheet_id=${encodeURIComponent(jobId)}`;
+                                console.log('Redirecting to:', redirectUrl);
+                                    } else {
+                                        console.log('Missing parameters for redirect:', {
+                                            jobId: jobId,
+                                            branchId: branchId
+                                        });
+                                        redirectUrl = 'https://demo.boseservicecenter.co.in/jobsheet_save_confirm';
+                                        console.log(redirectUrl,'=============')
+                                        if (jobId) {
+                                            redirectUrl += `?jobsheet=${encodeURIComponent(jobId)}`;
+                                        }
+                                    }
+
+                                    console.log(redirectUrl,'===============================')
+                                    window.location.href = redirectUrl;
+                                }, 1500);
+                                
+                                $('#serviceForm')[0].reset();
+                                formDataToSubmit = null;
+                                isConfirmationPopulated = false;
+                                $('#save_to_confirm').prop('disabled', false).text('SAVE TO CONFIRM').show();
+                            } else {
+                                showToast(response.message || 'Failed to create service job');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('API Error:', error);
+                            console.error('Status:', status);
+                            console.error('Response:', xhr.responseText);
+                        
+                        let errorMessage = 'Failed to create service job. ';
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMessage += response.message;
+                            } else if (response.error) {
+                                errorMessage += response.error;
+                            }
+                        } catch (e) {
+                            errorMessage += 'Please try again.';
+                        }
+                        showToast(errorMessage);
+                    },
+                    complete: function() {
+                        button.prop('disabled', false).text(originalText);
+                    }
+                });
+            });
+
+
+
+                $(document).on('click', '.form-btn-edit', function(e) {
+                    e.preventDefault();
+                    
+                    showFormSection();
+                      $("#main_section").show();
+                    
+                    $('#save_to_confirm').prop('disabled', false).text('SAVE TO CONFIRM').show();
+                    isConfirmationPopulated = false;
+                });
+
+                if (customerId) {
+                    console.log('Existing customer ID found:', customerId);
+
+                }
+
+                  function fetchCustomerData(customerId) {
+                      const csrftoken = getCookie('csrftoken');
+                  
+                  $.ajax({
+                      url: `https://demo.boseservicecenter.co.in/get_customer_data/${customerId}/`,
+                      type: 'GET',
+                      headers: {
+                          'X-CSRFToken': csrftoken
+                      },
+                      success: function(response) {
+                          if (response.success) {
+                              $("input[name='first_name']").val(response.data.first_name || '');
+                              $("input[name='last_name']").val(response.data.last_name || '');
+                              $("input[name='mobile_number']").val(response.data.mobile_number || '');
+                              $("input[name='alternate_number']").val(response.data.alternate_mobile_number || '');
+                              $("input[name='email_address']").val(response.data.email_id || '');
+                              $("textarea[name='Address1']").val(response.data.address1 || '');
+                              $("textarea[name='Address2']").val(response.data.address2 || '');
+                              $("input[name='gstin']").val(response.data.gstin || '');
+                              
+                              $("input[name='first_name'], input[name='last_name'], input[name='mobile_number'], input[name='email_address']")
+                                  .prop('readonly', true)
+                                  .addClass('readonly-field');
+                                    
+                                showToast('Customer data loaded successfully');
+                            }
+                        },
+                        error: function() {
+                            showToast('Unable to load customer data');
+                        }
+                    });
+                }
+
+        
+
+                function getCookie(name) {
+                    let cookieValue = null;
+                    if (document.cookie && document.cookie !== '') {
+                        const cookies = document.cookie.split(';');
+                        for (let i = 0; i < cookies.length; i++) {
+                            const cookie = cookies[i].trim();
+                            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                break;
+                            }
+                        }
+                    }
+                    return cookieValue;
+                }
+
+
+
+      
+    });
+
+
+</script>
+
+{% endblock content %}

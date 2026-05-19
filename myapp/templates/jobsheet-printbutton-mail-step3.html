@@ -1,0 +1,621 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- <title>Branches</title> -->
+<title>    
+     jobsheet print mail
+</title>
+<meta name="keywords" content="KlickIT Branch">
+<meta name="description" content="KlickIT Branch">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" type="image/x-icon" href="https://crm.klickitsolutions.in/static/images/klickit-favicon.webp">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.2.0/css/all.min.css" integrity="sha512-6c4nX2tn5KbzeBJo9Ywpa0Gkt+mzCzJBrE1RB6fmpcsoN+b/w/euwIMuQKNyUoU/nToKN3a8SgNOtPrbW12fug==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	 
+<link rel="stylesheet" href="https://crm.klickitsolutions.in/static/css/main.css" type="text/css">
+
+<style>
+ .main-content-mail {width: 70%; margin: 0 auto;}
+
+ @media(max-width:768px) {
+  .main-content-mail {width: 100%; margin: 0 auto;}
+}
+
+</style>
+ 
+</head>
+
+<body>
+
+<div class="main-content main-content-mail jobsheet-confirm">
+  <div class="d-flex justify-content-between mb-2 no-print" id="home_page_jobsheet_print3">
+
+      <button class="home-btn">
+    <i class="fas fa-arrow-left"></i>  Back
+</button>
+    <div> 
+      
+     
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="whitebox">
+    <div class="page-box">
+      <div class="row" id="branch_details">
+        
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo"></span></div>
+        <div class="col-md-3 col-sm-6 col-6"> 
+          <div class="branchname">klick</div>
+          <div>Andheri Mumbai</div>
+          <div>Ph: 9892687807 | Email: deepak@klickit.co.in</div>
+        </div>
+
+      </div>
+
+      <div class="border-blue"></div>
+
+
+      <div class="row" >
+        <div class="col-md-9 col-sm-6 col-6" id="customerinformations">
+          <div class="customerinformations">Customer Information</div>
+          <div>bapu sonar</div>
+          <!-- <div>virar thane</div> -->
+          <div>Ph: 9892687807</div>
+          <div>Email: bapu44@gmail.com</div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 col-6" id="jobsheet_details">
+          <div class="jobsheet_number">Job sheet Number: IJS11</div>
+          <div>Job sheet created date: 29-Jan-2026</div>
+          <div>Job sheet created time: 12:09 PM</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sl No</th>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Model No</th>
+              <th>Colour</th>
+              <th>Config</th>
+              <th>Status</th>
+              <th>Fault</th>
+              <th>Condition</th>
+              <th>Items</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laptop</td>
+              <td>fafa454sfd</td>
+              <td>Asus</td>
+              <td>Zenbook UX430UQ</td>
+              <td>54564</td>
+              <td>Yellow</td>
+              <td>8GB RAM</td>
+              <td>Warranty</td>
+              <td>Battery issue, heating</td>
+              <td>Bad</td>
+              <td>USB, Charger</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+<div class="border-blue graymedia-blue"></div>
+      <!-- DELIVERY -->
+      <div class="delivery-flex mt-2">
+        <div><b>Estimated Cost</b><br />1500</div>
+        <div><b>Advance Paid</b><br />700</div>
+      </div>
+
+      <div class="border-blue graymedia-blue"></div>
+
+      <!-- TERMS -->
+       <div class="section-title">Terms & Conditions</div>
+       <div class="border-blue"></div>
+     <!-- <ol class="termsandconditions">
+        <li>
+          The customers must receive the job sheet when the product is given for
+          non-warranty repair & the contents of the Job sheet must be verified
+          by the customer.
+        </li>
+        <li>
+          The customer must produce the original job sheet at the time of taking
+          the delivery. We reserve the right to refuse delivery upon
+          non-production of the original job sheet.
+        </li>
+        <li>
+          We shall not be obliged to undertake repair of products found liquid
+          damaged, physical damage or already attempted for repair by any other
+          repairer.
+        </li>
+        <li>
+          The estimate given at the time of acceptance of the product for
+          repairs are provisional and may vary after detailed inspection. We
+          will proceed further only after taking approval from the customer.
+        </li>
+        <li>
+          In the event of handset received with condition where in physical
+          damage, liquid damage or repair already attempted by other repairer,
+          we will not be liable for any damage even under testing before repair
+          or after repair.
+        </li>
+        <li>
+          All payments against repairs shall be made in cash or credit cards
+          only.
+        </li>
+        <li>
+          We shall make all efforts to ensure that the product is repaired
+          within 7 (Seven) days from the date of receipt of faulty product. At
+          times however, due to availability/shortage of critical spare parts or
+          complicated the repair turnaround time may take longer than the
+          indicated time for delivery in the job sheet. We will not be
+          responsible for any loss/losses whatsoever in the event of the delay
+          in the repair for such aforementioned reasons.
+        </li>
+        <li>
+          The customer should take delivery of the product within 14 (fourteen)
+          days of written intimation from us. This shall be regardless whether
+          the product has been repaired or not.
+        </li>
+        <li>
+          In the event the delivery is taken by the customer from us within 30
+          days from the date of written intimation by us, we reserve the right
+          to auction the product to recover the repair and auction charges from
+          the customer.
+        </li>
+        <li>
+          The above terms & conditions supersedes and terminates all prior
+          representation; discussions, undertaking, and end user agreements,
+          communications or advertising relating to the products and services,
+          written or oral until and unless otherwise agreed in writing by us.
+        </li>
+        <li>
+          We are not liable for any memory, setting and data loss during the
+          repair.
+        </li>
+        <li>
+          Spare once replaced with new, old spare will not be given back to
+          customers. By accepting the job sheet, it is deemed that the customer
+          agrees to all the terms and conditions mentioned in the agreement in
+          the job sheet.
+        </li>
+      </ol> -->
+
+      <!-- SIGNATURES -->
+      <div class="row mt-2">
+        <div class="col-md-4 col-sm-12 col-12">
+          Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-4 col-sm-12 col-12">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-4 col-sm-12 col-12">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+<script>
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+
+      canvas.addEventListener("mousedown", () => (drawing = true));
+      canvas.addEventListener("mouseup", () => (drawing = false));
+      canvas.addEventListener("mouseout", () => (drawing = false));
+
+      canvas.addEventListener("mousemove", (e) => {
+        if (!drawing) return;
+        const r = canvas.getBoundingClientRect();
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000";
+        ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      canvas.addEventListener("touchstart", () => (drawing = true));
+      canvas.addEventListener("touchend", () => (drawing = false));
+      canvas.addEventListener("touchmove", (e) => {
+        if (!drawing) return;
+        const t = e.touches[0];
+        const r = canvas.getBoundingClientRect();
+        ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+      });
+    }
+
+    setupCanvas("sign1");
+    setupCanvas("sign2");
+
+    function clearPad(id) {
+      const c = document.getElementById(id);
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function savePad(id) {
+      const link = document.createElement("a");
+      link.download = id + "_signature.png";
+      link.href = document.getElementById(id).toDataURL();
+      link.click();
+    }
+
+
+
+
+      // function populateJobSheet(data) {
+      //   console.log(data, '==');
+        
+      //   const branchRow = document.getElementById('branch_details');
+      //   if (branchRow) {
+      //       const branchDiv = branchRow.querySelector('.col-md-3');
+      //       if (branchDiv) {
+      //           const branchElements = branchDiv.querySelectorAll('div');
+      //           if (branchElements.length >= 3) {
+      //               branchElements[0].textContent = data.branch.name;           
+      //               branchElements[1].textContent = data.branch.address;        
+      //               branchElements[2].innerHTML = `Ph: ${data.branch.contact_no} | Email: ${data.branch.email}`; 
+      //           }
+      //       }
+      //   }
+
+      // const customerDiv = document.getElementById('customerinformations');
+      // if (customerDiv) {
+      //     const customerElements = customerDiv.querySelectorAll('div');
+      //     if (customerElements.length >= 5) {
+      //         customerElements[0].textContent = 'Customer Information';    
+      //         customerElements[1].textContent = data.customer.name;           
+      //         customerElements[3].textContent = `Ph: ${data.customer.mobile}`;
+      //         customerElements[4].textContent = `Email: ${data.customer.email}`;
+      //     }
+      // }
+
+      function populateJobSheet(data) {
+        
+        const branchRow = document.getElementById('branch_details');
+        if (branchRow) {
+            const branchDiv = branchRow.querySelector('.col-md-3');
+            if (branchDiv) {
+                const branchElements = branchDiv.querySelectorAll('div');
+                if (branchElements.length >= 3) {
+                    branchElements[0].textContent = data.branch.name;           
+                    branchElements[1].textContent = data.branch.address;        
+                    branchElements[2].innerHTML = `Ph: ${data.branch.contact_no} | Email: ${data.branch.email}`; 
+                }
+            }
+        }
+
+        const customerDiv = document.getElementById('customerinformations');
+        if (customerDiv) {
+            const customerElements = customerDiv.querySelectorAll('div');
+            if (customerElements.length >= 4) {
+                customerElements[0].textContent = 'Customer Information';    
+                customerElements[1].textContent = data.customer.name;           
+                customerElements[2].textContent = `Ph: ${data.customer.mobile}`;
+                customerElements[3].textContent = `Email: ${data.customer.email}`;
+            }
+
+      }
+
+
+
+
+      const jobSheetDiv = document.getElementById('jobsheet_details');
+      if (jobSheetDiv) {
+          const jobSheetElements = jobSheetDiv.querySelectorAll('div');
+          if (jobSheetElements.length >= 3) {
+              jobSheetElements[0].textContent = `Job sheet Number: ${data.job_sheet.number}`;
+              
+              const createdDateTime = new Date(data.job_sheet.created_date);
+              
+              const formattedDate = createdDateTime.toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric'
+              }).replace(/ /g, '-');
+            
+            const formattedTime = createdDateTime.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                
+                jobSheetElements[1].textContent = `Job sheet created date: ${formattedDate}`;
+                jobSheetElements[2].textContent = `Job sheet created time: ${formattedTime}`;
+            }
+        }
+
+
+        const getProductStatus = (status) => {
+          if (status === 'nonwarranty') return 'NON_WARRANTY';
+          if (status === 'warranty') return 'WARRANTY';
+          return status || ''; // fallback for any other value
+        };
+
+        // const tableData = [
+        //     data.product.type || '',
+        //     data.product.serial || '',
+        //     data.product.brand || '',
+        //     data.product.model || '',
+        //     data.product.model_number || data.product.model || '', 
+        //     data.product.color || '',
+        //     data.product.configuration || '',
+        //     getProductStatus(data.product.product_status), 
+        //     Array.isArray(data.product.problems) && data.product.problems.length > 0 ? data.product.problems.join(', ') : (data.product.problems || 'No issues reported'),
+        //     data.product.product_condition || 'Not specified',
+        //     data.received_items && data.received_items.length > 0 
+        //         ? data.received_items.map(item => `${item.item_name}${item.reference_number ? ' (' + item.reference_number + ')' : ''}`).join(', ') 
+        //         : (data.product.items || 'No items')
+        // ];
+
+        // const headers = ['Product', 'Sl No', 'Brand', 'Model', 'Model No', 'Product Colour', 'Product Config', 'Product Status', 'Reported Fault', 'Physical State of Device', 'Received Items'];
+      
+        // const visibleHeaders = [];
+        // const visibleData = [];
+        
+        // for (let i = 0; i < headers.length; i++) {
+        //     if (tableData[i] && tableData[i].toString().trim() !== '' && tableData[i] !== 'No items') {
+        //         visibleHeaders.push(headers[i]);
+        //         visibleData.push(tableData[i]);
+        //     }
+        // }
+        
+        // if (visibleHeaders.length === 0) {
+        //     visibleHeaders.push('No Data');
+        //     visibleData.push('No data available');
+        // }
+
+         const tableData = [
+              data.product.type || '',
+              data.product.serial || '',
+              data.product.brand || '',
+              data.product.model || '',
+              data.product.model_number || data.product.model || '', 
+              data.product.color || '',
+              data.product.configuration || '',
+              getProductStatus(data.product.product_status), 
+              Array.isArray(data.product.problems) && data.product.problems.length > 0 ? data.product.problems.join(', ') : (data.product.problems || 'No issues reported'),
+              data.product.product_condition || 'Not specified',
+              data.received_items && data.received_items.length > 0 
+                  ? data.received_items.map(item => `${item.item_name}${item.reference_number ? ' (' + item.reference_number + ')' : ''}`).join(', ') 
+                  : (data.product.items || 'No items')
+          ];
+
+          const headers = ['Product', 'Sl No', 'Brand', 'Model', 'Model No', 'Product Colour', 'Product Config', 'Product Status', 'Reported Fault', 'Physical State of Device', 'Received Items'];
+
+          const visibleHeaders = [];
+          const visibleData = [];
+
+          for (let i = 0; i < headers.length; i++) {
+              const isEmpty = !tableData[i] || 
+                              tableData[i].toString().trim() === '' || 
+                              tableData[i] === 'No items' ||
+                              tableData[i] === 'Not specified';
+              
+              if (!isEmpty) {
+                  visibleHeaders.push(headers[i]);
+                  visibleData.push(tableData[i]);
+              }
+          }
+
+          if (visibleHeaders.length === 0) {
+              visibleHeaders.push('No Data');
+              visibleData.push('No data available');
+          }
+
+
+
+    
+
+          const table = document.querySelector('.table-bordered');
+          if (table) {
+              const thead = table.querySelector('thead tr');
+              const tbody = table.querySelector('tbody');
+              
+              if (thead) {
+                  thead.innerHTML = '';
+                  visibleHeaders.forEach(header => {
+                      const th = document.createElement('th');
+                      th.textContent = header;
+                      th.style.whiteSpace = 'nowrap';
+                      thead.appendChild(th);
+                  });
+              }
+            
+            if (tbody) {
+                tbody.innerHTML = '';
+                const dataRow = document.createElement('tr');
+                visibleData.forEach(dataValue => {
+                    const td = document.createElement('td');
+                    td.textContent = dataValue;
+                    td.style.whiteSpace = 'nowrap';
+                    dataRow.appendChild(td);
+                });
+                tbody.appendChild(dataRow);
+            }
+        }
+
+        // const deliveryDiv = document.querySelector('.delivery-flex');
+        // if (deliveryDiv) {
+        //     deliveryDiv.innerHTML = `
+        //         <div><b>Estimated Cost</b><br />₹${data.product.estimated_cost || 'Not specified'}</div>
+        //         <div><b>Advance Paid</b><br />₹${data.product.advance_paid || 'Not specified'}</div>
+        //     `;
+        // }
+
+          const deliveryDiv = document.querySelector('.delivery-flex');
+          if (deliveryDiv) {
+              let html = '';
+              
+              if (data.product.estimated_cost && data.product.estimated_cost !== 'Not specified') {
+                  html += `<div><b>Estimated Cost</b><br />${data.product.estimated_cost}</div>`;
+              }
+              
+              let advancePaidValue = '0';
+              if (data.product.advance_paid && data.product.advance_paid !== 'Not specified') {
+                  advancePaidValue = data.product.advance_paid;
+              }
+              
+              html += `<div><b>Advance Paid</b><br />${advancePaidValue}</div>`;
+              
+              deliveryDiv.innerHTML = html;
+          }
+          
+
+        const dateSpan = document.querySelector('.col-md-4.col-sm-12.col-12:first-child');
+        if (dateSpan) {
+            const today = new Date();
+            const todayFormatted = today.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            dateSpan.innerHTML = `Date: ${todayFormatted}`;
+        }
+
+        if (data.job_sheet.expected_date) {
+            const expectedDateDiv = document.createElement('div');
+            expectedDateDiv.className = 'expected-date';
+            expectedDateDiv.innerHTML = `<b>Expected Completion:</b> ${formatDate(data.job_sheet.expected_date)}`;
+            const jobSheetContainer = document.getElementById('jobsheet_details');
+            if (jobSheetContainer) {
+                jobSheetContainer.appendChild(expectedDateDiv);
+            }
+        }
+
+          console.log('Job sheet populated successfully!');
+      }
+
+
+      function formatDate(dateString) {
+          if (!dateString) return 'Not specified';
+          
+          try {
+              const date = new Date(dateString);
+              return date.toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric'
+              }).replace(/ /g, '-');
+          } catch (error) {
+              return dateString;
+          }
+      }
+
+
+
+      window.addEventListener('DOMContentLoaded', function() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const branchId = urlParams.get('branch_id');
+          const jobSheetId = urlParams.get('jobsheet_id');
+
+          if (jobSheetId && branchId) {
+              console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+              
+              fetch(`https://crm.klickitsolutions.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+                  .then(response => response.json())
+                  .then(data => {
+                      if (data.status === 'success') {
+                          populateJobSheet(data);
+                          console.log(data, 'deepaksahani====================================================');
+                      } else {
+                          console.error('Failed to fetch data:', data.message);
+                      }
+                  })
+                  .catch(error => {
+                      console.error('Error fetching data:', error);
+                  });
+          } else {
+              console.error('Missing parameters in URL!');
+          }
+      });
+
+
+
+
+      document.addEventListener('DOMContentLoaded', function() {
+          const backButton = document.querySelector('#home_page_jobsheet_print3 .home-btn');
+          if (backButton) {
+              backButton.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  
+                  if (window.location.hash) {
+                      window.location.href = window.location.href.split('#')[0];
+                  } else {
+                      window.history.back();
+                  }
+              });
+          }
+          
+      });
+
+      
+
+    </script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,2521 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+ 
+        <div class="service-page">
+
+   
+          <ul class="nav top-tabs px-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inhouse">In-house Services</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#escalated">Escalated Services</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#requests">Requests</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#customers">Customers</button>
+            </li>
+          </ul>
+
+   
+            <div class="tab-content">
+
+              <div class="tab-pane fade show active" id="inhouse">
+                <div class="service-header d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="service-title">Service</div>
+                    <div class="service-desc">
+                      Create new job sheets, manage services and generate invoices.
+                    </div>
+                  </div>
+                  <button class="btn btn-main" id="create_jobsheet">
+                    <i class="fas fa-ticket-alt rotate135 me-2"></i> CREATE NEW JOB SHEET
+                  </button>
+                </div>
+
+                <!-- hide -->
+
+                  {% if jobsheet_exists %}
+
+                        <div class="service-box">
+                        <div class="servicelist-box">
+                          <div class="row g-2 align-items-center mb-3">
+                            <div class="col-md-4">
+                              <div class="input-group">
+                                <select class="form-select form-select-sm" style="max-width:140px">
+                                  <option>Jobsheet No.</option>
+                                  <option>Name</option>
+                                  <option>Mobile No</option>
+                                  <option>Email ID</option>
+                                </select>
+                                <input type="text" class="form-control form-select-sm" placeholder="Search by Jobsheet No.">
+                              </div>
+                            </div>
+                          <div class="col-md-8 text-end">
+                            <div class="d-inline-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
+                          <select class="form-select form-select-sm">
+                            <option value="Internal">Internal</option>
+                            <option value="External">External</option>
+                          </select>
+                          <select class="form-select form-select-sm" name="filter_assignee_user">
+                            <option value="">Select</option>
+
+                          </select>
+                          
+                          <select class="form-select form-select-sm">
+                            <option value="Created Date">Created Date</option>
+                            <option value="Billing Date">Billing Date</option>
+                          </select>
+      
+                        <div class="datepicker-box">
+                          <input placeholder="From" type="date" id="fromDate" class="form-control form-control-sm" name="from_date">
+                          <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="datepicker-box">
+                          <input placeholder="To" type="date" id="toDate" class="form-control form-control-sm" name="to_date">
+                          <i class="fas fa-calendar-alt"></i>
+                        </div>
+      
+                      <div class="dropdown">
+                        <button class="btn filterbtn btn-light btn-sm d-flex align-items-center gap-1" data-bs-toggle="dropdown">
+                          <span class="color-dot badge-open"></span>
+                          <span class="color-dot badge-requested"></span>
+                          <span class="color-dot badge-on-visit"></span>
+                          <span class="color-dot badge-delivered"></span>
+                          <span class="color-dot badge-out-for-delivery"></span>
+                          <span class="color-dot badge-pending-payment"></span>
+                          <span class="color-dot badge-pending"></span>
+                          <span class="color-dot badge-closed"></span>
+                          <i class="fa fa-filter"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end scrollbar1 p-0" style="width:200px">
+                          <!-- <label class="d-flex gap-2">
+                            <input type="checkbox" value="ALL" checked onchange="filterStatus(this)">
+                            <span class="badge bg-primary"></span>All
+                          </label> -->
+                          <div id="statusList"></div>
+                        </div>
+                      </div>
+      
+                        <div class="dropdown">
+                          <button class="btn settingbtn btn-light btn-sm" data-bs-toggle="dropdown">
+                            <i class="fa fa-gear"></i>
+                          </button>
+                          <div class="dropdown-menu dropdown-menu-end p-0 scrollbar2">
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(0)">
+                              Mode
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(1)">
+                              Date
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(2)">
+                              Job Sheet No
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(3)">
+                              IMEI No
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(4)">
+                              Mobile No
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(5)">
+                              Product Type
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(6)">
+                              Customer Name
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(7)">
+                              Status
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(8)">
+                              TAT
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(9)">
+                              Cureent Assignee
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(10)">
+                              Service Type
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(11)">
+                              Invoice No.
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(12)">
+                              Product Name
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(13)">
+                              Model
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(14)">
+                              Quotation Status
+                            </label>
+                            <label>
+                              <input type="checkbox" checked onclick="toggleCol(15)">
+                              Escalated To
+                            </label>
+                          </div>
+                        </div>
+
+                        
+                      </div>
+                    </div>
+                  </div>
+
+                      <div class="d-flex justify-content-sm-end justify-content-start mb-2">
+                        <div class="text-end">
+                          <a href="#" class="text-primary small d-block mb-1">Clear Filter</a>
+                          <label class="small fw-semibold me-1">Page Size</label>
+                          <select id="pageSize" class="form-select form-select-sm d-inline-block" style="width:90px" name="pagination_page">
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                          </select>
+                        </div>
+                      </div>
+        
+                      <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+
+
+                          <thead>
+                            <tr>
+                              <th>Mode</th>
+                              <th>Date</th>
+                              <th>Job Sheet</th>
+                              <th>IMEI</th>
+                              <th>Mobile</th>
+                              <th>Product Type</th>
+                              <th>Customer Name</th>
+                              <th>Status</th>
+                              <th>TAT</th>
+                              <th>Cureent Assignee</th>
+                              <th>Service Type</th>
+                              <th>Product Name</th>
+                              <th>Model</th>
+                              <th>Action</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          
+                          <tbody id="jobTable">
+
+
+                          </tbody>
+
+                          
+
+
+
+
+                        </table>
+                        
+
+                        
+                      </div>
+                    </div>
+                  </div>
+
+                              
+
+
+                  {% else %}
+
+                    <div class="service-box">
+                        <div class="service-title">Create your first Jobsheet</div>
+                        <div class="divider"></div>
+                        
+                        <div class="branch-titlesub mb-3">How it works?</div>
+                        
+                        <div class="row">
+                          <div class="col-md-4 col-12 step-box">
+                            <div class="step-icon">
+                              <i class="fas fa-search"></i>
+                            </div>
+                            <div class="step-title">1. Search customer</div>
+                            <div class="step-text">
+                              Search customer with Name, Mobile No. or Email ID.
+                            </div>
+                          </div>
+                          
+                          <div class="col-md-4 col-12 step-box">
+                            <div class="step-icon">
+                              <i class="fas fa-user"></i>
+                            </div>
+                            <div class="step-title">2. Customer Information</div>
+                            <div class="step-text">
+                              If customer data exists the info will be autofilled else enter the info like Name,Mobile No,Address etc.
+                            </div>
+                          </div>
+                          
+                          <div class="col-md-4 col-12 step-box">
+                            <div class="step-icon">
+                              <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="step-title">3. Product Information</div>
+                            <div class="step-text">
+                              Once your customer info is filled, Select product type, Brand, Model No. and other details and create your first Jobsheet.
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                          <button class="btn btn-main" id="create_jobsheet_second">
+                            <i class="fas fa-ticket-alt rotate135 me-2"></i> CREATE NEW JOB SHEET
+                          </button>
+                        </div>
+                      </div>
+
+                  {% endif %}
+
+                <!-- end -->
+                
+                  </div>
+
+                  <div class="tab-pane fade" id="escalated">
+                    <div class="p-4">Escalated Services Content Here...</div>
+                  </div>
+                  
+                  <div class="tab-pane fade" id="requests">
+                    <div class="p-4">Requests Content Here...</div>
+                  </div>
+                  
+                  <div class="tab-pane fade" id="customers">
+                    <div class="p-4">Customers Content Here...</div>
+                  </div>
+
+              </div>
+  
+          </div>
+
+
+      <!-- ================= Assign MODAL Start ================= -->
+
+      <div class="modal fade" id="assignModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Assign To</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <p>Job Sheet No: <span id="modalJobSheetNumber">5JS2406</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Customer Name: <span id="modalCustomerName">Bapu Sonar</span></p>
+                </div>
+
+                <div class="col-md-6">
+                  <p>Current Status: <span id="modalCurrentStatus">ASSIGNED</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Current Assignee: <span id="modalCurrentAssignee">Rajiv</span></p>
+                </div>
+                
+                <div class="col-md-12">
+                  <label class="form-label">Select Assignee<span class="text-danger">*</span></label>
+                  <select class="form-select" id="modalAssigneeSelect">
+                    <option value="">Select Assignee</option>
+
+                  </select>
+                </div>
+
+                <div class="col-md-12">
+                  <textarea id="modalNotes" name="remark_area" class="form-control"></textarea>
+                </div>
+
+                <div class="col-md-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" checked id="modalSmsAssignee">
+                    <label class="form-check-label" for="modalSmsAssignee">Send re-assignment SMS to Assignee</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="modalSmsCustomer">
+                    <label class="form-check-label" for="modalSmsCustomer">Send re-assignment SMS to Customer</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="close_models_btn">Close</button>
+              <button type="button" class="btn btn-success" id="modalAssignBtn">Assign</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<!-- ================= Assign MODAL End ================= -->
+
+<!-- ================= History MODAL Start ================= -->
+  <div class="modal fade" id="historyModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Assign To</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close_model"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <p>Job Sheet No: <span id="modalJobSheetNumber_history">5JS2406</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Customer Name: <span id="modalCustomerName_history">Bapu Sonar</span></p>
+                </div>
+
+                <div class="col-md-6">
+                  <p>Current Status: <span id="modalCurrentStatus">ASSIGNED</span></p>
+                </div>
+                <div class="col-md-6">
+                  <p>Current Assignee: <span id="modalCurrentAssignee">Rajiv</span></p>
+                </div>
+                
+                <div class="col-md-12">
+                  <label class="form-label">Select Assignee<span class="text-danger">*</span></label>
+                  <select class="form-select" id="modalAssigneeSelect">
+                    <option value="">Select Assignee</option>
+
+                  </select>
+                </div>
+
+                <div class="col-md-12">
+                  <textarea id="modalNotes" name="remark_area" class="form-control"></textarea>
+                </div>
+
+                <div class="col-md-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" checked id="modalSmsAssignee">
+                    <label class="form-check-label" for="modalSmsAssignee">Send re-assignment SMS to Assignee</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="modalSmsCustomer">
+                    <label class="form-check-label" for="modalSmsCustomer">Send re-assignment SMS to Customer</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="close_models_btn">Close</button>
+              <button type="button" class="btn btn-success" id="modalAssignBtn">Assign</button>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- ================= History MODAL Start ================= -->
+	
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+<!-- Datepicker --> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script> 
+
+  <script>
+
+      $("#create_jobsheet").on('click',function(){
+        window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+      });
+
+      $("#create_jobsheet_second").on('click',function(){
+        window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+      });
+
+
+      const loaderHTML = `
+      <style>
+          .instagram-loader {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              z-index: 9999;
+              transition: opacity 0.3s ease;
+          }
+          
+          .instagram-logo {
+              width: 80px;
+              height: 80px;
+              margin-bottom: 30px;
+              background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+              border-radius: 25px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+              box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+          }
+          
+          .instagram-logo::before {
+              content: '';
+              width: 50px;
+              height: 50px;
+              border: 8px solid white;
+              border-radius: 15px;
+          }
+          
+          .instagram-logo::after {
+              content: '';
+              position: absolute;
+              width: 15px;
+              height: 15px;
+              background: white;
+              border-radius: 50%;
+              top: 15px;
+              right: 15px;
+          }
+          
+          .loading-text {
+              color: white;
+              font-size: 18px;
+              font-weight: 500;
+              margin-top: 20px;
+              text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+          }
+          
+          .pulse {
+              animation: pulse 1.5s infinite;
+          }
+          
+          @keyframes pulse {
+              0% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+              50% {
+                  transform: scale(1.05);
+                  opacity: 0.8;
+              }
+              100% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+          }
+      </style>
+      <div class="instagram-loader" id="instagramLoader">
+          <div class="instagram-logo pulse"></div>
+          <div class="loading-text">Loading Job Sheets...</div>
+      </div>
+      `;
+
+
+    function addInstagramLoader() {
+        const existingLoader = document.getElementById('instagramLoader');
+        if (!existingLoader) {
+            const loaderContainer = document.createElement('div');
+            loaderContainer.innerHTML = loaderHTML;
+            document.body.appendChild(loaderContainer.firstElementChild);
+        }
+    }
+
+    function showInstagramLoader(show) {
+        const loader = document.getElementById('instagramLoader');
+        if (loader) {
+            if (show) {
+                loader.style.display = 'flex';
+                loader.style.opacity = '1';
+            } else {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 300);
+            }
+        }
+    }
+
+      function getStatusBadgeClass(status) {
+          const statusMap = {
+              'open': 'badge-open',
+              'closed': 'badge-closed',
+              'in_progress': 'badge-in-progress',
+              'pending': 'badge-pending',
+              'completed': 'badge-completed',
+              'delivered': 'badge-delivered',
+              'cancelled': 'badge-cancelled'
+          };
+          return `badge badge-${statusMap[status] || 'open'}`;
+      }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).replace(/ /g, '-');
+        }
+
+
+ 
+        $("input[name='from_date']").on('change', function() {
+            const from_date = $(this).val();
+            console.log('From Date:', from_date);
+            currentFromDateFilter = from_date;
+            applyDateFilter();
+        });
+
+          $("input[name='to_date']").on('change', function() {
+              const to_date = $(this).val();
+              console.log('To Date:', to_date);
+              currentToDateFilter = to_date;
+              applyDateFilter();
+          });
+
+          let allJobSheets = [];
+          let currentGlobalPage = 1;
+          let currentAssigneeFilter = null;
+          let currentFromDateFilter = null;
+          let currentToDateFilter = null;
+
+          function applyDateFilter() {
+              currentGlobalPage = 1;
+              
+              if (currentFromDateFilter && currentToDateFilter) {
+                  const fromDate = new Date(currentFromDateFilter);
+                  const toDate = new Date(currentToDateFilter);
+                  
+                  if (fromDate > toDate) {
+                      alert('From Date cannot be greater than To Date');
+                      $("input[name='from_date']").val('');
+                      $("input[name='to_date']").val('');
+                      currentFromDateFilter = null;
+                      currentToDateFilter = null;
+                      return;
+                  }
+              }
+              
+              populateJobSheetsTable(allJobSheets, currentGlobalPage, 10);
+          }
+
+        //   function populateJobSheetsTable(jobSheets, currentPage = 1, itemsPerPage = 10) {
+        //       const tableBody = document.getElementById('jobTable');
+        //       if (!tableBody) {
+        //           console.error('Table body element not found');
+        //           return;
+        //       }
+              
+        //       tableBody.innerHTML = '';
+              
+        //       allJobSheets = jobSheets || [];
+              
+        //       let filteredJobSheets = allJobSheets;
+              
+
+        //       if (currentAssigneeFilter) {
+        //           filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+        //               const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+        //               const assigneeId = firstHistory?.assignee?.id;
+        //               return assigneeId == currentAssigneeFilter;
+        //           });
+        //           console.log(`Filtered by assignee ${currentAssigneeFilter}: ${filteredJobSheets.length} job sheets`);
+        //       }
+    
+
+        //       if (currentFromDateFilter || currentToDateFilter) {
+        //           filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+        //               const jobDate = new Date(jobSheet.job_sheet_date);
+                      
+        //               if (currentFromDateFilter && !currentToDateFilter) {
+        //                   const fromDate = new Date(currentFromDateFilter);
+        //                   return jobDate >= fromDate;
+        //               }
+                      
+        //               if (!currentFromDateFilter && currentToDateFilter) {
+        //                   const toDate = new Date(currentToDateFilter);
+        //                   toDate.setHours(23, 59, 59, 999);
+        //                   return jobDate <= toDate;
+        //               }
+                      
+
+        //               if (currentFromDateFilter && currentToDateFilter) {
+        //                   const fromDate = new Date(currentFromDateFilter);
+        //                   const toDate = new Date(currentToDateFilter);
+        //                   toDate.setHours(23, 59, 59, 999); 
+        //                   return jobDate >= fromDate && jobDate <= toDate;
+        //               }
+                      
+        //               return true;
+        //           });
+        //           console.log(`Filtered by date range: ${filteredJobSheets.length} job sheets`);
+        //       }
+    
+        //         if (!filteredJobSheets || filteredJobSheets.length === 0) {
+        //             tableBody.innerHTML = `
+        //                 <tr>
+        //                     <td colspan="18" class="text-center py-4">
+        //                         <div class="text-muted">
+        //                             <i class="fas fa-inbox" style="font-size: 48px;"></i>
+        //                             <p class="mt-2">No job sheets found${currentAssigneeFilter || currentFromDateFilter || currentToDateFilter ? ' with current filters' : ''}</p>
+        //                         </div>
+        //                     </td>
+        //                 </tr>
+        //             `;
+        //             updatePaginationControls(0, currentPage, itemsPerPage);
+        //             return;
+        //         }
+
+        //         const totalItems = filteredJobSheets.length;
+        //         const totalPages = Math.ceil(totalItems / itemsPerPage);
+        //         const startIndex = (currentPage - 1) * itemsPerPage;
+        //         const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        //         const paginatedJobSheets = filteredJobSheets.slice(startIndex, endIndex);
+
+        //         paginatedJobSheets.forEach((jobSheet) => {
+        //             const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+        //             const assigneeFullName = firstHistory?.assignee?.full_name || 'Not Assigned';
+                    
+        //             const row = document.createElement('tr');
+        //             row.setAttribute('data-job-id', jobSheet.id);
+        //             row.setAttribute('data-status', jobSheet.current_status || 'open');
+                    
+        //             const formattedDate = formatDate(jobSheet.job_sheet_date);
+        //             const serial_number_1 = jobSheet.product?.serial_number_1 || jobSheet.product?.serial_number_1 || 'N/A';
+        //             const mobileNumber = jobSheet.customer?.mobile_number || 'N/A';
+        //             const product_type = jobSheet.product?.product_type || 'N/A';
+        //             const customerName = jobSheet.customer?.full_name || jobSheet.customer?.full_name || 'Unassigned';
+        //             const serviceType = jobSheet.service_type || 'N/A';
+        //             const brand_name = jobSheet.product?.brand || 'N/A';
+        //             const model_name = jobSheet.product?.model_name || 'N/A';
+
+        //             row.innerHTML = `
+        //                 <td>
+        //                     <div class="mode-icon">
+        //                         <i class="fa fa-person-walking"></i>
+        //                     </div>
+        //                 </td>
+        //                 <td>${formattedDate}</td>
+        //                 <td>${jobSheet.job_sheet_number || 'N/A'}</td>
+        //                 <td>${serial_number_1}</td>
+        //                 <td>${mobileNumber}</td>
+        //                 <td>${product_type}</td>
+        //                 <td>${customerName}</td>
+        //                 <td><span class="${getStatusBadgeClass(jobSheet.current_status)}">${jobSheet.current_status || 'Open'}</span></td>
+        //                 <td>${jobSheet.tat_days || 0} day${jobSheet.tat_days !== 1 ? 's' : ''}</td>
+        //                 <td>${assigneeFullName}</td>
+        //                 <td>${serviceType}</td>
+        //                 <td>${brand_name}</td>
+        //                 <td>${model_name}</td>
+        //                 <td>
+        //                     <button class="next-btn">Next <i class="fas fa-step-forward"></i></button>
+        //                 </td>
+        //                 <td data-label="Action" class="text-center">
+        //                     <div class="dropdown">
+        //                         <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown">
+        //                             <i class="fas fa-ellipsis-v"></i>
+        //                         </button>
+        //                         <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+        //                             <li><a class="dropdown-item assign-link" href="#" data-bs-toggle="modal" data-bs-target="#assignModal" data-job-id="${jobSheet.id}"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+        //                              <li><a class="dropdown-item history-link" href="#" data-bs-toggle="modal" data-bs-target="#historyModal" data-job-id="${jobSheet.id}"><i class="fas fa-history me-2"></i> History</a></li>
+        //                             <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+        //                         </ul>
+        //                     </div>
+        //                 </td>
+        //             `;
+
+
+
+
+
+
+        //             const historyLink = row.querySelector('.history-link');
+        //             if (historyLink) {
+        //                 historyLink.addEventListener('click', function(e) {
+        //                 e.preventDefault();
+        //                 const jobId = this.getAttribute('data-job-id');
+        //                 console.log('=== JOB HISTORY FOR JOB ID:', jobId, '===');
+
+        //                 $("#modalJobSheetNumber_history").text(jobSheet.job_sheet_number || 'N/A');
+        //                 $("#modalCustomerName_history").text(jobSheet.customer?.full_name || 'N/A');
+         
+        //                 console.log('Customer:', jobSheet.customer?.full_name);
+        //                 console.log('Product:', jobSheet.product?.product_type, '-', jobSheet.product?.brand);
+        //                 console.log('Current Status:', jobSheet.current_status);
+        //                 console.log('Total History Entries:', jobSheet.history.length);
+        //                 console.log('====================================\n');
+                        
+        //                 jobSheet.history.forEach((historyEntry, index) => {
+        //                     console.log(`=== History Entry ${index + 1} of ${jobSheet.history.length} ===`);
+        //                     console.log('History ID:', historyEntry.id);
+        //                     console.log('Date:', historyEntry.created_at);
+        //                     console.log('Status:', historyEntry.status);
+        //                     console.log('Action By:', historyEntry.action_by?.full_name, `(ID: ${historyEntry.action_by?.id})`);
+        //                     console.log('Assignee:', historyEntry.assignee?.full_name, `(ID: ${historyEntry.assignee?.id})`);
+        //                     console.log('Remarks:', historyEntry.remarks || '(No remarks)');
+        //                     console.log('SMS to Assignee:', historyEntry.sms_sent_to_assignee ? 'Yes' : 'No');
+        //                     console.log('SMS to Customer:', historyEntry.sms_sent_to_customer ? 'Yes' : 'No');
+        //                     console.log('SMS Sent At:', historyEntry.sms_sent_at || 'Not sent');
+        //                     console.log('------------------------------------\n');
+        //                 });
+
+        //                 console.log('=== SUMMARY OF HISTORY ===');
+        //                 console.log('All history entries:', jobSheet.history);
+                        
+        //                 console.table(jobSheet.history.map(entry => ({
+        //                     ID: entry.id,
+        //                     Date: entry.created_at,
+        //                     Status: entry.status,
+        //                     'Action By': entry.action_by?.full_name,
+        //                     Assignee: entry.assignee?.full_name,
+        //                     Remarks: entry.remarks?.substring(0, 30) + (entry.remarks?.length > 30 ? '...' : '') || 'None'
+        //                 })));
+
+        //                 this.closest('.dropdown-menu').querySelector('.fa-history').setAttribute('data-jobhistory-id', jobId);
+        //             });
+        //         }
+
+
+        //           row.dataset.jobSheetId = jobSheet.id;
+        //           row.dataset.customerId = jobSheet.customer?.id;
+        //           row.dataset.productId = jobSheet.product?.id;
+        //           row.dataset.assigneeId = jobSheet.assignee?.id;
+
+        //           const assignLink = row.querySelector('.assign-link');
+        //           assignLink.addEventListener('click', function(e) {
+        //               e.preventDefault(); 
+                      
+        //               const jobId = this.getAttribute('data-job-id');
+        //               const row = this.closest('tr');
+        //               const jobSheetNumber = row.cells[2].textContent;
+        //               const customerName = row.cells[6].textContent;
+        //               const status = row.cells[7].querySelector('span').textContent;
+        //               const currentAssignee = row.cells[9].textContent;
+        //               const productType = row.cells[5].textContent;
+        //               const brand = row.cells[11].textContent;
+        //               const model = row.cells[12].textContent;
+        //               const serialNumber = row.cells[3].textContent;
+                      
+        //               console.log('Assigning Job:', {
+        //                   jobId: jobId,
+        //                   jobSheetNumber: jobSheetNumber,
+        //                   customerName: customerName,
+        //                   productType: productType,
+        //                   brand: brand,
+        //                   model: model,
+        //                   serialNumber: serialNumber,
+        //                   status: status,
+        //                   currentAssignee: currentAssignee
+        //               });
+                  
+        //             const modal = $('#assignModal');
+        //             modal.data('job-id', jobId);
+        //             modal.data('row-data', {
+        //                 jobSheetNumber: jobSheetNumber,
+        //                 customerName: customerName,
+        //                 status: status,
+        //                 currentAssignee: currentAssignee,
+        //                 productType: productType,
+        //                 brand: brand,
+        //                 model: model,
+        //                 serialNumber: serialNumber
+        //             });
+            
+        //           $('#modalJobSheetNumber').text(jobSheetNumber);
+        //           $('#modalCustomerName').text(customerName);
+        //           $('#modalCurrentStatus').text(status);
+        //           $('#modalCurrentAssignee').text(currentAssignee);
+        //           $('#modalNotes').val('');
+        //           $('#modalSmsAssignee').prop('checked', true);
+        //           $('#modalSmsCustomer').prop('checked', false);
+        //           $('#modalAssigneeSelect').val('');
+            
+        //           const branch_id = sessionStorage.getItem('selected_branch_id');
+        //           if (branch_id) {
+        //               $.ajax({
+        //                   url: 'https://demo.boseservicecenter.co.in/api/branch-users/',
+        //                   type: 'GET',
+        //                   data: { branch_id: branch_id },
+        //                   success: function(response) {
+        //                       $('#modalAssigneeSelect').find('option:not(:first)').remove();
+        //                       if (response.users && response.users.length > 0) {
+        //                           response.users.forEach(user => {
+        //                               $('#modalAssigneeSelect').append(
+        //                                   $('<option>', {
+        //                                       value: user.id,
+        //                                       text: user.full_name
+        //                                   })
+        //                               );
+        //                           });
+        //                       } else {
+        //                           const assignees = [
+        //                               { id: 1, name: 'Bapu Sonar' },
+        //                               { id: 2, name: 'Deepak Sahani' },
+        //                           ];
+        //                           assignees.forEach(assignee => {
+        //                               $('#modalAssigneeSelect').append(
+        //                                   $('<option>', {
+        //                                       value: assignee.id,
+        //                                       text: assignee.name
+        //                                   })
+        //                               );
+        //                           });
+        //                       }
+        //                   },
+        //                   error: function(xhr, status, error) {
+        //                       console.log('ERROR loading assignees:', error);
+        //                   }
+        //               });
+        //           }
+        //       });
+
+        //       tableBody.appendChild(row);
+        //   });
+
+        //     updatePaginationControls(totalItems, currentPage, itemsPerPage);
+        //     console.log(`Populated ${paginatedJobSheets.length} job sheets in the table (Page ${currentPage} of ${totalPages})`);
+        // }
+
+
+        // function populateJobSheetsTable(jobSheets, currentPage = 1, itemsPerPage = 10) {
+        //     const tableBody = document.getElementById('jobTable');
+        //     if (!tableBody) {
+        //         console.error('Table body element not found');
+        //         return;
+        //     }
+    
+        //     tableBody.innerHTML = '';
+            
+        //     allJobSheets = jobSheets || [];
+            
+        //     let filteredJobSheets = allJobSheets;
+            
+        //     const searchValue = searchInput.value.trim().toLowerCase();
+        //     const selectedOption = searchSelect.options[searchSelect.selectedIndex].text;
+    
+        //     if (searchValue) {
+        //         filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+        //             switch(selectedOption) {
+        //                 case 'Jobsheet No.':
+        //                     const jobSheetNumber = jobSheet.job_sheet_number || '';
+        //                     return jobSheetNumber.toLowerCase().includes(searchValue);
+                            
+        //                 case 'Name':
+        //                     const customerName = jobSheet.customer?.full_name || '';
+        //                     return customerName.toLowerCase().includes(searchValue);
+                            
+        //                 case 'Mobile No':
+        //                     const mobileNumber = jobSheet.customer?.mobile_number || '';
+        //                     return mobileNumber.includes(searchValue);
+                            
+        //                 case 'Email ID':
+        //                     const email = jobSheet.customer?.email || '';
+        //                     return email.toLowerCase().includes(searchValue);
+                            
+        //                 default:
+        //                     return true;
+        //             }
+        //         });
+        //         console.log(`Search filter applied (${selectedOption}: "${searchValue}"): ${filteredJobSheets.length} job sheets found`);
+        //     }
+    
+        //     if (currentAssigneeFilter) {
+        //         filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+        //             const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+        //             const assigneeId = firstHistory?.assignee?.id;
+        //             return assigneeId == currentAssigneeFilter;
+        //         });
+        //         console.log(`Filtered by assignee ${currentAssigneeFilter}: ${filteredJobSheets.length} job sheets`);
+        //     }
+            
+        //     if (currentFromDateFilter || currentToDateFilter) {
+        //         filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+        //             const jobDate = new Date(jobSheet.job_sheet_date);
+                    
+        //             if (currentFromDateFilter && !currentToDateFilter) {
+        //                 const fromDate = new Date(currentFromDateFilter);
+        //                 return jobDate >= fromDate;
+        //             }
+                    
+        //             if (!currentFromDateFilter && currentToDateFilter) {
+        //                 const toDate = new Date(currentToDateFilter);
+        //                 toDate.setHours(23, 59, 59, 999);
+        //                 return jobDate <= toDate;
+        //             }
+                    
+        //             if (currentFromDateFilter && currentToDateFilter) {
+        //                 const fromDate = new Date(currentFromDateFilter);
+        //                 const toDate = new Date(currentToDateFilter);
+        //                 toDate.setHours(23, 59, 59, 999); 
+        //                 return jobDate >= fromDate && jobDate <= toDate;
+        //             }
+                    
+        //             return true;
+        //         });
+        //         console.log(`Filtered by date range: ${filteredJobSheets.length} job sheets`);
+        //     }
+
+        //     if (!filteredJobSheets || filteredJobSheets.length === 0) {
+        //         let message = 'No job sheets found';
+        //         let filterMessage = '';
+                
+        //         const filterParts = [];
+        //         if (searchValue) {
+        //             filterParts.push(`search for "${searchValue}"`);
+        //         }
+        //         if (currentAssigneeFilter) {
+        //             filterParts.push('selected assignee');
+        //         }
+        //         if (currentFromDateFilter || currentToDateFilter) {
+        //             filterParts.push('date range');
+        //         }
+                
+        //         if (filterParts.length > 0) {
+        //             message = `No job sheets found with ${filterParts.join(', ')}`;
+        //         }
+                
+        //         tableBody.innerHTML = `
+        //             <tr>
+        //                 <td colspan="18" class="text-center py-4">
+        //                     <div class="text-muted">
+        //                         <i class="fas fa-inbox" style="font-size: 48px;"></i>
+        //                         <p class="mt-2">${message}</p>
+        //                     </div>
+        //                 </td>
+        //             </tr>
+        //         `;
+        //         updatePaginationControls(0, currentPage, itemsPerPage);
+        //         return;
+        //     }
+    
+        //     const totalItems = filteredJobSheets.length;
+        //     const totalPages = Math.ceil(totalItems / itemsPerPage);
+        //     const startIndex = (currentPage - 1) * itemsPerPage;
+        //     const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        //     const paginatedJobSheets = filteredJobSheets.slice(startIndex, endIndex);
+    
+        //     paginatedJobSheets.forEach((jobSheet) => {
+        //         const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+        //         const assigneeFullName = firstHistory?.assignee?.full_name || 'Not Assigned';
+                
+        //         const row = document.createElement('tr');
+        //         row.setAttribute('data-job-id', jobSheet.id);
+        //         row.setAttribute('data-status', jobSheet.current_status || 'open');
+                
+        //         const formattedDate = formatDate(jobSheet.job_sheet_date);
+        //         const serial_number_1 = jobSheet.product?.serial_number_1 || 'N/A';
+        //         const mobileNumber = jobSheet.customer?.mobile_number || 'N/A';
+        //         const product_type = jobSheet.product?.product_type || 'N/A';
+        //         const customerName = jobSheet.customer?.full_name || 'Unassigned';
+        //         const serviceType = jobSheet.service_type || 'N/A';
+        //         const brand_name = jobSheet.product?.brand || 'N/A';
+        //         const model_name = jobSheet.product?.model_name || 'N/A';
+
+        //         row.innerHTML = `
+        //             <td>
+        //                 <div class="mode-icon">
+        //                     <i class="fa fa-person-walking"></i>
+        //                 </div>
+        //             </td>
+        //             <td>${formattedDate}</td>
+        //             <td>${jobSheet.job_sheet_number || 'N/A'}</td>
+        //             <td>${serial_number_1}</td>
+        //             <td>${mobileNumber}</td>
+        //             <td>${product_type}</td>
+        //             <td>${customerName}</td>
+        //             <td><span class="${getStatusBadgeClass(jobSheet.current_status)}">${jobSheet.current_status || 'Open'}</span></td>
+        //             <td>${jobSheet.tat_days || 0} day${jobSheet.tat_days !== 1 ? 's' : ''}</td>
+        //             <td>${assigneeFullName}</td>
+        //             <td>${serviceType}</td>
+        //             <td>${brand_name}</td>
+        //             <td>${model_name}</td>
+        //             <td>
+        //                 <button class="next-btn">Next <i class="fas fa-step-forward"></i></button>
+        //             </td>
+        //             <td data-label="Action" class="text-center">
+        //                 <div class="dropdown">
+        //                     <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown">
+        //                         <i class="fas fa-ellipsis-v"></i>
+        //                     </button>
+        //                     <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+        //                         <li><a class="dropdown-item assign-link" href="#" data-bs-toggle="modal" data-bs-target="#assignModal" data-job-id="${jobSheet.id}"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+        //                         <li><a class="dropdown-item history-link" href="#" data-bs-toggle="modal" data-bs-target="#historyModal" data-job-id="${jobSheet.id}"><i class="fas fa-history me-2"></i> History</a></li>
+        //                         <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+        //                     </ul>
+        //                 </div>
+        //             </td>
+        //         `;
+
+        //             const historyLink = row.querySelector('.history-link');
+        //             if (historyLink) {
+        //             historyLink.addEventListener('click', function(e) {
+        //                 e.preventDefault();
+        //                 const jobId = this.getAttribute('data-job-id');
+        //                 console.log('=== JOB HISTORY FOR JOB ID:', jobId, '===');
+
+        //                 $("#modalJobSheetNumber_history").text(jobSheet.job_sheet_number || 'N/A');
+        //                 $("#modalCustomerName_history").text(jobSheet.customer?.full_name || 'N/A');
+            
+        //                 console.log('Customer:', jobSheet.customer?.full_name);
+        //                 console.log('Product:', jobSheet.product?.product_type, '-', jobSheet.product?.brand);
+        //                 console.log('Current Status:', jobSheet.current_status);
+        //                 console.log('Total History Entries:', jobSheet.history.length);
+        //                 console.log('====================================\n');
+                        
+        //                 jobSheet.history.forEach((historyEntry, index) => {
+        //                     console.log(`=== History Entry ${index + 1} of ${jobSheet.history.length} ===`);
+        //                     console.log('History ID:', historyEntry.id);
+        //                     console.log('Date:', historyEntry.created_at);
+        //                     console.log('Status:', historyEntry.status);
+        //                     console.log('Action By:', historyEntry.action_by?.full_name, `(ID: ${historyEntry.action_by?.id})`);
+        //                     console.log('Assignee:', historyEntry.assignee?.full_name, `(ID: ${historyEntry.assignee?.id})`);
+        //                     console.log('Remarks:', historyEntry.remarks || '(No remarks)');
+        //                     console.log('SMS to Assignee:', historyEntry.sms_sent_to_assignee ? 'Yes' : 'No');
+        //                     console.log('SMS to Customer:', historyEntry.sms_sent_to_customer ? 'Yes' : 'No');
+        //                     console.log('SMS Sent At:', historyEntry.sms_sent_at || 'Not sent');
+        //                     console.log('------------------------------------\n');
+        //                 });
+
+        //                 console.log('=== SUMMARY OF HISTORY ===');
+        //                 console.log('All history entries:', jobSheet.history);
+                        
+        //                 console.table(jobSheet.history.map(entry => ({
+        //                     ID: entry.id,
+        //                     Date: entry.created_at,
+        //                     Status: entry.status,
+        //                     'Action By': entry.action_by?.full_name,
+        //                     Assignee: entry.assignee?.full_name,
+        //                     Remarks: entry.remarks?.substring(0, 30) + (entry.remarks?.length > 30 ? '...' : '') || 'None'
+        //                 })));
+
+        //                     this.closest('.dropdown-menu').querySelector('.fa-history').setAttribute('data-jobhistory-id', jobId);
+        //                 });
+        //             }
+
+        //             row.dataset.jobSheetId = jobSheet.id;
+        //             row.dataset.customerId = jobSheet.customer?.id;
+        //             row.dataset.productId = jobSheet.product?.id;
+        //             row.dataset.assigneeId = jobSheet.assignee?.id;
+
+        //             const assignLink = row.querySelector('.assign-link');
+        //             assignLink.addEventListener('click', function(e) {
+        //             e.preventDefault(); 
+                    
+        //             const jobId = this.getAttribute('data-job-id');
+        //             const row = this.closest('tr');
+        //             const jobSheetNumber = row.cells[2].textContent;
+        //             const customerName = row.cells[6].textContent;
+        //             const status = row.cells[7].querySelector('span').textContent;
+        //             const currentAssignee = row.cells[9].textContent;
+        //             const productType = row.cells[5].textContent;
+        //             const brand = row.cells[11].textContent;
+        //             const model = row.cells[12].textContent;
+        //             const serialNumber = row.cells[3].textContent;
+                    
+        //             console.log('Assigning Job:', {
+        //                 jobId: jobId,
+        //                 jobSheetNumber: jobSheetNumber,
+        //                 customerName: customerName,
+        //                 productType: productType,
+        //                 brand: brand,
+        //                 model: model,
+        //                 serialNumber: serialNumber,
+        //                 status: status,
+        //                 currentAssignee: currentAssignee
+        //             });
+            
+        //             const modal = $('#assignModal');
+        //             modal.data('job-id', jobId);
+        //             modal.data('row-data', {
+        //                 jobSheetNumber: jobSheetNumber,
+        //                 customerName: customerName,
+        //                 status: status,
+        //                 currentAssignee: currentAssignee,
+        //                 productType: productType,
+        //                 brand: brand,
+        //                 model: model,
+        //                 serialNumber: serialNumber
+        //             });
+        
+        //             $('#modalJobSheetNumber').text(jobSheetNumber);
+        //             $('#modalCustomerName').text(customerName);
+        //             $('#modalCurrentStatus').text(status);
+        //             $('#modalCurrentAssignee').text(currentAssignee);
+        //             $('#modalNotes').val('');
+        //             $('#modalSmsAssignee').prop('checked', true);
+        //             $('#modalSmsCustomer').prop('checked', false);
+        //             $('#modalAssigneeSelect').val('');
+                
+        //                 const branch_id = sessionStorage.getItem('selected_branch_id');
+        //                 if (branch_id) {
+        //                     $.ajax({
+        //                         url: 'https://demo.boseservicecenter.co.in/api/branch-users/',
+        //                         type: 'GET',
+        //                         data: { branch_id: branch_id },
+        //                         success: function(response) {
+        //                             $('#modalAssigneeSelect').find('option:not(:first)').remove();
+        //                             if (response.users && response.users.length > 0) {
+        //                                 response.users.forEach(user => {
+        //                                     $('#modalAssigneeSelect').append(
+        //                                         $('<option>', {
+        //                                             value: user.id,
+        //                                             text: user.full_name
+        //                                         })
+        //                                     );
+        //                                 });
+        //                             } else {
+        //                                 const assignees = [
+        //                                     { id: 1, name: 'Bapu Sonar' },
+        //                                     { id: 2, name: 'Deepak Sahani' },
+        //                                 ];
+        //                                 assignees.forEach(assignee => {
+        //                                     $('#modalAssigneeSelect').append(
+        //                                         $('<option>', {
+        //                                             value: assignee.id,
+        //                                             text: assignee.name
+        //                                         })
+        //                                     );
+        //                                 });
+        //                             }
+        //                         },
+        //                         error: function(xhr, status, error) {
+        //                             console.log('ERROR loading assignees:', error);
+        //                         }
+        //                     });
+        //                 }
+        //             });
+
+        //             tableBody.appendChild(row);
+        //         });
+
+        //     updatePaginationControls(totalItems, currentPage, itemsPerPage);
+        //     console.log(`Populated ${paginatedJobSheets.length} job sheets in the table (Page ${currentPage} of ${totalPages})`);
+        // }
+
+            // document.getElementById('pageSize').addEventListener('change', function() {
+            //     const selectName = this.name;
+            //     const selectedValue = this.value;
+            //     const selectedText = this.options[this.selectedIndex].text;
+                
+            //     alert(`Select name: ${selectName}, Value: ${selectedValue}`);
+            // });
+
+            function populateJobSheetsTable(jobSheets, currentPage = 1, itemsPerPage = 10) {
+                const tableBody = document.getElementById('jobTable');
+                if (!tableBody) {
+                    console.error('Table body element not found');
+                    return;
+                }
+
+                tableBody.innerHTML = '';
+                
+                allJobSheets = jobSheets || [];
+                
+                let filteredJobSheets = allJobSheets;
+                
+                const searchValue = searchInput.value.trim().toLowerCase();
+                const selectedOption = searchSelect.options[searchSelect.selectedIndex].text;
+
+                if (searchValue) {
+                    filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+                        switch(selectedOption) {
+                            case 'Jobsheet No.':
+                                const jobSheetNumber = jobSheet.job_sheet_number || '';
+                                return jobSheetNumber.toLowerCase().includes(searchValue);
+                                
+                            case 'Name':
+                                const customerName = jobSheet.customer?.full_name || '';
+                                return customerName.toLowerCase().includes(searchValue);
+                                
+                            case 'Mobile No':
+                                const mobileNumber = jobSheet.customer?.mobile_number || '';
+                                return mobileNumber.includes(searchValue);
+                                
+                            case 'Email ID':
+                                const email = jobSheet.customer?.email || '';
+                                return email.toLowerCase().includes(searchValue);
+                                
+                            default:
+                                return true;
+                        }
+                    });
+                    console.log(`Search filter applied (${selectedOption}: "${searchValue}"): ${filteredJobSheets.length} job sheets found`);
+                }
+
+                    if (currentAssigneeFilter) {
+                        filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+                            const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+                            const assigneeId = firstHistory?.assignee?.id;
+                            return assigneeId == currentAssigneeFilter;
+                        });
+                        console.log(`Filtered by assignee ${currentAssigneeFilter}: ${filteredJobSheets.length} job sheets`);
+                    }
+                    
+                    if (currentFromDateFilter || currentToDateFilter) {
+                        filteredJobSheets = filteredJobSheets.filter(jobSheet => {
+                            const jobDate = new Date(jobSheet.job_sheet_date);
+                            
+                            if (currentFromDateFilter && !currentToDateFilter) {
+                                const fromDate = new Date(currentFromDateFilter);
+                                return jobDate >= fromDate;
+                            }
+                            
+                            if (!currentFromDateFilter && currentToDateFilter) {
+                                const toDate = new Date(currentToDateFilter);
+                                toDate.setHours(23, 59, 59, 999);
+                                return jobDate <= toDate;
+                            }
+                            
+                            if (currentFromDateFilter && currentToDateFilter) {
+                                const fromDate = new Date(currentFromDateFilter);
+                                const toDate = new Date(currentToDateFilter);
+                                toDate.setHours(23, 59, 59, 999); 
+                                return jobDate >= fromDate && jobDate <= toDate;
+                            }
+                            
+                            return true;
+                        });
+                        console.log(`Filtered by date range: ${filteredJobSheets.length} job sheets`);
+                    }
+
+                    if (!filteredJobSheets || filteredJobSheets.length === 0) {
+                        let message = 'No job sheets found';
+                        let filterMessage = '';
+                        
+                        const filterParts = [];
+                        if (searchValue) {
+                            filterParts.push(`search for "${searchValue}"`);
+                        }
+                        if (currentAssigneeFilter) {
+                            filterParts.push('selected assignee');
+                        }
+                        if (currentFromDateFilter || currentToDateFilter) {
+                            filterParts.push('date range');
+                        }
+                        
+                        if (filterParts.length > 0) {
+                            message = `No job sheets found with ${filterParts.join(', ')}`;
+                        }
+                        
+                        tableBody.innerHTML = `
+                            <tr>
+                                <td colspan="18" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="fas fa-inbox" style="font-size: 48px;"></i>
+                                        <p class="mt-2">${message}</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                        updatePaginationControls(0, currentPage, itemsPerPage);
+                        return;
+                    }
+
+                    const totalItems = filteredJobSheets.length;
+                    const totalPages = Math.ceil(totalItems / itemsPerPage);
+                    const startIndex = (currentPage - 1) * itemsPerPage;
+                    const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+                    const paginatedJobSheets = filteredJobSheets.slice(startIndex, endIndex);
+
+                    paginatedJobSheets.forEach((jobSheet) => {
+                    const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+                    const assigneeFullName = firstHistory?.assignee?.full_name || 'Not Assigned';
+                    
+                    const row = document.createElement('tr');
+                    row.setAttribute('data-job-id', jobSheet.id);
+                    row.setAttribute('data-status', jobSheet.current_status || 'open');
+                    
+                    const formattedDate = formatDate(jobSheet.job_sheet_date);
+                    const serial_number_1 = jobSheet.product?.serial_number_1 || 'N/A';
+                    const mobileNumber = jobSheet.customer?.mobile_number || 'N/A';
+                    const product_type = jobSheet.product?.product_type || 'N/A';
+                    const customerName = jobSheet.customer?.full_name || 'Unassigned';
+                    const serviceType = jobSheet.service_type || 'N/A';
+                    const brand_name = jobSheet.product?.brand || 'N/A';
+                    const model_name = jobSheet.product?.model_name || 'N/A';
+
+                    row.innerHTML = `
+                        <td>
+                            <div class="mode-icon">
+                                <i class="fa fa-person-walking"></i>
+                            </div>
+                        </td>
+                        <td>${formattedDate}</td>
+                        <td>${jobSheet.job_sheet_number || 'N/A'}</td>
+                        <td>${serial_number_1}</td>
+                        <td>${mobileNumber}</td>
+                        <td>${product_type}</td>
+                        <td>${customerName}</td>
+                        <td><span class="${getStatusBadgeClass(jobSheet.current_status)}">${jobSheet.current_status || 'Open'}</span></td>
+                        <td>${jobSheet.tat_days || 0} day${jobSheet.tat_days !== 1 ? 's' : ''}</td>
+                        <td>${assigneeFullName}</td>
+                        <td>${serviceType}</td>
+                        <td>${brand_name}</td>
+                        <td>${model_name}</td>
+                        <td>
+                            <button class="next-btn">Next <i class="fas fa-step-forward"></i></button>
+                        </td>
+                        <td data-label="Action" class="text-center">
+                            <div class="dropdown">
+                                <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                                    <li><a class="dropdown-item assign-link" href="#" data-bs-toggle="modal" data-bs-target="#assignModal" data-job-id="${jobSheet.id}"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                                    <li><a class="dropdown-item history-link" href="#" data-bs-toggle="modal" data-bs-target="#historyModal" data-job-id="${jobSheet.id}"><i class="fas fa-history me-2"></i> History</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    `;
+
+                    const historyLink = row.querySelector('.history-link');
+                    if (historyLink) {
+                        historyLink.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const jobId = this.getAttribute('data-job-id');
+                            console.log('=== JOB HISTORY FOR JOB ID:', jobId, '===');
+
+                            $("#modalJobSheetNumber_history").text(jobSheet.job_sheet_number || 'N/A');
+                            $("#modalCustomerName_history").text(jobSheet.customer?.full_name || 'N/A');
+                
+                            console.log('Customer:', jobSheet.customer?.full_name);
+                            console.log('Product:', jobSheet.product?.product_type, '-', jobSheet.product?.brand);
+                            console.log('Current Status:', jobSheet.current_status);
+                            console.log('Total History Entries:', jobSheet.history.length);
+                            console.log('====================================\n');
+                            
+                            jobSheet.history.forEach((historyEntry, index) => {
+                                console.log(`=== History Entry ${index + 1} of ${jobSheet.history.length} ===`);
+                                console.log('History ID:', historyEntry.id);
+                                console.log('Date:', historyEntry.created_at);
+                                console.log('Status:', historyEntry.status);
+                                console.log('Action By:', historyEntry.action_by?.full_name, `(ID: ${historyEntry.action_by?.id})`);
+                                console.log('Assignee:', historyEntry.assignee?.full_name, `(ID: ${historyEntry.assignee?.id})`);
+                                console.log('Remarks:', historyEntry.remarks || '(No remarks)');
+                                console.log('SMS to Assignee:', historyEntry.sms_sent_to_assignee ? 'Yes' : 'No');
+                                console.log('SMS to Customer:', historyEntry.sms_sent_to_customer ? 'Yes' : 'No');
+                                console.log('SMS Sent At:', historyEntry.sms_sent_at || 'Not sent');
+                                console.log('------------------------------------\n');
+                            });
+
+                            console.log('=== SUMMARY OF HISTORY ===');
+                            console.log('All history entries:', jobSheet.history);
+                            
+                            console.table(jobSheet.history.map(entry => ({
+                                ID: entry.id,
+                                Date: entry.created_at,
+                                Status: entry.status,
+                                'Action By': entry.action_by?.full_name,
+                                Assignee: entry.assignee?.full_name,
+                                Remarks: entry.remarks?.substring(0, 30) + (entry.remarks?.length > 30 ? '...' : '') || 'None'
+                            })));
+
+                            this.closest('.dropdown-menu').querySelector('.fa-history').setAttribute('data-jobhistory-id', jobId);
+                        });
+                    }
+
+                    row.dataset.jobSheetId = jobSheet.id;
+                    row.dataset.customerId = jobSheet.customer?.id;
+                    row.dataset.productId = jobSheet.product?.id;
+                    row.dataset.assigneeId = jobSheet.assignee?.id;
+
+                    const assignLink = row.querySelector('.assign-link');
+                    assignLink.addEventListener('click', function(e) {
+                        e.preventDefault(); 
+                        
+                        const jobId = this.getAttribute('data-job-id');
+                        const row = this.closest('tr');
+                        const jobSheetNumber = row.cells[2].textContent;
+                        const customerName = row.cells[6].textContent;
+                        const status = row.cells[7].querySelector('span').textContent;
+                        const currentAssignee = row.cells[9].textContent;
+                        const productType = row.cells[5].textContent;
+                        const brand = row.cells[11].textContent;
+                        const model = row.cells[12].textContent;
+                        const serialNumber = row.cells[3].textContent;
+                    
+                        console.log('Assigning Job:', {
+                            jobId: jobId,
+                            jobSheetNumber: jobSheetNumber,
+                            customerName: customerName,
+                            productType: productType,
+                            brand: brand,
+                            model: model,
+                            serialNumber: serialNumber,
+                            status: status,
+                            currentAssignee: currentAssignee
+                        });
+    
+                        const modal = $('#assignModal');
+                        modal.data('job-id', jobId);
+                        modal.data('row-data', {
+                            jobSheetNumber: jobSheetNumber,
+                            customerName: customerName,
+                            status: status,
+                            currentAssignee: currentAssignee,
+                            productType: productType,
+                            brand: brand,
+                            model: model,
+                            serialNumber: serialNumber
+                        });
+
+                        $('#modalJobSheetNumber').text(jobSheetNumber);
+                        $('#modalCustomerName').text(customerName);
+                        $('#modalCurrentStatus').text(status);
+                        $('#modalCurrentAssignee').text(currentAssignee);
+                        $('#modalNotes').val('');
+                        $('#modalSmsAssignee').prop('checked', true);
+                        $('#modalSmsCustomer').prop('checked', false);
+                        $('#modalAssigneeSelect').val('');
+                
+                        const branch_id = sessionStorage.getItem('selected_branch_id');
+                        if (branch_id) {
+                            $.ajax({
+                                url: 'https://demo.boseservicecenter.co.in/api/branch-users/',
+                                type: 'GET',
+                                data: { branch_id: branch_id },
+                                success: function(response) {
+                                    $('#modalAssigneeSelect').find('option:not(:first)').remove();
+                                    if (response.users && response.users.length > 0) {
+                                        response.users.forEach(user => {
+                                            $('#modalAssigneeSelect').append(
+                                                $('<option>', {
+                                                    value: user.id,
+                                                    text: user.full_name
+                                                })
+                                            );
+                                        });
+                                        } else {
+                                            const assignees = [
+                                                { id: 1, name: 'Bapu Sonar' },
+                                                { id: 2, name: 'Deepak Sahani' },
+                                            ];
+                                            assignees.forEach(assignee => {
+                                                $('#modalAssigneeSelect').append(
+                                                    $('<option>', {
+                                                        value: assignee.id,
+                                                        text: assignee.name
+                                                    })
+                                                );
+                                            });
+                                        }
+                                    },
+                                    error: function(xhr, status, error) {
+                                        console.log('ERROR loading assignees:', error);
+                                    }
+                                });
+                            }
+                        });
+
+                        tableBody.appendChild(row);
+                    });
+
+                    const pageSizeSelect = document.getElementById('pageSize');
+                    if (pageSizeSelect) {
+                        const newPageSizeSelect = pageSizeSelect.cloneNode(true);
+                        pageSizeSelect.parentNode.replaceChild(newPageSizeSelect, pageSizeSelect);
+                        
+                        newPageSizeSelect.addEventListener('change', function() {
+                            const selectName = this.name;
+                            const selectedValue = this.value;
+                            const selectedText = this.options[this.selectedIndex].text;
+                            
+                            const newItemsPerPage = parseInt(selectedValue);
+                            populateJobSheetsTable(allJobSheets, 1, newItemsPerPage);
+                        });
+                        
+                        newPageSizeSelect.value = itemsPerPage;
+                    }
+
+                    updatePaginationControls(totalItems, currentPage, itemsPerPage);
+                    console.log(`Populated ${paginatedJobSheets.length} job sheets in the table (Page ${currentPage} of ${totalPages})`);
+                }
+
+// =============================================================================================end filter========================================================================================
+
+
+        function populateUserDropdown(users) {
+            const $select = $('select[name="filter_assignee_user"]');
+            
+            $select.empty().append('<option value="">Select</option>');
+
+            users.forEach(user => {
+                $select.append(
+                    `<option value="${user.id}">${user.full_name}</option>`
+                );
+            });
+
+            const storedUserId = sessionStorage.getItem("assigned_id");
+            if (storedUserId) {
+                $select.val(storedUserId);
+                currentAssigneeFilter = storedUserId;
+                applyAssigneeFilter();
+            }
+
+            $select.on('change', function() {
+                const selectedUserId = $(this).val();
+                const selectedUserName = $(this).find('option:selected').text();
+                
+                if (selectedUserId && selectedUserId !== 'All Users' && selectedUserId !== '') {
+                    console.log('Selected User ID:', selectedUserId, 'Name:', selectedUserName);
+                    
+                    const userData = {
+                        id: selectedUserId,
+                        name: selectedUserName
+                    };
+                    sessionStorage.setItem("assigned_user", JSON.stringify(userData));
+                    sessionStorage.setItem("assigned_id", selectedUserId);
+                    currentAssigneeFilter = selectedUserId;
+                } else {
+                    console.log('No user selected or invalid selection');
+                    sessionStorage.removeItem("assigned_user");
+                    sessionStorage.removeItem("assigned_id");
+                    currentAssigneeFilter = null;
+                }
+                
+                applyAssigneeFilter();
+            });
+        }
+
+        
+
+            function applyAssigneeFilter() {
+                currentGlobalPage = 1; 
+                if (currentAssigneeFilter) {
+                    console.log(`Applying filter for assignee: ${currentAssigneeFilter}`);
+                    const tableBody = document.getElementById('jobTable');
+                    if (tableBody) {
+                        tableBody.innerHTML = `
+                            <tr>
+                                <td colspan="18" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                                        Loading filtered job sheets...
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }
+
+                setTimeout(() => {
+                    populateJobSheetsTable(allJobSheets, currentGlobalPage, 10);
+                }, 100);
+            }
+
+              function clearAssigneeFilter() {
+                  currentAssigneeFilter = null;
+                  sessionStorage.removeItem("assigned_user");
+                  sessionStorage.removeItem("assigned_id");
+                  
+                  const $select = $('select[name="filter_assignee_user"]');
+                  $select.val('');
+                  
+                  applyAssigneeFilter();
+              }
+
+              function clearDateFilter() {
+                  currentFromDateFilter = null;
+                  currentToDateFilter = null;
+                  $("input[name='from_date']").val('');
+                  $("input[name='to_date']").val('');
+                  applyDateFilter();
+              }
+
+              function getFilteredJobSheets() {
+                  let filtered = allJobSheets;
+                  
+                  if (currentAssigneeFilter) {
+                      filtered = filtered.filter(jobSheet => {
+                          const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+                          const assigneeId = firstHistory?.assignee?.id;
+                          return assigneeId == currentAssigneeFilter;
+                      });
+                  }
+    
+                  if (currentFromDateFilter || currentToDateFilter) {
+                      filtered = filtered.filter(jobSheet => {
+                          const jobDate = new Date(jobSheet.job_sheet_date);
+                          
+                          if (currentFromDateFilter && !currentToDateFilter) {
+                              const fromDate = new Date(currentFromDateFilter);
+                              return jobDate >= fromDate;
+                          }
+                          
+                          if (!currentFromDateFilter && currentToDateFilter) {
+                              const toDate = new Date(currentToDateFilter);
+                              toDate.setHours(23, 59, 59, 999);
+                              return jobDate <= toDate;
+                          }
+                          
+                          if (currentFromDateFilter && currentToDateFilter) {
+                              const fromDate = new Date(currentFromDateFilter);
+                              const toDate = new Date(currentToDateFilter);
+                              toDate.setHours(23, 59, 59, 999);
+                              return jobDate >= fromDate && jobDate <= toDate;
+                          }
+                          
+                          return true;
+                      });
+                  }
+                  
+                  return filtered;
+              }
+
+                function generatePageNumbers(currentPage, totalPages) {
+                    let pagesHTML = '';
+                    
+                    if (totalPages <= 7) {
+                        for (let i = 1; i <= totalPages; i++) {
+                            pagesHTML += `
+                                <li class="page-item ${currentPage === i ? 'active' : ''}">
+                                    <button class="page-link" onclick="changePage(${i})">${i}</button>
+                                </li>
+                            `;
+                        }
+                    } else {
+                        pagesHTML += `
+                            <li class="page-item ${currentPage === 1 ? 'active' : ''}">
+                                <button class="page-link" onclick="changePage(1)">1</button>
+                            </li>
+                        `;
+                    
+                        let startPage, endPage;
+                    
+                        if (currentPage <= 3) {
+                            startPage = 2;
+                            endPage = Math.min(4, totalPages);
+                            
+                            for (let i = startPage; i <= endPage; i++) {
+                                if (i < totalPages) { 
+                                    pagesHTML += `
+                                        <li class="page-item ${currentPage === i ? 'active' : ''}">
+                                            <button class="page-link" onclick="changePage(${i})">${i}</button>
+                                        </li>
+                                    `;
+                                }
+                            }
+                        
+                            if (totalPages > 5) {
+                                pagesHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                            }
+                        
+                            if (totalPages > 1) {
+                                pagesHTML += `
+                                    <li class="page-item ${currentPage === totalPages ? 'active' : ''}">
+                                        <button class="page-link" onclick="changePage(${totalPages})">${totalPages}</button>
+                                    </li>
+                                `;
+                            }
+                        } else if (currentPage >= totalPages - 2) {
+                            pagesHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                            
+                            startPage = Math.max(totalPages - 3, 2);
+                            endPage = totalPages - 1;
+                            
+                            for (let i = startPage; i <= endPage; i++) {
+                                pagesHTML += `
+                                    <li class="page-item ${currentPage === i ? 'active' : ''}">
+                                        <button class="page-link" onclick="changePage(${i})">${i}</button>
+                                    </li>
+                                `;
+                            }
+                        
+                            pagesHTML += `
+                                <li class="page-item ${currentPage === totalPages ? 'active' : ''}">
+                                    <button class="page-link" onclick="changePage(${totalPages})">${totalPages}</button>
+                                </li>
+                            `;
+                        } else {
+                            pagesHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                            
+                            startPage = currentPage - 1;
+                            endPage = currentPage + 1;
+                            
+                            for (let i = startPage; i <= endPage; i++) {
+                                pagesHTML += `
+                                    <li class="page-item ${currentPage === i ? 'active' : ''}">
+                                        <button class="page-link" onclick="changePage(${i})">${i}</button>
+                                    </li>
+                                `;
+                            }
+                            
+                            pagesHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                            
+                            pagesHTML += `
+                                <li class="page-item ${currentPage === totalPages ? 'active' : ''}">
+                                    <button class="page-link" onclick="changePage(${totalPages})">${totalPages}</button>
+                                </li>
+                            `;
+                        }
+                    }
+                    
+                    return pagesHTML;
+                }
+
+                function updatePaginationControls(totalItems, currentPage, itemsPerPage) {
+                    const totalPages = Math.ceil(totalItems / itemsPerPage);
+                    
+                    let paginationContainer = document.getElementById('paginationContainer');
+                    if (!paginationContainer) {
+                        paginationContainer = document.createElement('div');
+                        paginationContainer.id = 'paginationContainer';
+                        paginationContainer.className = 'pagination-container d-flex justify-content-between align-items-center mt-3';
+                        
+                        const tableContainer = document.querySelector('.table-responsive') || document.getElementById('jobTable').closest('.container, .row, .col');
+                        if (tableContainer) {
+                            tableContainer.parentNode.insertBefore(paginationContainer, tableContainer.nextSibling);
+                        }
+                    }
+
+                  const startItem = totalItems > 0 ? ((currentPage - 1) * itemsPerPage) + 1 : 0;
+                  const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+                  
+                  paginationContainer.innerHTML = `
+                      <div class="d-flex align-items-center">
+                          <button class="btn btn-outline-primary export-btn me-3" onclick="exportJobSheets()" style="line-height: 30px;
+                          padding: 0 10px;font-size: 12px;border: 1px solid #04696e;color: #04696e;background-color: white;
+                          border-radius: 4px;margin-right: 5px;
+                          cursor: pointer;text-transform: uppercase;
+                          letter-spacing: .2px;">
+                              <i class="fas fa-file-export me-2"></i>Export
+                          </button>
+
+                          <div class="pagination-info">
+                              Showing ${startItem} to ${endItem} of ${totalItems} entries
+                          </div>
+                      </div>
+
+                      <nav aria-label="Job sheets pagination">
+                          <ul class="pagination mb-0">
+                              <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                                  <button class="page-link prev-next-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                                      Prev
+                                  </button>
+                              </li>
+                              
+                              ${generatePageNumbers(currentPage, totalPages)}
+                              
+                              <li class="page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}">
+                                  <button class="page-link prev-next-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}>
+                                      Next
+                                  </button>
+                              </li>
+                          </ul>
+                      </nav>
+                  `;
+              }
+
+          function changePage(pageNumber) {
+              const itemsPerPage = 10;
+              const filteredJobSheets = getFilteredJobSheets();
+              const totalPages = Math.ceil(filteredJobSheets.length / itemsPerPage);
+              
+              if (pageNumber < 1 || pageNumber > totalPages || totalPages === 0) {
+                  console.log('Invalid page number or no data available');
+                  return;
+              }
+              
+              currentGlobalPage = pageNumber;
+              populateJobSheetsTable(allJobSheets, currentGlobalPage, itemsPerPage);
+          }
+
+          function changeItemsPerPage(itemsPerPage) {
+              currentGlobalPage = 1;
+              populateJobSheetsTable(allJobSheets, currentGlobalPage, parseInt(itemsPerPage));
+          }
+
+          function exportJobSheets() {
+              console.log('Export button clicked');
+              
+              const filteredJobSheets = getFilteredJobSheets();
+              
+              if (filteredJobSheets.length === 0) {
+                  alert('No data to export');
+                  return;
+              }
+              
+              exportToCSV(filteredJobSheets);
+          }
+
+          function exportToCSV(jobSheets) {
+              const headers = [
+                  'Job Sheet Date',
+                  'Job Sheet Number', 
+                  'Serial Number',
+                  'Mobile Number',
+                  'Product Type',
+                  'Customer Name',
+                  'Status',
+                  'TAT Days',
+                  'Assignee',
+                  'Service Type',
+                  'Brand',
+                  'Model'
+              ];
+              
+              let filename = `job-sheets-export-${new Date().toISOString().split('T')[0]}`;
+              
+              if (currentAssigneeFilter) {
+                  const $select = $('select[name="filter_assignee_user"]');
+                  const selectedUserName = $select.find('option:selected').text();
+                  filename += `-${selectedUserName.replace(/\s+/g, '-')}`;
+              }
+              
+              if (currentFromDateFilter || currentToDateFilter) {
+                  filename += `-${currentFromDateFilter || 'start'}-to-${currentToDateFilter || 'end'}`;
+              }
+              
+              const rows = jobSheets.map(jobSheet => {
+                  const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+                  const assigneeFullName = firstHistory?.assignee?.full_name || 'Not Assigned';
+                  
+                  return [
+                      formatDate(jobSheet.job_sheet_date),
+                      jobSheet.job_sheet_number || 'N/A',
+                      jobSheet.product?.serial_number_1 || 'N/A',
+                      jobSheet.customer?.mobile_number || 'N/A',
+                      jobSheet.product?.product_type || 'N/A',
+                      jobSheet.customer?.full_name || 'Unassigned',
+                      jobSheet.current_status || 'Open',
+                      jobSheet.tat_days || 0,
+                      assigneeFullName,
+                      jobSheet.service_type || 'N/A',
+                      jobSheet.product?.brand || 'N/A',
+                      jobSheet.product?.model_name || 'N/A'
+                  ];
+              });
+              
+              let csvContent = headers.join(',') + '\n';
+              rows.forEach(row => {
+                  const escapedRow = row.map(field => {
+                      if (typeof field === 'string' && (field.includes(',') || field.includes('"') || field.includes('\n'))) {
+                          return '"' + field.replace(/"/g, '""') + '"';
+                      }
+                      return field;
+                  });
+                  csvContent += escapedRow.join(',') + '\n';
+              });
+              
+              const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+              const link = document.createElement('a');
+              const url = URL.createObjectURL(blob);
+              
+              link.setAttribute('href', url);
+              link.setAttribute('download', `${filename}.csv`);
+              link.style.visibility = 'hidden';
+              
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              
+              showExportSuccessMessage();
+          }
+
+          function showExportSuccessMessage() {
+              const toastHTML = `
+                  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                      <div id="exportToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                          <div class="toast-header bg-success text-white">
+                              <i class="fas fa-check-circle me-2"></i>
+                              <strong class="me-auto">Export Successful</strong>
+                              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                          </div>
+                          <div class="toast-body">
+                              Job sheets exported successfully. Download should start automatically.
+                          </div>
+                      </div>
+                  </div>
+              `;
+
+              document.body.insertAdjacentHTML('beforeend', toastHTML);
+              
+              const toastElement = document.getElementById('exportToast');
+              const toast = new bootstrap.Toast(toastElement, {
+                  autohide: true,
+                  delay: 3000
+              });
+              toast.show();
+              
+              toastElement.addEventListener('hidden.bs.toast', function() {
+                  toastElement.remove();
+              });
+          }
+
+          $(document).ready(function() {
+              $('#clearFilterBtn').on('click', function() {
+                  clearAssigneeFilter();
+                  $(this).hide();
+              });
+              
+              $('select[name="filter_assignee_user"]').on('change', function() {
+                  if ($(this).val()) {
+                      $('#clearFilterBtn').show();
+                  } else {
+                      $('#clearFilterBtn').hide();
+                  }
+              });
+              
+              $('#clearDateFilterBtn').on('click', function() {
+                  clearDateFilter();
+              });
+          });
+
+          const paginationStyles = `
+              <style>
+              .pagination-container {
+                  padding: 15px;
+                  background-color: #f8f9fa;
+                  border-radius: 5px;
+                  border: 1px solid #dee2e6;
+                  font-family: Arial, sans-serif;
+              }
+
+              .pagination-info {
+                  color: #666;
+                  font-size: 14px;
+                  font-weight: 500;
+              }
+
+              .export-btn {
+                  padding: 6px 16px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  border-radius: 4px;
+                  border: 1px solid #007bff;
+                  color: #007bff;
+                  background-color: transparent;
+                  transition: all 0.2s;
+                  display: flex;
+                  align-items: center;
+              }
+
+              .export-btn:hover {
+                  background-color: #007bff;
+                  color: white;
+              }
+
+              .export-btn:active {
+                  transform: translateY(1px);
+              }
+
+              .pagination {
+                  margin: 0;
+                  gap: 4px;
+              }
+
+              .page-item {
+                  margin: 0;
+              }
+
+              .page-link {
+                  color: #333;
+                  border: 1px solid #ddd;
+                  padding: 6px 12px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  border-radius: 3px;
+                  background-color: white;
+                  min-width: 36px;
+                  text-align: center;
+                  transition: all 0.2s;
+              }
+
+              .page-link:hover {
+                  color: #333;
+                  background-color: #f5f5f5;
+                  border-color: #ddd;
+                  text-decoration: none;
+              }
+
+              .page-item.active .page-link {
+                  background-color: #007bff;
+                  border-color: #007bff;
+                  color: white;
+              }
+
+              .page-item.disabled .page-link {
+                  color: #999;
+                  background-color: #f8f9fa;
+                  border-color: #ddd;
+                  cursor: not-allowed;
+              }
+
+              .page-item.disabled .page-link:hover {
+                  background-color: #f8f9fa;
+              }
+
+              .prev-next-btn {
+                  padding: 6px 16px !important;
+                  font-weight: 500;
+              }
+
+              .page-item.disabled .page-link:not(.prev-next-btn) {
+                  background-color: transparent;
+                  border: none;
+                  color: #666;
+                  padding: 6px 8px;
+                  cursor: default;
+              }
+
+              @media (max-width: 768px) {
+                  .pagination-container {
+                      flex-direction: column;
+                      gap: 15px;
+                      align-items: stretch !important;
+                  }
+                  
+                  .pagination-info {
+                      text-align: center;
+                      margin-top: 10px;
+                  }
+                  
+                  .export-btn {
+                      align-self: center;
+                      margin-right: 0 !important;
+                  }
+                  
+                  .pagination {
+                      justify-content: center;
+                  }
+              }
+              </style>
+          `;
+
+          if (!document.querySelector('style[data-pagination-styles]')) {
+              const styleElement = document.createElement('style');
+              styleElement.setAttribute('data-pagination-styles', 'true');
+              styleElement.textContent = paginationStyles;
+              document.head.appendChild(styleElement);
+          }
+
+
+          const branch_ids = sessionStorage.getItem('selected_branch_id');
+
+          $.ajax({
+              url: 'https://demo.boseservicecenter.co.in/api/branch-users/',
+              type: 'GET',
+              data: { branch_id: branch_ids },
+              success: function(response) {
+                  console.log('SUCCESS: Users loaded', response);
+                  populateUserDropdown(response.users);
+                  
+                  const storedUserId = sessionStorage.getItem("assigned_id");
+                  if (storedUserId) {
+                        $('select[name="filter_assignee_user"]').val(storedUserId).trigger('change');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('ERROR:', error);
+                    console.log('Status:', status);
+                    console.log('Response:', xhr.responseText);
+                }
+            });
+
+
+            
+
+// =====================================================================toast message=================================================================
+
+              function showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = 'simple-toast';
+                toast.textContent = message; 
+                const styles = {
+                  'error': {
+                      backgroundColor: '#f44336',
+                      color: 'white'
+                  },
+                  'success': {
+                      backgroundColor: '#4CAF50',
+                      color: 'white'
+                  },
+                  'warning': {
+                      backgroundColor: '#ff9800',
+                      color: 'white'
+                  },
+                  'info': {
+                      backgroundColor: '#2196F3',
+                      color: 'white'
+                  }
+              };
+              
+              const typeStyles = styles[type] || styles.info;
+              Object.assign(toast.style, typeStyles);
+              
+              Object.assign(toast.style, {
+                  position: 'fixed',
+                  top: '20px',
+                  right: '20px',
+                  padding: '12px 20px',
+                  borderRadius: '4px',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                  zIndex: '9999',
+                  maxWidth: '300px',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  transition: 'all 0.3s ease',
+                  transform: 'translateX(120%)'
+              });
+              
+              document.body.appendChild(toast);
+              
+              requestAnimationFrame(() => {
+                  toast.style.transform = 'translateX(0)';
+              });
+              
+              setTimeout(() => {
+                  toast.style.transform = 'translateX(120%)';
+                  setTimeout(() => {
+                      if (toast.parentNode) {
+                          document.body.removeChild(toast);
+                      }
+                  }, 300);
+              }, 3000);
+          }
+
+      
+
+
+
+        $('#modalAssignBtn').on('click', function() {
+            const modal = $('#assignModal');
+            const jobSheetId = modal.data('job-id');
+            const assigneeId = $('#modalAssigneeSelect').val();
+            
+            const remarks = $("textarea[name='remark_area']").val();
+            
+            const smsAssignee = $('#modalSmsAssignee').is(':checked') ? 1 : 0;
+            const smsCustomer = $('#modalSmsCustomer').is(':checked') ? 1 : 0;
+            
+            if (!assigneeId) {
+                showToast('Please select an assignee', 'warning');
+                return;
+            }
+            
+            const assignData = {
+                job_sheet_id: jobSheetId,
+                assignee_id: parseInt(assigneeId),
+                remarks: remarks || '',
+                sms_sent_to_assignee: smsAssignee,
+                sms_sent_to_customer: smsCustomer
+            };
+            
+            console.log('Sending assign data:', assignData);
+            
+            $.ajax({
+                url: 'https://demo.boseservicecenter.co.in/create_jobsheet_history',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(assignData),
+                success: function(response) {
+                    console.log('Assignment successful:', response);
+                    
+                    if (response.error) {
+                        console.error('API returned error:', response.error);
+                        showToast('Error: ' + response.error, 'error');
+                        return;
+                    }
+                
+                    const modalElement = document.getElementById('assignModal');
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                    modalInstance.hide();
+                    
+                    showToast('Job assigned successfully!', 'success');
+
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500); 
+
+                    
+
+                },
+                  error: function(xhr, status, error) {
+                      console.log('Assignment failed:', error);
+                      console.log('Status:', status);
+                      console.log('Response:', xhr.responseText);
+                    
+                        try {
+                            const errorResponse = JSON.parse(xhr.responseText);
+                            console.log('Error details:', errorResponse);
+                            
+                            if (errorResponse.errors && errorResponse.errors.remarks) {
+                                showToast('Remarks error: ' + errorResponse.errors.remarks, 'error');
+                            } else if (errorResponse.message) {
+                                showToast('Error: ' + errorResponse.message, 'error');
+                            } else {
+                                showToast('Failed to assign job. Please try again.', 'error');
+                            }
+                        } catch (e) {
+                            showToast('Failed to assign job. Please try again.', 'error');
+                        }
+                    }
+                });
+            });
+
+
+
+              $("#close_model").on('click', function() {
+                  $('.modal').removeClass('show');
+                  $('.modal-backdrop').remove();
+                  $('body').removeClass('modal-open');
+              });
+
+
+              $("#close_models_btn").on('click',function(){
+                  $('.modal').removeClass('show');
+                  $('.modal-backdrop').remove();
+                  $('body').removeClass('modal-open');
+              });
+
+
+
+            function fetchAndPopulateJobSheets() {
+                const branchId = sessionStorage.getItem('selected_branch_id');
+                
+                if (!branchId) {
+                    console.error('Branch ID not found in sessionStorage');
+                    alert('Please select a branch first');
+                    return;
+                }
+                
+                console.log('Fetching job sheets for branch ID:', branchId);
+                
+                addInstagramLoader();
+                showInstagramLoader(true);
+                
+                const apiUrl = `https://demo.boseservicecenter.co.in/api/jobsheets/branch/${branchId}/`;
+                
+                const jobSheetFilter = document.getElementById('jobSheetFilter') ? 
+                                      document.getElementById('jobSheetFilter').value : '';
+                
+                let url = apiUrl;
+                if (jobSheetFilter) {
+                    url += `?job_sheet_id=${encodeURIComponent(jobSheetFilter)}`;
+                }
+    
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        showInstagramLoader(false);
+                        
+                        if (response.status === 'success') {
+                            console.log('Successfully fetched job sheets:', response.total_records, 'records found');
+                            
+                            populateJobSheetsTable(response.data);
+                            
+                            updateSummaryElements(response);
+                            
+                        } else {
+                            console.error('API Error:', response.message);
+                            alert('Error: ' + response.message);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+
+                        showInstagramLoader(false);
+                        
+                        console.error('AJAX Error:', {
+                            status: xhr.status,
+                            statusText: xhr.statusText,
+                            error: error,
+                            responseText: xhr.responseText
+                        });
+                        
+                        let errorMessage = 'Failed to fetch job sheets';
+                        if (xhr.status === 404) {
+                            errorMessage = 'Branch not found';
+                        } else if (xhr.status === 403) {
+                            errorMessage = 'Access denied. Please login again.';
+                          } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                              errorMessage = xhr.responseJSON.message;
+                          }
+                          
+                          alert('Error: ' + errorMessage);
+                      }
+                  });
+              }
+
+
+              function updateSummaryElements(response) {
+                  const branchNameElement = document.getElementById('branchName');
+                  if (branchNameElement && response.branch_info) {
+                      branchNameElement.textContent = response.branch_info.name;
+                  }
+                  
+                  const totalCountElement = document.getElementById('totalJobSheetsCount');
+                  if (totalCountElement) {
+                      totalCountElement.textContent = response.total_records;
+                  }
+
+                  const pageTitle = document.getElementById('pageTitle');
+                  if (pageTitle && response.branch_info) {
+                      pageTitle.textContent = `Job Sheets - ${response.branch_info.name}`;
+                  }
+              }
+
+
+              $(document).ready(function() {
+                  if (sessionStorage.getItem('selected_branch_id')) {
+                      fetchAndPopulateJobSheets();
+                  }
+                  
+                    const refreshButton = document.getElementById('refreshButton');
+                    if (refreshButton) {
+                        refreshButton.addEventListener('click', fetchAndPopulateJobSheets);
+                    }
+                    
+                    const filterButton = document.getElementById('filterButton');
+                    if (filterButton) {
+                        filterButton.addEventListener('click', fetchAndPopulateJobSheets);
+                    }
+                });
+
+              window.fetchAndPopulateJobSheets = fetchAndPopulateJobSheets;
+
+      // ===========================================================================================================
+
+
+              $(function(){
+                $("#fromDate, #toDate").attr("type","text");
+
+                $("#fromDate").datepicker({
+                  format:"dd-M-yyyy",
+                  autoclose:true,
+                  todayHighlight:true
+                }).on("changeDate", function(e){
+                  $("#toDate").datepicker("setStartDate", e.date);
+                  $("#toDate").val("");
+                });
+
+                $("#toDate").datepicker({
+                  format:"dd-M-yyyy",
+                  autoclose:true,
+                  todayHighlight:true
+                });
+              });
+
+
+
+            const statuses = [
+                {name:"Open", cls:"badge-open"},
+                {name:"Cancelled", cls:"badge-cancelled"},
+                {name:"Pending", cls:"badge-pending"},
+                {name:"Parts-Pending", cls:"badge-parts-pending"},
+                {name:"Closed", cls:"badge-closed"},
+                {name:"Delivered", cls:"badge-delivered"}    
+            ];
+
+
+            function buildStatusList() {
+                const list = document.getElementById("statusList");
+                list.innerHTML = `
+                    <label class="d-flex gap-2">
+                        <input type="checkbox" value="ALL" checked onchange="filterStatus(this)">
+                        <span class="badge bg-primary"></span>All
+                    </label>
+                `;
+                
+                statuses.forEach(s => {
+                    const count = document.querySelectorAll(`tr[data-status="${s.name}"]`).length;
+                    list.innerHTML += `
+                        <label class="d-flex gap-2">
+                            <input type="checkbox" value="${s.name}" checked onchange="filterStatus(this)">
+                            <span class="badge badge-icon ${s.cls}"></span>${s.name}
+                        </label>
+                    `;
+                });
+            }
+
+
+            function filterStatus(checkbox) {
+                const status = checkbox.value;
+                const isChecked = checkbox.checked;
+                
+                const rows = document.querySelectorAll(`tr[data-status="${status.toUpperCase()}"]`);
+                
+                rows.forEach(row => {
+                    if (isChecked) {
+                        row.style.display = ''; 
+                    } else {
+                        row.style.display = 'none'; 
+                    }
+                });
+                
+              
+                updateStatusCount();
+            }
+
+                function updateStatusCount() {
+                    statuses.forEach(s=>{
+                        const count = document.querySelectorAll(`tr[data-status="${s.name}"]:not([style*="display: none"])`).length;
+                        const label = document.querySelector(`input[value="${s.name}"]`).parentElement;
+                        label.innerHTML = `
+                            <input type="checkbox" value="${s.name}" ${label.querySelector('input').checked ? 'checked' : ''} onchange="filterStatus(this)">
+                            <span class="badge badge-icon ${s.cls}"></span>${s.name}
+                        `;
+                    });
+                }
+
+
+            buildStatusList();
+
+
+
+
+            const searchSelect = document.querySelector('.form-select');
+            const searchInput = document.querySelector('input[type="text"]');
+            function updatePlaceholder() {
+                const selectedText = searchSelect.options[searchSelect.selectedIndex].text;
+                searchInput.placeholder = `Search by ${selectedText}`;
+            }
+
+            searchSelect.addEventListener('change', updatePlaceholder);
+            updatePlaceholder();
+
+            let searchTimeout;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    if (allJobSheets && allJobSheets.length > 0) {
+                        populateJobSheetsTable(allJobSheets);
+                    }
+                }, 500); 
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (allJobSheets && allJobSheets.length > 0) {
+                        populateJobSheetsTable(allJobSheets);
+                    }
+                }
+            });
+
+
+
+              
+
+
+</script>
+	 
+
+ 
+
+
+
+{% endblock content %}

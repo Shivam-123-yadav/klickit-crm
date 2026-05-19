@@ -1,0 +1,472 @@
+{% extends "base.html" %} 
+{% load static %}
+{% block content %}
+
+<div class="main-content jobsheet-confirm">
+  <!-- BUTTONS -->
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fas fa-home"></i> Home Page
+    </button>
+    <div>
+    {% if not quotation_exists %}
+
+          <button id="create_qotations" class="ltgreen-btn" style="display: inline-block">
+            <i class="fas fa-file-invoice"></i> Create Quotation
+          </button>
+          
+    {% else %}
+
+
+    {% endif %}
+
+
+        {% if request.user.profile and request.user.profile.role|lower == 'branch admin' %}
+        
+          <button id="print_jobsheet_primary" class="ltgreen-btn" style="display: inline-block">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+
+        {% else %}
+
+        {% endif %}
+
+
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+    </div>
+  </div>
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+      <div class="row" id="branch_details">
+        
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo"></span></div>
+        <div class="col-md-3 col-sm-6 col-6"> 
+          <div class="branchname">klick</div>
+          <div>Andheri Mumbai</div>
+          <div>Ph: 9892687807 | Email: deepak@klickit.co.in</div>
+        </div>
+
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row" >
+        <div class="col-md-9 col-sm-6 col-6" id="customerinformations">
+          <div class="customerinformations">Customer Information</div>
+          <div>bapu sonar</div>
+          <div>Ph: 9892687807</div>
+          <div>Email: bapu44@gmail.com</div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 col-6" id="jobsheet_details">
+          <div class="jobsheet_number">Job sheet Number: IJS11</div>
+          <div>Job sheet created date: 29-Jan-2026</div>
+          <div>Job sheet created time: 12:09 PM</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sl No</th>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Model No</th>
+              <th>Colour</th>
+              <th>Config</th>
+              <th>Status</th>
+              <th>Fault</th>
+              <th>Condition</th>
+              <th>Items</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laptop</td>
+              <td>fafa454sfd</td>
+              <td>Asus</td>
+              <td>Zenbook UX430UQ</td>
+              <td>54564</td>
+              <td>Yellow</td>
+              <td>8GB RAM</td>
+              <td>Warranty</td>
+              <td>Battery issue, heating</td>
+              <td>Bad</td>
+              <td>USB, Charger</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+<div class="border-blue graymedia-blue"></div>
+      <!-- DELIVERY -->
+      <div class="delivery-flex mt-2">
+        <!-- <div><b>Estimated Cost</b><br />1500</div>
+        <div><b>Advance Paid</b><br />700</div> -->
+      </div>
+
+      <div class="border-blue graymedia-blue"></div>
+
+      <!-- TERMS -->
+       <div class="section-title">Terms & Conditions</div>
+       <div class="border-blue"></div>
+
+      <!-- SIGNATURES -->
+      <div class="row mt-2">
+        <div class="col-md-4 col-sm-4 col-4">
+          Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-4 col-sm-4 col-4">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-4 col-sm-4 col-4">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+<script>
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+
+      canvas.addEventListener("mousedown", () => (drawing = true));
+      canvas.addEventListener("mouseup", () => (drawing = false));
+      canvas.addEventListener("mouseout", () => (drawing = false));
+
+      canvas.addEventListener("mousemove", (e) => {
+        if (!drawing) return;
+        const r = canvas.getBoundingClientRect();
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000";
+        ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      canvas.addEventListener("touchstart", () => (drawing = true));
+      canvas.addEventListener("touchend", () => (drawing = false));
+      canvas.addEventListener("touchmove", (e) => {
+        if (!drawing) return;
+        const t = e.touches[0];
+        const r = canvas.getBoundingClientRect();
+        ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+      });
+    }
+
+    setupCanvas("sign1");
+    setupCanvas("sign2");
+
+    function clearPad(id) {
+      const c = document.getElementById(id);
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function savePad(id) {
+      const link = document.createElement("a");
+      link.download = id + "_signature.png";
+      link.href = document.getElementById(id).toDataURL();
+      link.click();
+    }
+
+
+    $("#home_page").on('click',function(){
+      window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+    });
+
+
+
+    $("#create_qotations").on('click', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const branchId = sessionStorage.getItem('selected_branch_id');
+        const jobSheetId = urlParams.get('job_sheet_id');
+        
+        if (jobSheetId && branchId) {
+            window.location.href = `https://crm.klickitsolutions.in/create-quotation?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+        } else {
+            console.error('Missing parameters:', {
+                jobSheetId: jobSheetId || 'missing',
+                branchId: branchId || 'missing'
+            });
+            window.location.href = `https://crm.klickitsolutions.in/create-quotation`;
+        }
+    });
+
+
+
+    window.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const branchId = sessionStorage.getItem('selected_branch_id');
+        const jobSheetId = urlParams.get('job_sheet_id');
+
+        if (jobSheetId && branchId) {
+            console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+            
+            fetch(`https://crm.klickitsolutions.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+                .then(response => response.json())
+                .then(data => {
+                  console.log(data,'====================================ssssssssssssssssssssssssssssssssssssssssssssssssssssssss')
+                    if (data.status === 'success') {
+                        populateJobSheet(data);
+                    } else {
+                        console.error('Failed to fetch data:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+        } else {
+            console.error('Missing parameters in URL!');
+        }
+    });
+
+
+
+    $("#print_jobsheet_primary").on('click', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const branchId = urlParams.get('branch_id');
+      const jobSheetId = urlParams.get('job_sheet_id');
+
+      window.location.href = `https://crm.klickitsolutions.in/edit-jobsheet?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+      
+  });
+
+
+
+    function populateJobSheet(data) {
+        const branchRow = document.getElementById('branch_details');
+        if (branchRow) {
+            const branchDiv = branchRow.querySelector('.col-md-3');
+            if (branchDiv) {
+                const branchElements = branchDiv.querySelectorAll('div');
+                if (branchElements.length >= 3) {
+                    branchElements[0].textContent = data.branch.name;           
+                    branchElements[1].textContent = data.branch.address;        
+                    branchElements[2].innerHTML = `Ph: ${data.branch.contact_no} | Email: ${data.branch.email}`; 
+                }
+            }
+        }
+        const customerDiv = document.getElementById('customerinformations');
+        if (customerDiv) {
+            const customerElements = customerDiv.querySelectorAll('div');
+            if (customerElements.length >= 4) {
+                customerElements[0].textContent = 'Customer Information';    
+                customerElements[1].textContent = data.customer.name;           
+                customerElements[2].textContent = `Ph: ${data.customer.mobile}`;
+                customerElements[3].textContent = `Email: ${data.customer.email}`;
+            }
+
+      }
+
+
+
+      const jobSheetDiv = document.getElementById('jobsheet_details');
+      if (jobSheetDiv) {
+          const jobSheetElements = jobSheetDiv.querySelectorAll('div');
+          if (jobSheetElements.length >= 3) {
+              jobSheetElements[0].textContent = `Job sheet Number: ${data.job_sheet.number}`;
+              
+              const createdDateTime = new Date(data.job_sheet.created_date);
+              
+              const formattedDate = createdDateTime.toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric'
+              }).replace(/ /g, '-');
+              
+  
+              const formattedTime = createdDateTime.toLocaleTimeString('en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: true
+              });
+              
+              jobSheetElements[1].textContent = `Job sheet created date: ${formattedDate}`;
+              jobSheetElements[2].textContent = `Job sheet created time: ${formattedTime}`;
+          }
+      }
+
+
+
+    
+      const getProductStatus = (status) => {
+        if (status === 'nonwarranty') return 'NON_WARRANTY';
+        if (status === 'warranty') return 'WARRANTY';
+        return status || '';
+      };
+
+      
+      
+      const tableData = [
+          data.product.type || '',
+          data.product.serial || '',
+          data.product.brand || '',
+          data.product.model || '',
+          data.product.model_no || data.product.model || '', 
+          data.product.color || '',
+          data.product.configuration || '',
+          getProductStatus(data.product.product_status), 
+          Array.isArray(data.product.problems) ? data.product.problems.join(', ') : data.product.problems || '',
+          data.product.product_condition || '',
+          data.received_items && data.received_items.length > 0 
+              ? data.received_items.map(item => `${item.item_name}${item.reference_number ? ' (' + item.reference_number + ')' : ''}`).join(', ') 
+              : 'No items'
+      ];
+
+      const headers = ['Product', 'Sl No', 'Brand', 'Model', 'Model No', 'Product Colour', 'Product Config', 'Product Status', 'Reported Fault', 'Physical State of Device', 'Received Items'];
+      
+      const visibleHeaders = [];
+      const visibleData = [];
+      
+      for (let i = 0; i < headers.length; i++) {
+          if (tableData[i] && tableData[i].toString().trim() !== '' && tableData[i] !== 'No items') {
+              visibleHeaders.push(headers[i]);
+              visibleData.push(tableData[i]);
+          }
+      }
+      
+      if (visibleHeaders.length === 0) {
+          visibleHeaders.push('No Data');
+          visibleData.push('No data available');
+      }
+      
+      const table = document.querySelector('.table-bordered');
+      if (table) {
+          const thead = table.querySelector('thead tr');
+          const tbody = table.querySelector('tbody');
+          
+          if (thead) {
+              thead.innerHTML = '';
+              visibleHeaders.forEach(header => {
+                  const th = document.createElement('th');
+                  th.textContent = header;
+                  thead.appendChild(th);
+              });
+          }
+          
+          if (tbody) {
+              tbody.innerHTML = '';
+              const dataRow = document.createElement('tr');
+              visibleData.forEach(data => {
+                  const td = document.createElement('td');
+                  td.textContent = data;
+                  dataRow.appendChild(td);
+              });
+              tbody.appendChild(dataRow);
+          }
+      }
+
+
+  
+
+        const deliveryDiv = document.querySelector('.delivery-flex');
+        if (deliveryDiv) {
+            let html = '';
+            
+            if (data.product.estimated_cost && data.product.estimated_cost !== 'Not specified') {
+                html += `<div><b>Estimated Cost</b><br />${data.product.estimated_cost}</div>`;
+            }
+            
+            let advancePaidValue = '0';
+            if (data.product.advance_paid && data.product.advance_paid !== 'Not specified') {
+                advancePaidValue = data.product.advance_paid;
+            }
+            
+            html += `<div><b>Advance Paid</b><br />${advancePaidValue}</div>`;
+            
+            deliveryDiv.innerHTML = html;
+        }
+
+
+
+        const dateSpan = document.querySelector('.col-md-12');
+        if (dateSpan) {
+            const today = new Date();
+            const todayFormatted = today.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).replace(/ /g, '-');
+            dateSpan.textContent = `Date: ${todayFormatted}`;
+        }
+
+        console.log('Job sheet populated successfully!');
+    }
+
+
+
+  function formatDate(dateString) {
+      if (!dateString) return 'Not specified';
+      
+      try {
+          const date = new Date(dateString);
+          return date.toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric'
+          }).replace(/ /g, '-');
+      } catch (error) {
+          return dateString;
+      }
+    }
+
+</script>
+
+
+{% endblock content %}

@@ -1,0 +1,724 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+ 
+<div class="service-page">
+
+   
+        <ul class="nav top-tabs px-3" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inhouse">In-house Services</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#escalated">Escalated Services</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#requests">Requests</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#customers">Customers</button>
+          </li>
+        </ul>
+
+   
+
+
+   
+        <div class="tab-content">
+
+              <div class="tab-pane fade show active" id="inhouse">
+                <div class="service-header d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="service-title">Service</div>
+                    <div class="service-desc">
+                      Create new job sheets, manage services and generate invoices.
+                    </div>
+                  </div>
+                  <button class="btn btn-main" id="create_jobsheet">
+                    <i class="fas fa-ticket-alt rotate135 me-2"></i> CREATE NEW JOB SHEET
+                  </button>
+                </div>
+
+                <!-- hide -->
+
+                      {% if jobsheet_exists %}
+
+                           <div class="service-box">
+                            <div class="servicelist-box">
+                              <div class="row g-2 align-items-center mb-3">
+                                <div class="col-md-4">
+                                  <div class="input-group">
+                                    <select class="form-select form-select-sm" style="max-width:140px">
+                                      <option>Jobsheet No.</option>
+                                      <option>Name</option>
+                                      <option>Invoice No.</option>
+                                      <option>Email ID.</option>
+                                    </select>
+                                    <input type="text" class="form-control form-select-sm" placeholder="Search by Mobile No">
+                                  </div>
+                                </div>
+                              <div class="col-md-8 text-end">
+                                <div class="d-inline-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
+                              <select class="form-select form-select-sm">
+                                <option value="Internal">Internal</option>
+                                <option value="External">External</option>
+                              </select>
+                              <select class="form-select form-select-sm">
+                                <option value="">Select</option>
+                                <option value="Deepak">Deepak</option>
+                                <option value="Bapu">Bapu</option>
+                              </select>
+                              <select class="form-select form-select-sm">
+                                <option value="Created Date">Created Date</option>
+                                <option value="Billing Date">Billing Date</option>
+                              </select>
+          
+                            <div class="datepicker-box">
+                              <input placeholder="From" type="date" id="fromDate" class="form-control form-control-sm">
+                              <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="datepicker-box">
+                              <input placeholder="To" type="date" id="toDate" class="form-control form-control-sm">
+                              <i class="fas fa-calendar-alt"></i>
+                            </div>
+          
+                          <div class="dropdown">
+                            <button class="btn filterbtn btn-light btn-sm d-flex align-items-center gap-1" data-bs-toggle="dropdown">
+                              <span class="color-dot badge-open"></span>
+                              <span class="color-dot badge-requested"></span>
+                              <span class="color-dot badge-on-visit"></span>
+                              <span class="color-dot badge-delivered"></span>
+                              <span class="color-dot badge-out-for-delivery"></span>
+                              <span class="color-dot badge-pending-payment"></span>
+                              <span class="color-dot badge-pending"></span>
+                              <span class="color-dot badge-closed"></span>
+                              <i class="fa fa-filter"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end scrollbar1 p-0" style="width:200px">
+                              <label class="d-flex gap-2">
+                                <input type="checkbox" value="ALL" checked onchange="filterStatus(this)">
+                                <span class="badge bg-primary"></span>All
+                              </label>
+                              <div id="statusList"></div>
+                            </div>
+                          </div>
+          
+                            <div class="dropdown">
+                              <button class="btn settingbtn btn-light btn-sm" data-bs-toggle="dropdown">
+                                <i class="fa fa-gear"></i>
+                              </button>
+                              <div class="dropdown-menu dropdown-menu-end p-0 scrollbar2">
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(0)">
+                                  Mode
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(1)">
+                                  Date
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(2)">
+                                  Job Sheet No
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(3)">
+                                  IMEI No
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(4)">
+                                  Mobile No
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(5)">
+                                  Product Type
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(6)">
+                                  Customer Name
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(7)">
+                                  Status
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(8)">
+                                  TAT
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(9)">
+                                  Cureent Assignee
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(10)">
+                                  Service Type
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(11)">
+                                  Invoice No.
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(12)">
+                                  Product Name
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(13)">
+                                  Model
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(14)">
+                                  Quotation Status
+                                </label>
+                                <label>
+                                  <input type="checkbox" checked onclick="toggleCol(15)">
+                                  Escalated To
+                                </label>
+                              </div>
+                            </div>
+
+                            
+                          </div>
+                        </div>
+                      </div>
+    
+                          <div class="d-flex justify-content-sm-end justify-content-start mb-2">
+                            <div class="text-end">
+                              <a href="#" class="text-primary small d-block mb-1">Clear Filter</a>
+                              <label class="small fw-semibold me-1">Page Size</label>
+                              <select id="pageSize" class="form-select form-select-sm d-inline-block" style="width:90px">
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                              </select>
+                            </div>
+                          </div>
+        
+                          <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle">
+
+
+                              <thead>
+                                <tr>
+                                  <th>Mode</th>
+                                  <th>Date</th>
+                                  <th>Job Sheet</th>
+                                  <th>IMEI</th>
+                                  <th>Mobile</th>
+                                  <th>Product Type</th>
+                                  <th>Customer Name</th>
+                                  <th>Status</th>
+                                  <th>TAT</th>
+                                  <th>Cureent Assignee</th>
+                                  <th>Service Type</th>
+                                  <th>Product Name</th>
+                                  <th>Model</th>
+                                  <th>Action</th>
+                                  <th></th>
+                                </tr>
+                              </thead>
+                              
+                              <tbody id="jobTable">
+
+
+                              </tbody>
+
+
+                            </table>
+
+                            
+                          </div>
+                        </div>
+                      </div>
+
+                              
+
+
+                        {% else %}
+
+                          <div class="service-box">
+                              <div class="service-title">Create your first Jobsheet</div>
+                              <div class="divider"></div>
+                              
+                              <div class="branch-titlesub mb-3">How it works?</div>
+                              
+                              <div class="row">
+                                <div class="col-md-4 col-12 step-box">
+                                  <div class="step-icon">
+                                    <i class="fas fa-search"></i>
+                                  </div>
+                                  <div class="step-title">1. Search customer</div>
+                                  <div class="step-text">
+                                    Search customer with Name, Mobile No. or Email ID.
+                                  </div>
+                                </div>
+                                
+                                <div class="col-md-4 col-12 step-box">
+                                  <div class="step-icon">
+                                    <i class="fas fa-user"></i>
+                                  </div>
+                                  <div class="step-title">2. Customer Information</div>
+                                  <div class="step-text">
+                                    If customer data exists the info will be autofilled else enter the info like Name,Mobile No,Address etc.
+                                  </div>
+                                </div>
+                                
+                                <div class="col-md-4 col-12 step-box">
+                                  <div class="step-icon">
+                                    <i class="fas fa-laptop"></i>
+                                  </div>
+                                  <div class="step-title">3. Product Information</div>
+                                  <div class="step-text">
+                                    Once your customer info is filled, Select product type, Brand, Model No. and other details and create your first Jobsheet.
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <div class="text-center mt-4">
+                                <button class="btn btn-main" id="create_jobsheet_second">
+                                  <i class="fas fa-ticket-alt rotate135 me-2"></i> CREATE NEW JOB SHEET
+                                </button>
+                              </div>
+                            </div>
+
+                        {% endif %}
+
+                <!-- end -->
+                
+              </div>
+
+              <div class="tab-pane fade" id="escalated">
+                <div class="p-4">Escalated Services Content Here...</div>
+              </div>
+              
+              <div class="tab-pane fade" id="requests">
+                <div class="p-4">Requests Content Here...</div>
+              </div>
+              
+              <div class="tab-pane fade" id="customers">
+                <div class="p-4">Customers Content Here...</div>
+              </div>
+
+          </div>
+
+    
+
+
+  </div>
+
+
+	
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+
+
+  <script>
+
+      $("#create_jobsheet").on('click',function(){
+        window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+      });
+
+      $("#create_jobsheet_second").on('click',function(){
+        window.location.href=`https://demo.boseservicecenter.co.in/Jobsheet-Search`
+      });
+
+
+      const loaderHTML = `
+      <style>
+          .instagram-loader {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              z-index: 9999;
+              transition: opacity 0.3s ease;
+          }
+          
+          .instagram-logo {
+              width: 80px;
+              height: 80px;
+              margin-bottom: 30px;
+              background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+              border-radius: 25px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+              box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+          }
+          
+          .instagram-logo::before {
+              content: '';
+              width: 50px;
+              height: 50px;
+              border: 8px solid white;
+              border-radius: 15px;
+          }
+          
+          .instagram-logo::after {
+              content: '';
+              position: absolute;
+              width: 15px;
+              height: 15px;
+              background: white;
+              border-radius: 50%;
+              top: 15px;
+              right: 15px;
+          }
+          
+          .loading-text {
+              color: white;
+              font-size: 18px;
+              font-weight: 500;
+              margin-top: 20px;
+              text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+          }
+          
+          .pulse {
+              animation: pulse 1.5s infinite;
+          }
+          
+          @keyframes pulse {
+              0% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+              50% {
+                  transform: scale(1.05);
+                  opacity: 0.8;
+              }
+              100% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+          }
+      </style>
+      <div class="instagram-loader" id="instagramLoader">
+          <div class="instagram-logo pulse"></div>
+          <div class="loading-text">Loading Job Sheets...</div>
+      </div>
+      `;
+
+
+    function addInstagramLoader() {
+        const existingLoader = document.getElementById('instagramLoader');
+        if (!existingLoader) {
+            const loaderContainer = document.createElement('div');
+            loaderContainer.innerHTML = loaderHTML;
+            document.body.appendChild(loaderContainer.firstElementChild);
+        }
+    }
+
+    function showInstagramLoader(show) {
+        const loader = document.getElementById('instagramLoader');
+        if (loader) {
+            if (show) {
+                loader.style.display = 'flex';
+                loader.style.opacity = '1';
+            } else {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 300);
+            }
+        }
+    }
+
+      function getStatusBadgeClass(status) {
+          const statusMap = {
+              'open': 'badge-open',
+              'closed': 'badge-closed',
+              'in_progress': 'badge-in-progress',
+              'pending': 'badge-pending',
+              'completed': 'badge-completed',
+              'delivered': 'badge-delivered',
+              'cancelled': 'badge-cancelled'
+          };
+          return `badge badge-${statusMap[status] || 'open'}`;
+      }
+
+      function formatDate(dateString) {
+          if (!dateString) return '';
+          const date = new Date(dateString);
+          return date.toLocaleDateString('en-GB', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+          }).replace(/ /g, '-');
+      }
+
+
+      function populateJobSheetsTable(jobSheets) {
+          const tableBody = document.getElementById('jobTable');
+          if (!tableBody) {
+              console.error('Table body element not found');
+              return;
+          }
+          
+          tableBody.innerHTML = '';
+          
+          if (!jobSheets || jobSheets.length === 0) {
+              tableBody.innerHTML = `
+                  <tr>
+                      <td colspan="18" class="text-center py-4">
+                          <div class="text-muted">
+                              <i class="fas fa-inbox" style="font-size: 48px;"></i>
+                              <p class="mt-2">No job sheets found</p>
+                          </div>
+                      </td>
+                  </tr>
+              `;
+              return;
+          }
+    
+            jobSheets.forEach((jobSheet) => {
+
+            const firstHistory = jobSheet.history.length > 0 ? jobSheet.history[0] : null;
+            const assigneeFullName = firstHistory?.assignee?.full_name || 'Not Assigned';
+            console.log('First/Oldest Assignee:', assigneeFullName);
+            const row = document.createElement('tr');
+            
+            row.setAttribute('data-status', jobSheet.current_status || 'open');
+            const formattedDate = formatDate(jobSheet.job_sheet_date);
+            const serial_number_1 = jobSheet.product?.serial_number_1 || jobSheet.product?.serial_number_1 || 'N/A';
+            const mobileNumber = jobSheet.customer?.mobile_number || 'N/A';
+            const product_type = jobSheet.product?.product_type || 'N/A';
+            const customerName = jobSheet.customer?.full_name || jobSheet.customer?.full_name || 'Unassigned';
+            const serviceType = jobSheet.service_type || 'N/A';
+            const brand_name = jobSheet.product?.brand || 'N/A';
+            const model_name = jobSheet.product?.model_name || 'N/A';
+
+            
+      
+            row.innerHTML = `
+                <td>
+                    <div class="mode-icon">
+                        <i class="fa fa-person-walking"></i>
+                    </div>
+                </td>
+                <td>${formattedDate}</td>
+                <td>${jobSheet.job_sheet_number || 'N/A'}</td>
+                <td>${serial_number_1}</td>
+                <td>${mobileNumber}</td>
+                <td>${product_type}</td>
+                <td>${customerName}</td>
+                <td><span class="${getStatusBadgeClass(jobSheet.current_status)}">${jobSheet.current_status || 'Open'}</span></td>
+              <td>${jobSheet.tat_days || 0} day${jobSheet.tat_days !== 1 ? 's' : ''}</td>
+                <td>${assigneeFullName}</td>
+                <td>${serviceType}</td>
+                <td>${brand_name}</td>
+                <td>${model_name}</td>
+                <td>
+                    <button class="next-btn">Next <i class="fas fa-step-forward"></i></button>
+                </td>
+                <td data-label="Action" class="text-center">
+                    <div class="dropdown">
+                        <button class="action-btn action-dropdown-btn" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-tag me-2"></i> Assign</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> History</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit</a></li>
+                          </ul>
+                      </div>
+                  </td>
+              `;
+              
+          row.dataset.jobSheetId = jobSheet.id;
+          row.dataset.customerId = jobSheet.customer?.id;
+          row.dataset.productId = jobSheet.product?.id;
+          row.dataset.assigneeId = jobSheet.assignee?.id;
+          
+          tableBody.appendChild(row);
+
+      });
+      
+      console.log(`Populated ${jobSheets.length} job sheets in the table`);
+
+      }
+
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Jobsheet</a></li>
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-toolbox me-2"></i> Service Report</a></li>
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i> Print Bill</a></li>
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-comment me-2"></i> Remarks</a></li>
+
+      //                             <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Create Quotation</a></li>
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Quotation</a></li>
+      // <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Quotation History</a></li>
+
+        function fetchAndPopulateJobSheets() {
+            const branchId = sessionStorage.getItem('selected_branch_id');
+            
+            if (!branchId) {
+                console.error('Branch ID not found in sessionStorage');
+                alert('Please select a branch first');
+                return;
+            }
+            
+            console.log('Fetching job sheets for branch ID:', branchId);
+            
+            addInstagramLoader();
+            showInstagramLoader(true);
+            
+            const apiUrl = `https://demo.boseservicecenter.co.in/api/jobsheets/branch/${branchId}/`;
+            
+            const jobSheetFilter = document.getElementById('jobSheetFilter') ? 
+                                  document.getElementById('jobSheetFilter').value : '';
+            
+            let url = apiUrl;
+            if (jobSheetFilter) {
+                url += `?job_sheet_id=${encodeURIComponent(jobSheetFilter)}`;
+            }
+    
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    showInstagramLoader(false);
+                    
+                    if (response.status === 'success') {
+                        console.log('Successfully fetched job sheets:', response.total_records, 'records found');
+                        
+                        populateJobSheetsTable(response.data);
+                        
+                        updateSummaryElements(response);
+                        
+                    } else {
+                        console.error('API Error:', response.message);
+                        alert('Error: ' + response.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+
+                    showInstagramLoader(false);
+                    
+                    console.error('AJAX Error:', {
+                        status: xhr.status,
+                        statusText: xhr.statusText,
+                        error: error,
+                        responseText: xhr.responseText
+                    });
+                    
+                    let errorMessage = 'Failed to fetch job sheets';
+                    if (xhr.status === 404) {
+                        errorMessage = 'Branch not found';
+                    } else if (xhr.status === 403) {
+                        errorMessage = 'Access denied. Please login again.';
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    
+                    alert('Error: ' + errorMessage);
+                }
+            });
+        }
+
+
+        function updateSummaryElements(response) {
+            const branchNameElement = document.getElementById('branchName');
+            if (branchNameElement && response.branch_info) {
+                branchNameElement.textContent = response.branch_info.name;
+            }
+            
+            const totalCountElement = document.getElementById('totalJobSheetsCount');
+            if (totalCountElement) {
+                totalCountElement.textContent = response.total_records;
+            }
+
+            const pageTitle = document.getElementById('pageTitle');
+            if (pageTitle && response.branch_info) {
+                pageTitle.textContent = `Job Sheets - ${response.branch_info.name}`;
+            }
+        }
+
+
+        $(document).ready(function() {
+            if (sessionStorage.getItem('selected_branch_id')) {
+                fetchAndPopulateJobSheets();
+            }
+            
+            const refreshButton = document.getElementById('refreshButton');
+            if (refreshButton) {
+                refreshButton.addEventListener('click', fetchAndPopulateJobSheets);
+            }
+            
+            const filterButton = document.getElementById('filterButton');
+            if (filterButton) {
+                filterButton.addEventListener('click', fetchAndPopulateJobSheets);
+            }
+        });
+
+        window.fetchAndPopulateJobSheets = fetchAndPopulateJobSheets;
+// ===========================================================================================================
+
+
+        // $(function(){
+        //   $("#fromDate, #toDate").attr("type","text");
+
+        //   $("#fromDate").datepicker({
+        //     format:"dd-M-yyyy",
+        //     autoclose:true,
+        //     todayHighlight:true
+        //   }).on("changeDate", function(e){
+        //     $("#toDate").datepicker("setStartDate", e.date);
+        //     $("#toDate").val("");
+        //   });
+
+        //   $("#toDate").datepicker({
+        //     format:"dd-M-yyyy",
+        //     autoclose:true,
+        //     todayHighlight:true
+        //   });
+        // });
+
+
+        const statuses = [
+            
+          {name:"Open", cls:"badge-open"},
+          {name:"Cancelled", cls:"badge-cancelled"},
+          {name:"Pending", cls:"badge-pending"},
+          {name:"Parts-Pending", cls:"badge-parts-pending"},
+          {name:"Closed", cls:"badge-closed"},
+          {name:"Delivered", cls:"badge-delivered"}	
+          
+          ];
+
+
+          function buildStatusList(){
+            const list = document.getElementById("statusList");
+            list.innerHTML = "";
+            statuses.forEach(s=>{
+              const count = document.querySelectorAll(`tr[data-status="${s.name}"]`).length;
+              list.innerHTML += `
+
+                <label class="d-flex gap-2" style="">
+                  <input type="checkbox" value="${s.name}" checked onchange="filterStatus(this)">
+                  <span class="badge badge-icon ${s.cls}"></span>${s.name}
+
+                </label>
+
+          `;
+            });
+          }
+
+
+          buildStatusList();
+
+
+</script>
+	 
+
+ 
+
+
+
+{% endblock content %}

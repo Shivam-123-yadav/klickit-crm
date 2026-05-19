@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Register - KlickIT CRM</title>
+<meta name="keywords" content="KlickIT CRM Register">
+<meta name="description" content="KlickIT CRM Register">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" type="image/x-icon" href="https://crm.klickitsolutions.in/static/images/klickit-favicon.webp">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://crm.klickitsolutions.in/static/css/main.css" type="text/css">
+</head>
+
+<body>
+<div class="container-fluid px-0">
+  <div class="row g-0"> 
+    
+    <div class="col-lg-8 d-none d-lg-flex justify-content-center align-items-center left-box"> <img src="https://crm.klickitsolutions.in/static/images/klickit-logo-v1.png" alt="klickit" class="img-fluid logo"> <img src="https://crm.klickitsolutions.in/static/images/signup.png" alt="login" class="img-fluid"> </div>
+    
+    <div class="col-lg-4 d-flex justify-content-center align-items-center bg-white flex-column"> 
+      
+      <div class="text-center mb-3 d-lg-none py-3"> <img src="https://crm.klickitsolutions.in/static/images/klickit-logo-v1.png" alt="klickit" class="img-fluid mobile-logo"> </div>
+      <div class="form-box w-100 px-4">
+        <h6 class="">Register</h6>
+        <form>
+          <div class="row mt-3 g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name<span>*</span></label>
+              <input type="text" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name<span>*</span></label>
+              <input type="text" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email ID<span>*</span></label>
+              <input type="email" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Mobile Number<span>*</span></label>
+              <input type="text" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Company Name<span>*</span></label>
+              <input type="text" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password<span>*</span></label>
+              <input type="password" class="form-control">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Retype Password<span>*</span></label>
+              <input type="password" class="form-control">
+            </div>
+          </div>
+          <p class="small-text mt-2 d-flex justify-content-between align-items-center"> By Registering you are agreeing to our Terms of Service <a href="{% url 'logins' %}" class="text-decoration-none"> Login</a> </p>
+          <button class="btn btn-submit py-2 mt-2 w-100 btnnew">CREATE ACCOUNT</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+$(document).ready(function() {
+
+    $('.form-box form').on('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        
+        const firstName = $(this).find('input[type="text"]').eq(0).val().trim();
+        const lastName = $(this).find('input[type="text"]').eq(1).val().trim();
+        const email = $(this).find('input[type="email"]').val().trim();
+        const phone = $(this).find('input[type="text"]').eq(2).val().trim();
+        const companyName = $(this).find('input[type="text"]').eq(3).val().trim();
+        const password = $(this).find('input[type="password"]').eq(0).val();
+        const confirmPassword = $(this).find('input[type="password"]').eq(1).val();
+        
+        if (!firstName || !lastName || !email || !phone || !companyName || !password || !confirmPassword) {
+            showAlert('All fields are required!', 'danger');
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showAlert('Please enter a valid email address!', 'danger');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            showAlert('Passwords do not match!', 'danger');
+            return;
+        }
+        
+        if (password.length < 6) {
+            showAlert('Password must be at least 6 characters long!', 'danger');
+            return;
+        }
+        
+        formData.append('first_name', firstName);
+        formData.append('last_name', lastName);
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('company_name', companyName);
+        formData.append('password', password);
+        formData.append('confirm_password', confirmPassword);
+        formData.append('role', 'Branch Admin');
+        
+
+        const submitBtn = $(this).find('.btn-submit');
+        const originalText = submitBtn.text();
+        submitBtn.prop('disabled', true).text('Creating Account...');
+        
+        const apiUrl = `https://crm.klickitsolutions.in/user_registration`; 
+        
+        $.ajax({
+            url: apiUrl,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                showAlert('Registration successful! Redirecting to login...', 'success');
+
+                setTimeout(function() {
+                    window.location.href = '{% url "logins" %}';
+                }, 2000);
+            },
+            error: function(xhr, status, error) {
+                let errorMessage = 'Registration failed. Please try again.';
+                
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                } else if (xhr.status === 400) {
+                    errorMessage = 'Bad request. Please check your input.';
+                } else if (xhr.status === 500) {
+                    errorMessage = 'Server error. Please try again later.';
+                }
+                
+                showAlert(errorMessage, 'danger');
+            },
+            complete: function() {
+                submitBtn.prop('disabled', false).text(originalText);
+            }
+        });
+    });
+    
+
+    function showAlert(message, type) {
+        $('.alert').remove();
+        
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        const alertHtml = `
+            <div class="alert ${alertClass} alert-dismissible fade show mt-3" role="alert">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        `;
+        
+        $('.form-box').prepend(alertHtml);
+        
+        if (type === 'success') {
+            setTimeout(function() {
+                $('.alert').alert('close');
+            }, 5000);
+        }
+    }
+    
+
+    $('input[type="email"]').on('blur', function() {
+        const email = $(this).val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        $(this).next('.invalid-feedback').remove();
+        
+        if (email && !emailRegex.test(email)) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Please enter a valid email address</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+    
+
+    $('input[type="password"]').eq(1).on('keyup', function() {
+        const password = $('input[type="password"]').eq(0).val();
+        const confirmPassword = $(this).val();
+        
+        $(this).next('.invalid-feedback').remove();
+        
+        if (confirmPassword && password !== confirmPassword) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Passwords do not match</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+    
+    const confirmPasswordInput = $('input[type="password"]').eq(1);
+    let passwordErrorAdded = false;
+    
+    confirmPasswordInput.on('keyup', function() {
+        const password = $('input[type="password"]').eq(0).val();
+        const confirmPassword = $(this).val();
+        
+        if (confirmPassword && password !== confirmPassword) {
+            $(this).addClass('is-invalid');
+            if (!passwordErrorAdded) {
+                $(this).after('<div class="invalid-feedback">Passwords do not match</div>');
+                passwordErrorAdded = true;
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+            passwordErrorAdded = false;
+        }
+    });
+    
+
+        $('input[type="password"]').eq(0).on('keyup', function() {
+            const password = $(this).val();
+            const confirmPassword = $('input[type="password"]').eq(1).val();
+            
+            if (confirmPassword && password !== confirmPassword) {
+                $('input[type="password"]').eq(1).addClass('is-invalid');
+                if (!passwordErrorAdded) {
+                    $('input[type="password"]').eq(1).after('<div class="invalid-feedback">Passwords do not match</div>');
+                    passwordErrorAdded = true;
+                }
+            } else if (confirmPassword) {
+                $('input[type="password"]').eq(1).removeClass('is-invalid');
+                $('input[type="password"]').eq(1).next('.invalid-feedback').remove();
+                passwordErrorAdded = false;
+            }
+        });
+        
+        $('input').on('focus', function() {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+            if ($(this).is('input[type="password"]') && $(this).index() === 1) {
+                passwordErrorAdded = false;
+            }
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

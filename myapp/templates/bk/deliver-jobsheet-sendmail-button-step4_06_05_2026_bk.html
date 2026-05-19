@@ -1,0 +1,580 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Jobsheet Print & Mail</title>
+<meta name="keywords" content="KlickIT Branch">
+<meta name="description" content="KlickIT Branch">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="shortcut icon" type="image/x-icon" href="https://crm.klickitsolutions.in/static/images/klickit-favicon.webp">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.2.0/css/all.min.css">
+<link rel="stylesheet" href="https://crm.klickitsolutions.in/static/css/main.css" type="text/css">
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+ .main-content-mail {width: 70%; margin: 0 auto;}
+
+ @media(max-width:768px) {
+  .main-content-mail {width: 100%; margin: 0 auto;}
+}
+
+ @media print {
+  .no-print {
+    display: none !important;
+  }
+  body > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-content main-content-mail jobsheet-confirm">
+
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+    <div> 
+      <button onclick="window.print()" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+    </div>
+  </div>
+
+  <div class="whitebox">
+    <div class="page-box">
+
+      <div class="row" id="branch_details">
+        <div class="col-md-9 col-sm-6 col-6">
+          <img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo">
+        </div>
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="branchname">Loading...</div>
+          <div>Loading address...</div>
+          <div>Loading contact...</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+
+      <div class="row">
+        <div class="col-md-4 col-sm-4 col-4" id="customerinformations">
+          <div class="customerinformations">Customer Information</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+        </div>
+        
+        <div class="col-md-4 col-sm-4 col-4" id="jobsheet_details">
+          <div class="jobsheet_number">Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+        </div>
+
+        <div class="col-md-4 col-sm-4 col-4" id="billing_details">
+          <div>Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+          <div>Loading...</div>
+        </div>
+      </div> 
+      
+      <div class="border-blue"></div>
+
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered" id="product_table">
+          <thead id="products_header">
+            <!-- <tr>
+              <th>Product</th>
+              <th>Sl No</th>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Model No</th>
+              <th>Colour</th>
+              <th>Config</th>
+              <th>Status</th>
+              <th>Fault</th>
+              <th>Condition</th>
+              <th>Received Items</th>
+            </tr> -->
+          </thead>
+          <tbody>
+                <tr>
+                  <td colspan="11" class="text-center">Loading...</td>
+                </tr>
+          </tbody>
+        </table>
+
+      </div>
+      
+      <div class="border-blue graymedia-blue"></div>
+
+
+      <div class="section-title">Components</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered" id="components_charges_details">
+          <thead>
+            <tr class="text-end">
+              <th class="text-start">Description</th>
+              <th>HSN Code</th>
+              <th>Quantity</th>
+              <th>Rate</th>
+              <th>Discount per Unit Quantity(Rs.)</th>
+              <th>Sub Total</th>
+              <th>Tax(%)</th>
+              <th>Tax Amount(Rs.)</th>
+              <th>Total(Rs.)</th>             
+             </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="9" class="text-center">Loading components...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+     
+      <div class="row">
+        <div class="col-md-9"></div>
+        <div class="col-md-3">
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Grand Total:</span>
+              <span class="amount">0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Advance Paid:</span>
+              <span class="amount">0.00</span>
+            </div>
+            <div class="summary-row">
+              <span><strong>Net Payable:</strong></span>
+              <span class="amount"><strong>0.00</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="border-blue"></div>
+      <div class="section-title fw-normal">Remarks: <span>Loading...</span></div>
+      <div class="border-blue"></div>
+
+
+      <div class="row mt-2">
+        <div class="col-md-4 col-sm-12 col-12">
+          Date: ___________________
+        </div>
+        <div class="col-md-4 col-sm-12 col-12">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1" width="200" height="100" style="border:1px solid #ccc;"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">Clear</button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12 col-12">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2" width="200" height="100" style="border:1px solid #ccc;"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">Clear</button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+    function setupCanvas(id) {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+        
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        canvas.addEventListener("mousedown", () => (drawing = true));
+        canvas.addEventListener("mouseup", () => (drawing = false));
+        canvas.addEventListener("mouseout", () => (drawing = false));
+        
+        canvas.addEventListener("mousemove", (e) => {
+            if (!drawing) return;
+            const r = canvas.getBoundingClientRect();
+            ctx.lineWidth = 2;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#000";
+            ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+        });
+        
+        canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            drawing = true;
+        });
+        canvas.addEventListener("touchend", () => (drawing = false));
+        canvas.addEventListener("touchmove", (e) => {
+            e.preventDefault();
+            if (!drawing) return;
+            const t = e.touches[0];
+            const r = canvas.getBoundingClientRect();
+            ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+        });
+    }
+
+
+
+
+    function clearPad(id) {
+        const c = document.getElementById(id);
+        if (c) {
+            c.getContext("2d").clearRect(0, 0, c.width, c.height);
+        }
+    }
+
+
+
+    function savePad(id) {
+        const canvas = document.getElementById(id);
+        if (canvas) {
+            const link = document.createElement("a");
+            link.download = id + "_signature.png";
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    }
+
+
+
+
+    $(document).ready(function() {
+        setupCanvas("sign1");
+        setupCanvas("sign2");
+        
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+        
+        const branchId = getUrlParameter('branch_id');
+        const jobSheetId = getUrlParameter('jobsheet_id');
+    
+        if (branchId && jobSheetId) {
+            $.ajax({
+                url: '/get_branch_job_sheets_with_billing_api/',
+                method: 'GET',
+                data: {
+                    branch_id: branchId,
+                    job_sheet_id: jobSheetId
+                },
+                success: function(response) {
+                    console.log('API Response:', response);
+                    
+                    if (response.branch_info) {
+                        $('#branch_details').html(`
+                            <div class="col-md-9 col-sm-6 col-6">
+                                <img src="{% static 'images/klickit-logo-v1.png' %}" class="img-fluid logoklick" alt="logo">
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-6">
+                                <div class="branchname">${response.branch_info.name || 'N/A'}</div>
+                                <div>${response.branch_info.address || 'N/A'}</div>
+                                <div>Ph: ${response.branch_info.contact_no || 'N/A'} | Email: ${response.branch_info.email || 'N/A'}</div>
+                            </div>
+                        `);
+                    }
+                
+                  if (response.data && response.data.length > 0) {
+                      const jobSheet = response.data[0];
+                      
+                      const jobSheetDate = new Date(jobSheet.job_sheet_date);
+                      const formattedDate = `${String(jobSheetDate.getDate()).padStart(2, '0')}-${jobSheetDate.toLocaleString('en-US', { month: 'short' })}-${jobSheetDate.getFullYear()}`;
+                      const formattedTime = jobSheetDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                      
+                      $('#jobsheet_details').html(`
+                          <div class="jobsheet_number">Job Sheet Number: ${jobSheet.job_sheet_number || 'N/A'}</div>
+                          <div>Job Sheet Created Date: ${formattedDate}</div>
+                          <div>Job Sheet Created Time: ${formattedTime}</div>
+                      `);
+                      
+                      if (jobSheet.customer) {
+                        console.log(jobSheet,'deepakkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')
+                          const fullName = jobSheet.customer.full_name || `${jobSheet.customer.first_name || ''} ${jobSheet.customer.last_name || ''}`;
+                          $('#customerinformations').html(`
+                              <div class="customerinformations">Customer Information</div>
+                              <div>${fullName || 'N/A'}</div>
+                              <div>Ph: ${jobSheet.customer.mobile_number || 'N/A'}</div>
+                              <div>Email: ${jobSheet.customer.email_id || 'N/A'}</div>
+                          `);
+                      }
+                    
+                    if (jobSheet.billing_information) {
+                        let formattedBillingDate = 'N/A';
+                        if (jobSheet.billing_information.created_at) {
+                            const billingDate = new Date(jobSheet.billing_information.created_at);
+                            formattedBillingDate = `${String(billingDate.getDate()).padStart(2, '0')}-${billingDate.toLocaleString('en-US', { month: 'short' }).toUpperCase()}-${billingDate.getFullYear()}`;
+                        }
+                        
+                        let formattedServiceType = (jobSheet.billing_information.service_type || '').replace('_service', '').toUpperCase() || 'N/A';
+                        const formattedPaymentMethod = (jobSheet.billing_information.payment_method || '').toUpperCase() || 'N/A';
+                        let formattedPaymentStatus = (jobSheet.billing_information.service_type || '').replace('_service', '');
+                        formattedPaymentStatus = formattedPaymentStatus ? formattedPaymentStatus.charAt(0).toUpperCase() + formattedPaymentStatus.slice(1) : 'N/A';
+                        
+                          $('#billing_details').html(`
+                              <div>Billing Date: ${formattedBillingDate}</div>
+                              <div>Service Type: ${formattedServiceType}</div>
+                              <div>Payment Mode: ${formattedPaymentMethod}</div>
+                              <div>Payment Status: ${formattedPaymentStatus}</div>
+                          `);
+                      }
+
+
+
+                    //   if (jobSheet.product) {
+                    //     const getFormattedStatus = (status) => {
+                    //         if (!status) return '-';
+                    //         const upperStatus = status.toUpperCase();
+                    //           if (upperStatus === 'NONWARRANTY') return 'NON_WARRANTY';
+                    //           if (upperStatus === 'WARRANTY') return 'WARRANTY';
+                    //           if (upperStatus === 'ARM') return 'ARM';
+                    //           if (upperStatus === 'RETURN') return 'RETURN';
+                    //           return status;
+                    //       };
+                        
+                    //       let productStatus = getFormattedStatus(jobSheet.product.status);
+                          
+                    //       let receivedItemsDisplay = '';
+                    //       if (jobSheet.received_items && jobSheet.received_items.length > 0) {
+                    //           receivedItemsDisplay = jobSheet.received_items.map(item => {
+                    //               return item.reference_number ? `${item.item_name} (${item.reference_number})` : item.item_name;
+                    //           }).join(', ');
+                    //       }
+                          
+                    //       const getValue = (value) => {
+                    //           return (value && value !== 'N/A' && value !== 'null' && value !== 'undefined') ? value : '';
+                    //       };
+                        
+                    //     $('#product_table tbody').html(`
+                    //         <tr>
+                    //             <td>${getValue(jobSheet.product.product_type_display || jobSheet.product.product_type)}</td>
+                    //             <td>${getValue(jobSheet.product.serial_number_1 || jobSheet.product.serial_number_2)}</td>
+                    //             <td>${getValue(jobSheet.product.brand)}</td>
+                    //             <td>${getValue(jobSheet.product.model_name)}</td>
+                    //             <td>${getValue(jobSheet.product.model_number)}</td>
+                    //             <td>${getValue(jobSheet.product.color)}</td>
+                    //             <td>${getValue(jobSheet.product.configuration)}</td>
+                    //             <td>${getValue(productStatus)}</td>
+                    //             <td>${getValue(Array.isArray(jobSheet.product.reported_problems) ? jobSheet.product.reported_problems.join(', ') : jobSheet.product.reported_problems)}</td>
+                    //             <td>${getValue(jobSheet.product.product_condition)}</td>
+                    //             <td>${getValue(receivedItemsDisplay)}</td>
+                    //         </tr>
+                    //     `);
+                    // }
+
+
+                    if (jobSheet.product) {
+                      const getFormattedStatus = (status) => {
+                          if (!status) return '-';
+                          const upperStatus = status.toUpperCase();
+                          if (upperStatus === 'NONWARRANTY') return 'NON_WARRANTY';
+                          if (upperStatus === 'WARRANTY') return 'WARRANTY';
+                          if (upperStatus === 'ARM') return 'ARM';
+                          if (upperStatus === 'RETURN') return 'RETURN';
+                          return status;
+                      };
+                      
+                      let productStatus = getFormattedStatus(jobSheet.product.status);
+                      
+                      let receivedItemsDisplay = '';
+                      if (jobSheet.received_items && jobSheet.received_items.length > 0) {
+                          receivedItemsDisplay = jobSheet.received_items.map(item => {
+                              return item.reference_number ? `${item.item_name} (${item.reference_number})` : item.item_name;
+                            }).join(', ');
+                        }
+                        
+                        const getValue = (value) => {
+                            return (value && value !== 'N/A' && value !== 'null' && value !== 'undefined') ? value : '';
+                        };
+                        
+                        const columns = [
+                            { label: 'Product', value: getValue(jobSheet.product.product_type_display || jobSheet.product.product_type) },
+                            { label: 'Sl No', value: getValue(jobSheet.product.serial_number_1 || jobSheet.product.serial_number_2) },
+                            { label: 'Brand', value: getValue(jobSheet.product.brand) },
+                            { label: 'Model', value: getValue(jobSheet.product.model_name) },
+                            { label: 'Model No', value: getValue(jobSheet.product.model_number) },
+                            { label: 'Colour', value: getValue(jobSheet.product.color) },
+                            { label: 'Config', value: getValue(jobSheet.product.configuration) },
+                            { label: 'Status', value: getValue(productStatus) },
+                            { label: 'Fault', value: getValue(Array.isArray(jobSheet.product.reported_problems) ? jobSheet.product.reported_problems.join(', ') : jobSheet.product.reported_problems) },
+                            { label: 'Condition', value: getValue(jobSheet.product.product_condition) },
+                            { label: 'Received Items', value: getValue(receivedItemsDisplay) }
+                        ];
+                        
+                        const visibleColumns = columns.filter(col => col.value !== '' && col.value !== '-');
+                        
+                        if (visibleColumns.length === 0) {
+                            $('#product_table').hide();
+                        } else {
+
+                            $('#product_table').show();
+                            
+                            let headerHtml = ' <tr>';
+                            visibleColumns.forEach(col => {
+                                headerHtml += `<th>${col.label}</th>`;
+                            });
+                            headerHtml += ' </tr>';
+                            
+                            let bodyHtml = '<tr>';
+                            visibleColumns.forEach(col => {
+                                bodyHtml += `<td>${col.value}</td>`;
+                            });
+                            bodyHtml += ' </tr>';
+                            
+                            $('#products_header').html(headerHtml);
+                            $('#product_table tbody').html(bodyHtml);
+                        }
+                    }
+
+                    
+
+                    
+                    if (jobSheet.component_charges && jobSheet.component_charges.length > 0) {
+                        let tbody = $('#components_charges_details tbody');
+                        tbody.empty();
+                        
+                        let totalSubTotal = 0;
+                        let totalTaxAmount = 0;
+                        let totalGrandTotal = 0;
+                        
+                        jobSheet.component_charges.forEach(function(component) {
+                            const subTotal = parseFloat(component.sub_total) || 0;
+                            const taxAmount = parseFloat(component.tax_amount) || 0;
+                            const total = parseFloat(component.total) || 0;
+                            
+                            totalSubTotal += subTotal;
+                            totalTaxAmount += taxAmount;
+                            totalGrandTotal += total;
+                            
+                            tbody.append(`
+                                <tr class="text-end">
+                                    <td class="text-start">${component.name || 'N/A'}</td>
+                                    <td>${component.hsn_code || '-'}</td>
+                                    <td>${component.unit_quantity || '1'}</td>
+                                    <td>${parseFloat(component.rate || 0).toFixed(2)}</td>
+                                    <td>${component.discount_per_unit || '0'}</td>
+                                    <td>${subTotal.toFixed(2)}</td>
+                                    <td>${component.select_tax_class ? `GST(${component.select_tax_class}%)` : '-'}</td>
+                                    <td>${taxAmount.toFixed(2)}</td>
+                                    <td>${total.toFixed(2)}</td>
+                                </tr>
+                            `);
+                        });
+                        
+                        tbody.append(`
+                            <tr class="text-end" style="font-weight: bold;">
+                                <td class="text-start"><strong>Total</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong>${totalSubTotal.toFixed(2)}</strong></td>
+                                <td></td>
+                                <td><strong>${totalTaxAmount.toFixed(2)}</strong></td>
+                                <td><strong>${totalGrandTotal.toFixed(2)}</strong></td>
+                            </tr>
+                        `);
+                    }
+                    
+
+                    if (jobSheet.billing_information) {
+                        $('.summary-box').html(`
+                            <div class="summary-row">
+                                <span>Grand Total:</span>
+                                <span class="amount">${parseFloat(jobSheet.billing_information.grand_total || 0).toFixed(2)}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Advance Paid:</span>
+                                <span class="amount">${parseFloat(jobSheet.billing_information.advance_paid || 0).toFixed(2)}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span><strong>Net Payable:</strong></span>
+                                <span class="amount"><strong>${parseFloat(jobSheet.billing_information.total_payable || 0).toFixed(2)}</strong></span>
+                            </div>
+                        `);
+                    }
+                    
+                    if (jobSheet.billing_information && jobSheet.billing_information.customer_remark) {
+                        $('.section-title.fw-normal').html(`Remarks: <span>${jobSheet.billing_information.customer_remark}</span>`);
+                    }
+                }
+
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                $('#branch_details').html('<div class="col-12 text-danger">Error loading data. Please try again.</div>');
+            }
+        });
+    } else {
+        console.log('Missing branch_id or job_sheet_id parameters');
+        $('#branch_details').html('<div class="col-12 text-warning">Missing branch_id or job_sheet_id parameters</div>');
+    }
+
+    
+
+
+    $('#home_page').on('click', function(e) {
+        e.preventDefault();
+        if (window.location.hash) {
+            window.location.href = window.location.href.split('#')[0];
+        } else {
+            window.history.back();
+        }
+    });
+
+
+
+
+
+});
+
+
+
+</script>
+
+</body>
+</html>

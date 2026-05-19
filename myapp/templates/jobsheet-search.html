@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-content" id="search_bar">
+    <div class="whitebox">
+        <div class="jobsheet-header">
+            Create Job Sheet
+        </div>
+
+        <div class="jobsheet-search-card">
+            <h6>Search existing customer or create new customer</h6>
+
+            <div class="row g-2 align-items-center">
+                <div class="col-auto">
+                    <label class="col-form-label searchby-list-txt">Search:</label>
+                </div>
+
+                <div class="col-md-5 col-12">
+                    <input type="text" class="form-control form-list-input" id="searchInput" 
+                          placeholder="Enter Customer Mobile No. or Email ID or Name">
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn jobsheet-btn-teal" id="searchBtn">SEARCH</button>
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn jobsheet-btn-teal" id="create_customer">CREATE NEW CUSTOMER</button>
+                </div> 
+            </div>
+
+            <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p>Searching customers...</p>
+            </div>
+
+            <div id="resultsSection" style="display: none;">
+                <div class="section-title" id="resultsTitle">Select Customer</div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle" id="customerTable">
+                        <thead>
+                            <tr>
+                                <th style="width:50px">Select</th>
+                                <th>Name</th>
+                                <th>Mobile No.</th>
+                                <th>Email ID</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="noResults" style="display: none; text-align: center; padding: 20px;">
+                    <p>No customers found. Try a different search term.</p>
+                </div>
+            </div>
+
+            <div id="deviceSection" style="display: none;">
+                <div class="section-title">Select Device</div>
+                <div class="table-responsive mb-3">
+                    <table class="table table-bordered align-middle" id="deviceTable">
+                        <thead>
+                            <tr>
+                                <th style="width:50px">Select</th>
+                                <th>SI No./IMEI No.</th>
+                                <th>Brand</th>
+                                <th>Model</th>
+                                <th>Model No.</th>
+                            
+                            </tr>
+                        </thead>
+                        <tbody id="deviceTableBody">
+                   
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button class="btn create-jobbtn" id="create_jobsheet" style="display: none;">CREATE JOBSHEET</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+
+    document.getElementById('create_customer').addEventListener('click', function() {
+        const searchValue = document.getElementById('searchInput').value;
+        // alert('Search value: ' + searchValue);
+        sessionStorage.setItem('mobile_num',searchValue)
+    });
+
+    let currentToast = null;
+    let toastTimeout = null;
+
+    function showToast(message, type = 'info') {
+        if (currentToast) {
+            document.body.removeChild(currentToast);
+            currentToast = null;
+        }
+        
+        if (toastTimeout) {
+            clearTimeout(toastTimeout);
+            toastTimeout = null;
+        }
+        
+        const toast = document.createElement('div');
+        toast.className = 'simple-toast';
+        toast.textContent = message;
+        
+        const styles = {
+            'error': { backgroundColor: '#f44336', color: 'white' },
+            'success': { backgroundColor: '#4CAF50', color: 'white' },
+            'warning': { backgroundColor: '#ff9800', color: 'white' },
+            'info': { backgroundColor: '#04696e', color: 'white' }
+        };
+        
+        const typeStyles = styles[type] || styles.info;
+        Object.assign(toast.style, typeStyles);
+        
+        Object.assign(toast.style, {
+            position: 'fixed',
+            top: '20px',
+            right: '20px',
+            padding: '12px 20px',
+            borderRadius: '4px',
+            boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+            zIndex: '9999',
+            maxWidth: '300px',
+            fontSize: '14px',
+            fontWeight: '500',
+            transition: 'all 0.3s ease',
+            transform: 'translateX(120%)',
+            opacity: '0'
+        });
+        
+        document.body.appendChild(toast);
+        currentToast = toast;
+        
+        requestAnimationFrame(() => {
+            toast.style.transform = 'translateX(0)';
+            toast.style.opacity = '1';
+        });
+        
+        toastTimeout = setTimeout(() => {
+            if (currentToast && currentToast.parentNode) {
+                toast.style.transform = 'translateX(120%)';
+                toast.style.opacity = '0';
+                
+                setTimeout(() => {
+                    if (currentToast && currentToast.parentNode) {
+                        document.body.removeChild(currentToast);
+                    }
+                    currentToast = null;
+                    toastTimeout = null;
+                }, 300);
+            }
+        }, 3000);
+    }
+
+    function hideToast() {
+        if (currentToast) {
+            document.body.removeChild(currentToast);
+            currentToast = null;
+        }
+        if (toastTimeout) {
+            clearTimeout(toastTimeout);
+            toastTimeout = null;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchBtn = document.getElementById("searchBtn");
+        const searchInput = document.getElementById("searchInput");
+        const loadingIndicator = document.getElementById("loadingIndicator");
+        const resultsSection = document.getElementById("resultsSection");
+        const noResults = document.getElementById("noResults");
+        const customerTableBody = document.getElementById("customerTableBody");
+        const createJobsheetBtn = document.getElementById("create_jobsheet");
+        const deviceSection = document.getElementById("deviceSection");
+        const deviceTableBody = document.getElementById("deviceTableBody");
+        const createCustomerBtn = document.getElementById("create_customer");
+        
+        let selectedCustomerId = null;
+        let selectedProductId = null;
+        let currentSearchResults = [];
+
+        initializeDeviceTable();
+
+        searchBtn.addEventListener("click", function() {
+            performSearch();
+        });
+
+        searchInput.addEventListener("keypress", function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        createCustomerBtn.addEventListener('click', function(){
+            window.location.href = `https://crm.klickitsolutions.in/jobsheetpage`;
+        });
+
+        createJobsheetBtn.addEventListener('click', function(){
+            sessionStorage.removeItem('mobile_num');
+            if (selectedCustomerId) {
+                let url = `https://crm.klickitsolutions.in/jobsheetpage?customer_id=${selectedCustomerId}`;
+                if (selectedProductId) {
+                    url += `&product_id=${selectedProductId}`;
+                }
+                window.location.href = url;
+            } else {
+                window.location.href = `https://crm.klickitsolutions.in/jobsheetpage`;
+            }
+        });
+
+        function performSearch() {
+            const term = searchInput.value.trim();
+            
+                if (term.length < 2) {
+                    showToast("Please enter at least 2 characters to search");
+                    return false;
+                }
+
+            //  if (term.length < 2) {
+            //         showToast("Please enter at least 2 characters to search", 'warning');
+            //         return false;
+            //     }
+
+            //     hideToast();
+            //     return true;
+    
+
+            let searchType = 'all';
+            if (/^\d{10,}$/.test(term)) {
+                searchType = 'mobile';
+            } else if (term.includes('@')) {
+                searchType = 'email';
+            } else {
+                searchType = 'name';
+            }
+
+            loadingIndicator.style.display = 'block';
+            resultsSection.style.display = 'none';
+            noResults.style.display = 'none';
+            createJobsheetBtn.style.display = 'none';
+            deviceSection.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('search', term);
+            formData.append('type', searchType);
+            formData.append('limit', 20);
+
+            fetch('https://crm.klickitsolutions.in/search_customers_api', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingIndicator.style.display = 'none';
+                resultsSection.style.display = 'block';
+                
+                if (data.status === 'success' && data.customers.length > 0) {
+                    currentSearchResults = data.customers;
+                    displayCustomers(data.customers);
+                    noResults.style.display = 'none';
+                } else {
+                    showNoResults();
+                }
+            })
+            .catch(error => {
+                loadingIndicator.style.display = 'none';
+                resultsSection.style.display = 'block';
+                console.error('Error:', error);
+                showNoResults();
+            });
+        }
+
+        function displayCustomers(customers) {
+            customerTableBody.innerHTML = '';
+            
+            customers.forEach(customer => {
+                console.log(customer,'===================================')
+                const row = document.createElement('tr');
+                const productsText = customer.total_products > 0 
+                    ? `${customer.total_products} device(s)` 
+                    : 'No devices';
+                
+                row.innerHTML = `
+                    <td>
+                        <input type="radio" name="customer" 
+                               value="${customer.id}" 
+                               class="existingCustomer"
+                               data-customer-id="${customer.id}"
+                               data-customer-data='${JSON.stringify(customer)}'>
+                    </td>
+                    <td>${escapeHtml(customer.first_name)}</td>
+                    <td>${escapeHtml(customer.mobile_number)}</td>
+                    <td>${escapeHtml(customer.email_id)}</td>
+                    <td>${escapeHtml(customer.address || '')}</td>
+                    
+                `;
+                customerTableBody.appendChild(row);
+            });
+
+                const newCustomerRow = document.createElement('tr');
+                newCustomerRow.innerHTML = `
+                    <td><input type="radio" name="customer" id="newCustomerRadio"></td>
+                    <td colspan="5"><span>New Customer</span></td>
+                `;
+                customerTableBody.appendChild(newCustomerRow);
+
+                createJobsheetBtn.style.display = 'none';
+                deviceSection.style.display = 'none';
+
+                addRadioButtonListeners();
+            }
+
+            function addRadioButtonListeners() {
+                const newCustomerRadio = document.getElementById("newCustomerRadio");
+                const existingRadios = document.querySelectorAll(".existingCustomer");
+
+                if (newCustomerRadio) {
+                    newCustomerRadio.addEventListener("change", function () {
+                        if (this.checked) {
+                            deviceSection.style.display = "none";
+                            createJobsheetBtn.style.display = "block";
+                            selectedCustomerId = null;
+                            selectedProductId = null;
+                            initializeDeviceTable(); 
+                        }
+                    });
+                }
+
+                existingRadios.forEach(radio => {
+                    radio.addEventListener("change", function () {
+                        if (this.checked) {
+                            selectedCustomerId = this.dataset.customerId;
+                            // alert(selectedCustomerId)
+                            //  sessionStorage.removeItem('selectedCustomer',selectedCustomerId);
+                            
+                            const customerData = JSON.parse(this.dataset.customerData || '{}');
+                            
+                            if (customerData.products && customerData.products.length > 0) {
+                                populateDeviceTable(customerData.products);
+                            } else {
+                                initializeDeviceTable();
+                            }
+                            
+                            deviceSection.style.display = "block";
+                            createJobsheetBtn.style.display = "block";
+                        }
+                    });
+                });
+            }
+
+            function initializeDeviceTable() {
+                deviceTableBody.innerHTML = '';
+                const newDeviceRow = document.createElement('tr');
+                newDeviceRow.innerHTML = `
+                    <td>
+                        <input type="radio" name="device" id="newDeviceRadio" checked>
+                    </td>
+                    <td colspan="5"><span>New Device</span></td>
+                `;
+                deviceTableBody.appendChild(newDeviceRow);
+                
+                const newDeviceRadio = document.getElementById("newDeviceRadio");
+                if (newDeviceRadio) {
+                    newDeviceRadio.addEventListener("change", function() {
+                        if (this.checked) {
+                            selectedProductId = null;
+                        }
+                    });
+                }
+            }
+
+            function populateDeviceTable(products) {
+                deviceTableBody.innerHTML = '';
+                
+                products.forEach(product => {
+                    const row = document.createElement('tr');
+                    const statusBadge = product.status ? 
+                        `<span class="badge">${product.status}</span>` : 
+                        '';
+                    
+                    row.innerHTML = `
+                        <td>
+                            <input type="radio" name="device" 
+                                class="existingDevice"
+                                data-product-id="${product.id}">
+                        </td>
+                        <td>${escapeHtml(product.serial_number_1 || 'N/A')}</td>
+                        <td>${escapeHtml(product.brand || '')}</td>
+                        <td>${escapeHtml(product.model_name || '')}</td>
+                        <td>${escapeHtml(product.model_number || '')}</td>
+                    
+                    `;
+                    deviceTableBody.appendChild(row);
+                });
+
+                const newDeviceRow = document.createElement('tr');
+                newDeviceRow.innerHTML = `
+                    <td>
+                        <input type="radio" name="device" id="newDeviceRadio">
+                    </td>
+                    <td colspan="5"><span>New Device</span></td>
+                `;
+                deviceTableBody.appendChild(newDeviceRow);
+
+                addDeviceRadioListeners();
+            }
+
+            function addDeviceRadioListeners() {
+                const newDeviceRadio = document.getElementById("newDeviceRadio");
+                const existingDeviceRadios = document.querySelectorAll(".existingDevice");
+
+                if (newDeviceRadio) {
+                    newDeviceRadio.addEventListener("change", function() {
+                        if (this.checked) {
+                            selectedProductId = null;
+                        }
+                    });
+                }
+
+                existingDeviceRadios.forEach(radio => {
+                    radio.addEventListener("change", function() {
+                        if (this.checked) {
+                            selectedProductId = this.dataset.productId;
+                            // alert(selectedProductId)
+                            // sessionStorage.removeItem('selectedProduct',selectedProductId);
+                        }
+                    });
+                });
+            }
+
+            function showNoResults() {
+                customerTableBody.innerHTML = '';
+                noResults.style.display = 'block';
+                createJobsheetBtn.style.display = 'none';
+                deviceSection.style.display = 'none';
+            }
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            function escapeHtml(text) {
+                if (text === null || text === undefined) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        });
+
+
+    </script>
+
+
+
+{% endblock content %}

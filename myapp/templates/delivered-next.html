@@ -1,0 +1,742 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+ 
+
+<div class="main-content">
+  <div class="whitebox">
+     
+<div class="jobsheetsave">
+<div class="container-fluid p-0">
+
+
+<h5 class="form-hdg mb-2">Service Report</h5>
+<div class="row mb-3" id="jobSheetContainer">
+
+</div>
+
+
+<!-- Customer Info -->
+<div class="section-title">Customer Information</div>
+
+<div class="row mb-2" id="customer-details">
+
+</div>
+
+<!-- Product Info -->
+<div class="section-title">Product Information</div>
+
+<div id="product-details">
+
+</div>
+
+
+<!-- ================= INITIAL CHECK ================= -->
+<div class="section-title">Initial Check Information</div>
+
+<div class="row mb-2" id="initial-check-details">
+
+</div>
+
+ 
+<!-- ================= SERVICE INFO ================= -->
+<div class="section-title">Service Information</div>
+
+<div class="row mb-2" id="service-details">
+
+ 
+</div>
+
+
+
+
+<!-- ================= Billing  INFO ================= -->
+
+<div class="section-title">Billing Information (Rs.)</div>
+<div class="row mb-2">
+  <div class="col-md-3"><span class="label">Service Type</span><span class="dtls-val" id="service_types_bill"></span></div>
+  
+  
+</div>
+
+
+
+    <div class="fw-bold mb-2 py-0" style="font-size: 13px;">Components</div> 
+    <div class="table-responsive">
+        <table class="table table-bordered delivered">
+          <thead>
+            <tr class="text-end">
+              <th class="text-start">Description</th>
+              <th>HSN Code</th>
+              <th>Quantity</th>
+               <th>Rate</th>
+               <th>Discount per Unit Quantity(Rs.)</th>
+               <th>Sub Total 	</th>
+               <th>Tax(%)</th>
+               <th>Tax Amount(Rs.)</th>
+               <th>Total(Rs.)</th>             
+            </tr>
+          </thead>
+
+          <tbody class="table.table-bordered.delivered">
+        
+          </tbody>
+
+
+        </table>
+
+      </div>
+
+
+  <div class="row">
+      <div class="col-md-9"></div>
+        <div class="col-md-3">
+
+          <div class="summary-box">
+
+
+
+          </div>
+
+      </div>
+  </div>
+  
+ 
+  
+ 
+  
+      <div class="row mb-2">
+  
+          <div class="col-md-3"><span class="label">Payment Method:</span><span class="dtls-val" id="payment_method_populate"></span></div>  
+          <div class="col-md-3"><span class="label">GSTIN</span><span class="dtls-val" id="gstin_delivered">-</span></div>  
+          <!-- <div class="col-md-3"><span class="label">Internal Remarks</span><span class="dtls-val">-</span></div>   -->
+          <div class="col-md-3"><span class="label">Remarks for Customers</span><span class="dtls-val" id="remark_for_customer_delivered">-</span></div> 
+
+      </div> 
+  
+  
+
+      <div class="mt-1">
+        <button class="btn form-btn" id="view_billing_delivered">View Bill</button>
+        <button class="btn form-btn-edit" id="back_to_home">Cancel</button>
+      </div>
+
+
+      </div>
+
+      </div>
+
+        </div>
+      </div>
+
+
+
+<!-- <script>
+
+  $(window).on('load', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const branchId = sessionStorage.getItem('selected_branch_id');
+      const jobSheetId = urlParams.get('job_sheet_id');
+      
+      
+      if (branchId && jobSheetId) {
+          $.ajax({
+              url: '/get_branch_job_sheets_with_billing_api/',
+              method: 'GET',
+              data: {
+                  branch_id: branchId,
+                  job_sheet_id: jobSheetId
+              },
+              success: function(response) {
+                  console.log('API Response:', response);
+                  
+                  if (response.status === 'success') {
+                      if (response.data && response.data.length > 0) {
+                          const jobSheet = response.data[0]; 
+
+                        const jobSheetDate = new Date(jobSheet.created_at); 
+                        const options = { hour: '2-digit', minute: '2-digit', hour12: true };
+                        const formattedTime = jobSheetDate.toLocaleTimeString('en-US', options);
+                        console.log('Job Sheet Data:', formattedTime, '================================');
+
+                        const container = document.getElementById('jobSheetContainer'); 
+
+                        const jobSheetRow = `
+                          <div class="row mb-3">
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Number:</span>
+                              <span class="dtls-val">${jobSheet.job_sheet_number}</span>
+                            </div>
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Created Date:</span>
+                              <span class="dtls-val">${jobSheet.job_sheet_date}</span>
+                            </div>
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Created Time:</span>
+                              <span class="dtls-val">${formattedTime}</span>
+                            </div>
+                          </div>
+                        `;
+                        container.innerHTML += jobSheetRow;
+
+
+                        // <======================================customer details=========================================>
+
+                      const customer_details = document.getElementById('customer-details');
+
+                      const customerHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">First Name:</span><span class="dtls-val">${jobSheet.customer.surname || ''} ${jobSheet.customer.first_name || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Last Name:</span><span class="dtls-val">${jobSheet.customer.last_name || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Mobile Number:</span><span class="dtls-val">${jobSheet.customer.mobile_number || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Alternate Mobile Number:</span><span class="dtls-val">${jobSheet.customer.alternate_mobile_number || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Email ID:</span><span class="dtls-val">${jobSheet.customer.email_id || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Address 1:</span><span class="dtls-val">${jobSheet.customer.address1 || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Address 2:</span><span class="dtls-val">${jobSheet.customer.address2 || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">GSTIN:</span><span class="dtls-val">${jobSheet.customer.gstin || '-'}</span></div>
+                      </div>
+                      `;
+
+                      customer_details.innerHTML = customerHTML;
+
+
+                      // <======================================products details=========================================>
+
+                      const productContainer = document.getElementById('product-details'); 
+                      const productHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Product Type:</span><span class="dtls-val">${jobSheet.product.product_type_display || jobSheet.product.product_type || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Brand:</span><span class="dtls-val">${jobSheet.product.brand || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Model Name:</span><span class="dtls-val">${jobSheet.product.model_name || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Model Number:</span><span class="dtls-val">${jobSheet.product.model_number || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Colour:</span><span class="dtls-val">${jobSheet.product.color || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Configuration:</span><span class="dtls-val">${jobSheet.product.configuration || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Password/Passcode:</span><span class="dtls-val">${jobSheet.product.password_info || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Serial No. 1:</span><span class="dtls-val">${jobSheet.product.serial_number_1 || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Serial No. 2:</span><span class="dtls-val">${jobSheet.product.serial_number_2 || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Product Status:</span><span class="dtls-val">${jobSheet.product.status || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Warranty Reference:</span><span class="dtls-val">${jobSheet.product.warranty_reference || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Reported Problems:</span><span class="dtls-val">${jobSheet.product.reported_problems ? jobSheet.product.reported_problems.join(', ') : '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Problem Description:</span><span class="dtls-val">${jobSheet.product.problem_description || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Product Condition:</span><span class="dtls-val">${jobSheet.product.product_condition || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Estimated Cost (Rs.):</span><span class="dtls-val">${jobSheet.product.estimated_cost || '0'}</span></div>
+                        <div class="col-md-3"><span class="label">Advance Paid (Rs.):</span><span class="dtls-val">${jobSheet.product.advance_paid || '0'}</span></div>
+                      </div>
+                      `;
+
+                      productContainer.innerHTML = productHTML;
+
+
+                        // <======================================initial check details=========================================>
+
+                      const initialCheckContainer = document.getElementById('initial-check-details'); 
+
+                      const initialCheckHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Date*</span><span class="dtls-val">${jobSheet.initial_check.initial_check_date || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Incharge</span><span class="dtls-val">--</span></div>
+                        <div class="col-md-3"><span class="label">Revised Estimate</span><span class="dtls-val">${jobSheet.initial_check.revised_estimate ? 'Rs. ' + jobSheet.initial_check.revised_estimate : '--'}</span></div>
+                        <div class="col-md-3"><span class="label">Problem Diagnosed*</span><span class="dtls-val">${jobSheet.initial_check.problem_diagnosed || '---'}</span></div>
+                      </div>
+                      `;
+
+                      initialCheckContainer.innerHTML = initialCheckHTML;
+
+
+                        // <======================================service details=========================================>
+
+                      const serviceContainer = document.getElementById('service-details');
+                      if (serviceContainer && jobSheet?.service_information) {
+                          serviceContainer.innerHTML = `
+                          <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Service Date:</span><span class="dtls-val">${jobSheet.service_information.service_date || ''}</span></div>
+                            <div class="col-md-3"><span class="label">Service Remarks(Internal):</span><span class="dtls-val">${jobSheet.service_information.internal_remarks || ''}</span></div>
+                          </div>`;
+                      }
+
+
+                        // <======================================component charge details=========================================>
+
+                      const tableBody = document.querySelector('.table.table-bordered.delivered tbody');
+
+                      if (tableBody && jobSheet && jobSheet.component_charges) {
+                          const componentCharges = jobSheet.component_charges;
+                          let totalSubTotal = 0;
+                          let totalTaxAmount = 0;
+                          let totalGrandTotal = 0;
+    
+                          tableBody.innerHTML = '';
+                          
+                          componentCharges.forEach(charge => {
+                              totalSubTotal += parseFloat(charge.sub_total) || 0;
+                              totalTaxAmount += parseFloat(charge.tax_amount) || 0;
+                              totalGrandTotal += parseFloat(charge.total) || 0;
+                              
+                              const row = `
+                              <tr class="text-end">
+                                  <td class="text-start">${charge.name || ''}</td>
+                                  <td>${charge.hsn_code || ''}</td>
+                                  <td>${charge.unit_quantity || ''}</td>
+                                  <td>${charge.rate || ''}</td>
+                                  <td>${charge.discount_per_unit || '0'}</td>
+                                  <td>${charge.sub_total || '0'}</td>
+                                  <td>${charge.tax_percent ? 'GST(' + charge.tax_percent + '%)' : ''}</td>
+                                  <td>${charge.tax_amount || '0'}</td>
+                                  <td>${charge.total || '0'}</td>
+                              </tr>
+                              `;
+                              tableBody.innerHTML += row;
+                          });
+                          
+                          const totalRow = `
+                          <tr class="text-end">
+                                <td class="text-start">Total</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>${totalSubTotal.toFixed(2)}</td>
+                                <td></td>
+                                <td>${totalTaxAmount.toFixed(2)}</td>
+                                <td>${totalGrandTotal.toFixed(2)}</td>
+                            </tr>
+                            `;
+                            tableBody.innerHTML += totalRow;
+                          }
+
+
+                          if (jobSheet && jobSheet.billing_information) {
+                                const billing = jobSheet.billing_information;
+                                $("#payment_method_populate").text(billing.payment_method || '-');
+                                $("#gstin_delivered").text(billing.gstin || '-');
+                                $("#remark_for_customer_delivered").text(billing.customer_remark || '-');
+
+                                // $("#service_types_bill").text(billing.service_type || '-')
+                                $("#service_types_bill").text(billing.service_type === 'paid_service' ? 'Paid' : (billing.service_type || '-'));
+
+                          }
+
+                          setTimeout(function() {
+                              const summaryBox = document.querySelector('.summary-box') || 
+                                                document.querySelector('div.summary-box') ||
+                                                document.querySelector('.col-md-3 .summary-box') ||
+                                                document.querySelector('.row .col-md-3 .summary-box');
+                          
+                          console.log('Summary box found:', summaryBox);
+                  
+                          if (summaryBox && jobSheet && jobSheet.billing_information) {
+                            const billing = jobSheet.billing_information;
+                            
+                          console.log('Grand Total from summary:', billing.grand_total, '======ssssssssssss====================');
+                          
+                          summaryBox.innerHTML = `
+                              <div class="summary-row">
+                                  <span>Grand Total:</span>
+                                  <span class="amount">${billing.grand_total || '0'}</span>
+                              </div>
+                              <div class="summary-row">
+                                  <span>Advance Paid:</span>
+                                  <span class="amount">${billing.advance_paid || '0'}</span>
+                              </div>
+                              <div class="summary-row">
+                                  <span><strong>Net Payable:</strong></span>
+                                  <span class="amount"><strong>${billing.total_payable || '0'}</strong></span>
+                              </div>`;
+                  
+                                console.log('Summary box updated successfully with grand total:', billing.grand_total);
+                            } else {
+                                
+                                const possibleContainer = document.querySelector('.row .col-md-3');
+                                if (possibleContainer) {
+                                    console.log('Found col-md-3, searching inside...');
+                                    const innerBox = possibleContainer.querySelector('.summary-box');
+                                    console.log('Inner summary box:', innerBox);
+                                }
+                            }
+
+                        }, 200); 
+                        
+
+                        } else {
+                            console.log('No job sheet found with the provided criteria');
+                        }
+                    } else {
+                        console.error('API Error:', response.message);
+                    }
+                  },
+                  error: function(xhr, status, error) {
+                      console.error('AJAX Error:', error);
+                      console.error('Response:', xhr.responseText);
+                      }
+                  });
+                } else {
+                    console.log('Missing required parameters: branch_id or job_sheet_id');
+                if (!branchId) {
+                    console.error('Branch ID not found in sessionStorage');
+                }
+                if (!jobSheetId) {
+                    console.error('Job Sheet ID not found in URL parameters');
+                }
+              }
+          });
+
+
+          $("#view_billing_delivered").on('click', function() {
+
+                const urlParams = new URLSearchParams(window.location.search);
+                
+                const branchId = urlParams.get('branch_id');
+                const jobSheetId = urlParams.get('job_sheet_id');
+
+
+                window.location.href = `https://crm.klickitsolutions.in/close-jobsheet-confirm-bill?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+            });
+
+
+            $("#back_to_home").on('click',function(){
+              window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+            });
+
+
+
+
+</script> -->
+
+
+
+<script>
+
+  $(window).on('load', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const branchId = sessionStorage.getItem('selected_branch_id');
+      const jobSheetId = urlParams.get('job_sheet_id');
+      
+      
+      if (branchId && jobSheetId) {
+          $.ajax({
+              url: '/get_branch_job_sheets_with_billing_api/',
+              method: 'GET',
+              data: {
+                  branch_id: branchId,
+                  job_sheet_id: jobSheetId
+              },
+              success: function(response) {
+                  console.log('API Response:', response);
+                  
+                  if (response.status === 'success') {
+                      if (response.data && response.data.length > 0) {
+                          const jobSheet = response.data[0]; 
+
+                        const jobSheetDate = new Date(jobSheet.created_at); 
+                        const options = { hour: '2-digit', minute: '2-digit', hour12: true };
+                        const formattedTime = jobSheetDate.toLocaleTimeString('en-US', options);
+                        console.log('Job Sheet Data:', formattedTime, '================================');
+
+                        const container = document.getElementById('jobSheetContainer'); 
+
+                        const jobSheetRow = `
+                          <div class="row mb-3">
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Number:</span>
+                              <span class="dtls-val">${jobSheet.job_sheet_number}</span>
+                            </div>
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Created Date:</span>
+                              <span class="dtls-val">${jobSheet.job_sheet_date}</span>
+                            </div>
+                            <div class="col-md-3">
+                              <span class="label">Jobsheet Created Time:</span>
+                              <span class="dtls-val">${formattedTime}</span>
+                            </div>
+                          </div>
+                        `;
+                        container.innerHTML += jobSheetRow;
+
+
+                      const customer_details = document.getElementById('customer-details');
+
+                      const customerHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">First Name:</span><span class="dtls-val">${jobSheet.customer.surname || ''} ${jobSheet.customer.first_name || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Last Name:</span><span class="dtls-val">${jobSheet.customer.last_name || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Mobile Number:</span><span class="dtls-val">${jobSheet.customer.mobile_number || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Alternate Mobile Number:</span><span class="dtls-val">${jobSheet.customer.alternate_mobile_number || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Email ID:</span><span class="dtls-val">${jobSheet.customer.email_id || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Address 1:</span><span class="dtls-val">${jobSheet.customer.address1 || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Address 2:</span><span class="dtls-val">${jobSheet.customer.address2 || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">GSTIN:</span><span class="dtls-val">${jobSheet.customer.gstin || '-'}</span></div>
+                      </div>
+                      `;
+
+                      customer_details.innerHTML = customerHTML;
+
+
+                      function formatReportedProblems(problems) {
+                          if (!problems) return '-';
+                          
+                          if (Array.isArray(problems)) {
+                              return problems.join(', ');
+                          }
+                          
+
+                          if (typeof problems === 'string') {
+
+                              try {
+                                  const parsed = JSON.parse(problems);
+                                  if (Array.isArray(parsed)) {
+                                      return parsed.join(', ');
+                                  } else if (typeof parsed === 'string') {
+                                      return parsed;
+                                  } else {
+                                      return problems;
+                                  }
+                              } catch(e) {
+
+                                  if (problems.includes(',') && !problems.startsWith('[')) {
+                                      return problems.split(',').map(p => p.trim()).join(', ');
+                                  }
+                                  return problems;
+                              }
+                          }
+                          
+
+                          if (typeof problems === 'object') {
+                              try {
+                                  const values = Object.values(problems);
+                                  if (Array.isArray(values)) {
+                                      return values.join(', ');
+                                  }
+                              } catch(e) {
+                                  return '-';
+                              }
+                          }
+                          
+                          return '-';
+                      }
+
+                      const productContainer = document.getElementById('product-details'); 
+                      const productHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Product Type:</span><span class="dtls-val">${jobSheet.product.product_type_display || jobSheet.product.product_type || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Brand:</span><span class="dtls-val">${jobSheet.product.brand || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Model Name:</span><span class="dtls-val">${jobSheet.product.model_name || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Model Number:</span><span class="dtls-val">${jobSheet.product.model_number || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Colour:</span><span class="dtls-val">${jobSheet.product.color || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Configuration:</span><span class="dtls-val">${jobSheet.product.configuration || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Password/Passcode:</span><span class="dtls-val">${jobSheet.product.password_info || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Serial No. 1:</span><span class="dtls-val">${jobSheet.product.serial_number_1 || '-'}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Serial No. 2:</span><span class="dtls-val">${jobSheet.product.serial_number_2 || '-'}</span></div>
+                       <div class="col-md-3"><span class="label">Product Status:</span><span class="dtls-val">${(function(status) {
+                        if (!status) return '-';
+                        const upperStatus = status.toUpperCase();
+                        if (upperStatus === 'NONWARRANTY') return 'NON_WARRANTY';
+                        if (upperStatus === 'WARRANTY') return 'WARRANTY';
+                        if (upperStatus === 'ARM') return 'ARM';
+                        if (upperStatus === 'RETURN') return 'RETURN';
+                        return status;
+                      })(jobSheet.product.status)}</span></div>
+
+                        <div class="col-md-3"><span class="label">Warranty Reference:</span><span class="dtls-val">${jobSheet.product.warranty_reference || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Reported Problems:</span><span class="dtls-val">${formatReportedProblems(jobSheet.product.reported_problems)}</span></div>
+                      </div>
+
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Problem Description:</span><span class="dtls-val">${jobSheet.product.problem_description || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Product Condition:</span><span class="dtls-val">${jobSheet.product.product_condition || '-'}</span></div>
+                        <div class="col-md-3"><span class="label">Estimated Cost (Rs.):</span><span class="dtls-val">${jobSheet.product.estimated_cost || '0'}</span></div>
+                        <div class="col-md-3"><span class="label">Advance Paid (Rs.):</span><span class="dtls-val">${jobSheet.product.advance_paid || '0'}</span></div>
+                      </div>
+                      `;
+
+                      productContainer.innerHTML = productHTML;
+
+                      const initialCheckContainer = document.getElementById('initial-check-details'); 
+
+                      const initialCheckHTML = `
+                      <div class="row mb-2">
+                        <div class="col-md-3"><span class="label">Date*</span><span class="dtls-val">${jobSheet.initial_check.initial_check_date || ''}</span></div>
+                        <div class="col-md-3"><span class="label">Incharge</span><span class="dtls-val">--</span></div>
+                        <div class="col-md-3"><span class="label">Revised Estimate</span><span class="dtls-val">${jobSheet.initial_check.revised_estimate ? 'Rs. ' + jobSheet.initial_check.revised_estimate : '--'}</span></div>
+                        <div class="col-md-3"><span class="label">Problem Diagnosed*</span><span class="dtls-val">${jobSheet.initial_check.problem_diagnosed || '---'}</span></div>
+                      </div>
+                      `;
+
+                      initialCheckContainer.innerHTML = initialCheckHTML;
+
+                      const serviceContainer = document.getElementById('service-details');
+                      if (serviceContainer && jobSheet?.service_information) {
+                          serviceContainer.innerHTML = `
+                          <div class="row mb-2">
+                            <div class="col-md-3"><span class="label">Service Date:</span><span class="dtls-val">${jobSheet.service_information.service_date || ''}</span></div>
+                            <div class="col-md-3"><span class="label">Service Remarks(Internal):</span><span class="dtls-val">${jobSheet.service_information.internal_remarks || ''}</span></div>
+                          </div>`;
+                      }
+
+                      const tableBody = document.querySelector('.table.table-bordered.delivered tbody');
+
+                      if (tableBody && jobSheet && jobSheet.component_charges) {
+                          const componentCharges = jobSheet.component_charges;
+                          let totalSubTotal = 0;
+                          let totalTaxAmount = 0;
+                          let totalGrandTotal = 0;
+    
+                          tableBody.innerHTML = '';
+                          
+                          componentCharges.forEach(charge => {
+                              totalSubTotal += parseFloat(charge.sub_total) || 0;
+                              totalTaxAmount += parseFloat(charge.tax_amount) || 0;
+                              totalGrandTotal += parseFloat(charge.total) || 0;
+                              
+                              const row = `
+                              <tr class="text-end">
+                                  <td class="text-start">${charge.name || ''}</td>
+                                  <td>${charge.hsn_code || ''}</td>
+                                  <td>${charge.unit_quantity || ''}</td>
+                                  <td>${charge.rate || ''}</td>
+                                  <td>${charge.discount_per_unit || '0'}</td>
+                                  <td>${charge.sub_total || '0'}</td>
+                                  <td>${charge.tax_percent ? 'GST(' + charge.tax_percent + '%)' : ''}</td>
+                                  <td>${charge.tax_amount || '0'}</td>
+                                  <td>${charge.total || '0'}</td>
+                              </tr>
+                              `;
+                              tableBody.innerHTML += row;
+                          });
+                          
+                          const totalRow = `
+                          <tr class="text-end">
+                                <td class="text-start">Total</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>${totalSubTotal.toFixed(2)}</td>
+                                <td></td>
+                                <td>${totalTaxAmount.toFixed(2)}</td>
+                                <td>${totalGrandTotal.toFixed(2)}</td>
+                             </tr>
+                            `;
+                            tableBody.innerHTML += totalRow;
+                          }
+
+
+                          if (jobSheet && jobSheet.billing_information) {
+                                const billing = jobSheet.billing_information;
+                                $("#payment_method_populate").text(billing.payment_method || '-');
+                                $("#gstin_delivered").text(billing.gstin || '-');
+                                $("#remark_for_customer_delivered").text(billing.customer_remark || '-');
+
+                                $("#service_types_bill").text(billing.service_type === 'paid_service' ? 'Paid' : (billing.service_type || '-'));
+
+                          }
+
+                          setTimeout(function() {
+                              const summaryBox = document.querySelector('.summary-box') || 
+                                                document.querySelector('div.summary-box') ||
+                                                document.querySelector('.col-md-3 .summary-box') ||
+                                                document.querySelector('.row .col-md-3 .summary-box');
+                          
+                          console.log('Summary box found:', summaryBox);
+                  
+                          if (summaryBox && jobSheet && jobSheet.billing_information) {
+                            const billing = jobSheet.billing_information;
+                            
+                          console.log('Grand Total from summary:', billing.grand_total, '======ssssssssssss====================');
+                          
+                          summaryBox.innerHTML = `
+                              <div class="summary-row">
+                                  <span>Grand Total:</span>
+                                  <span class="amount">${billing.grand_total || '0'}</span>
+                              </div>
+                              <div class="summary-row">
+                                  <span>Advance Paid:</span>
+                                  <span class="amount">${billing.advance_paid || '0'}</span>
+                              </div>
+                              <div class="summary-row">
+                                  <span><strong>Net Payable:</strong></span>
+                                  <span class="amount"><strong>${billing.total_payable || '0'}</strong></span>
+                              </div>`;
+                  
+                                console.log('Summary box updated successfully with grand total:', billing.grand_total);
+                            } else {
+                                
+                                const possibleContainer = document.querySelector('.row .col-md-3');
+                                if (possibleContainer) {
+                                    console.log('Found col-md-3, searching inside...');
+                                    const innerBox = possibleContainer.querySelector('.summary-box');
+                                    console.log('Inner summary box:', innerBox);
+                                }
+                            }
+
+                        }, 200); 
+                        
+
+                        } else {
+                            console.log('No job sheet found with the provided criteria');
+                        }
+                    } else {
+                        console.error('API Error:', response.message);
+                    }
+                  },
+                  error: function(xhr, status, error) {
+                      console.error('AJAX Error:', error);
+                      console.error('Response:', xhr.responseText);
+                      }
+                  });
+                } else {
+                    console.log('Missing required parameters: branch_id or job_sheet_id');
+                if (!branchId) {
+                    console.error('Branch ID not found in sessionStorage');
+                }
+                if (!jobSheetId) {
+                    console.error('Job Sheet ID not found in URL parameters');
+                }
+              }
+          });
+
+
+          $("#view_billing_delivered").on('click', function() {
+
+                const urlParams = new URLSearchParams(window.location.search);
+                
+                const branchId = urlParams.get('branch_id');
+                const jobSheetId = urlParams.get('job_sheet_id');
+
+
+                window.location.href = `https://crm.klickitsolutions.in/close-jobsheet-confirm-bill?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+            });
+
+
+            $("#back_to_home").on('click',function(){
+              window.location.href=`https://crm.klickitsolutions.in/service_base_rest_api`
+            });
+
+
+
+
+</script>
+
+
+{% endblock content %}

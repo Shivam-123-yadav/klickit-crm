@@ -1,0 +1,1593 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<div class="branch-header">
+  <div class="d-flex gap-0 align-items-start justify-content-start flex-column">
+    <h5>Users</h5>
+    <p>List of all your users.</p>
+  </div>
+  
+</div>
+<div class="main-content">
+  
+
+  <div class="d-flex">
+    <button class="tab-btn active" data-tab="internal">INTERNAL</button>
+    <button class="tab-btn" data-tab="external">EXTERNAL</button>
+  </div>
+	 <div class="userbox">
+
+
+  <div id="internal" class="tab-content">
+
+  <p class="mb-1">
+    For your managers, technicians, front desk personnel etc. Shall have login access
+    to your account with restrictions based on roles assigned.
+  </p>
+
+    <!-- <div class="row search-row mb-2">
+      <div class="col-md-1 col-4">
+        <select id="searchType" class="form-select">
+          <option>Name</option>
+          <option>Email ID</option>
+          <option>Phone Number</option>
+        </select>
+      </div>
+      <div class="col-md-2 col-8">
+        <input id="searchInput" class="form-control" placeholder="Search by Name">
+      </div>
+    </div> -->
+
+    <div class="row search-row mb-2">
+
+      <div class="col-md-2 col-4">
+        <select id="searchType" class="form-select">
+          <option>Name</option>
+          <option>Email ID</option>
+          <option>Phone Number</option>
+        </select>
+      </div>
+
+
+      <div class="col-md-3 col-8">
+          <div class="input-group">
+              <input id="searchInput" class="form-control" placeholder="Search by Name">
+          </div>
+      </div>
+
+    </div>
+
+
+     <div class="table-responsive">
+      <table class="table job-lists-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="text-center">Role</th>
+            <th>Name</th>
+            <th>Email ID</th>
+            <th>Phone Number</th>
+            <th>Status</th>
+            <th></th>
+            <th class="text-end"></th>
+          </tr>
+        </thead>
+
+        <tbody id="usersTableBody">
+
+        </tbody>
+
+
+      </table>
+    </div>
+  </div>
+
+  <!-- External Users Table -->
+  <div id="external" class="tab-content" style="display:none">
+   pending...
+  </div>
+
+  <div class="table-footer">
+  <!-- Add -->
+  <button class="btn btn-outline-primary job-search-btn btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#usersModal">
+    <i class="fas fa-plus"></i> ADD
+  </button>
+ 
+  <!-- Pagination -->
+  <!-- <nav class="mt-3">
+    <ul class="pagination pagination-sm justify-content-end">
+      <li class="page-item disabled "><a class="page-link">Prev</a></li>
+      <li class="page-item active"><a class="page-link">1</a></li>
+      <li class="page-item"><a class="page-link">Next</a></li>
+    </ul>
+  </nav> -->
+
+      <nav class="mt-3">
+          <ul class="pagination pagination-sm justify-content-end" id="pagination">
+        
+          </ul>
+    </nav>
+
+
+  </div> <!-- table footer end -->
+
+
+
+<!-- ================= User MODAL ================= -->
+
+
+<div class="modal fade" id="usersModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">USER</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="userForm">
+          {% csrf_token %}
+          <div class="row g-3">
+
+            <div class="col-md-3">
+              <label class="form-label">First Name <span class="req">*</span></label>
+              <input type="text" class="form-control" id="first_name" name="first_name" required>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="last_name" name="last_name">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Email ID <span class="req">*</span></label>
+              <input type="email" class="form-control bg-warning-light" id="email" name="email" required>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Phone No. <span class="req">*</span></label>
+              <input type="text" class="form-control" id="phone" name="phone" required>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Role <span class="req">*</span></label>
+              <select class="form-select" id="role" name="role" required>
+                <option value="">Select</option>
+                <option value="Branch Admin">Branch Admin</option>
+                <option value="Front Desk">Front Desk Personnel</option>
+                <option value="Engineer Technician">Engineer/Technician</option>
+                <option value="Onsite Engineer">Onsite Engineer</option>
+                <option value="Branch Manager">Branch Manager</option>
+              </select>
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label">Branches <span class="req">*</span></label>
+              <div class="position-relative branch-wrapper">
+                <div class="branch-box" style="border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.375rem 0.75rem; min-height: 38px; cursor: pointer;" id="branch-box">
+                  <span class="branch-placeholder text-muted">Select business centers</span>
+                  <div id="selected-branches" class="d-flex flex-wrap gap-1 mt-1"></div>
+                </div>
+                <div class="branch-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #dee2e6; border-radius: 0.375rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15); z-index: 1000; margin-top: 2px;" id="branch-dropdown">
+                
+                  <div class="branch-search p-2 border-bottom">
+                    <input type="text" class="form-control form-control-sm" placeholder="Search branches..." id="branch-search">
+                  </div>
+
+                  <div class="branch-list p-2" id="branch-list" style="max-height: 200px; overflow-y: auto;">
+
+                  </div>
+
+
+                </div>
+                <input type="hidden" name="assigned_branch_ids" id="assigned_branch_ids">
+                <input type="hidden" name="primary_branch_id" id="primary_branch_id">
+              </div>
+              <!-- <small class="form-text text-muted">Select one or more branches this user should have access to</small> -->
+            </div>
+
+            <div class="col-md-12 mt-2">
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="show_only_assigned_jobsheets" name="show_only_assigned_jobsheets">
+                <label class="form-check-label" for="show_only_assigned_jobsheets">
+                  Show only assigned Jobsheets
+                </label>
+              </div>
+
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="restrict_view_other_users" name="restrict_view_other_users">
+                <label class="form-check-label" for="restrict_view_other_users">
+                  Restrict this user from seeing other users of the branch.
+                </label>
+              </div>
+              
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
+                <label class="form-check-label" for="is_active">
+                  Active User
+                </label>
+              </div>
+
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Password <span class="req">*</span></label>
+              <input type="password" class="form-control bg-warning-light" id="password" name="password" required>
+              <div class="password-strength mt-1">
+                <small class="text-muted">Must be at least 8 characters with letters and numbers</small>
+              </div>
+
+            </div>
+
+              <div class="col-md-3">
+                <label class="form-label">Confirm Password <span class="req">*</span></label>
+                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                <div id="password-match" class="mt-1"></div>
+              </div>
+
+              <div class="col-md-12 mt-2">
+                <div id="form-messages" class="d-none alert"></div>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success" id="create_users">Create</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Edit -->
+ 
+<div class="modal fade" id="usersEditModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">USER</h5>
+        <input type="hidden" id="edit_user_id" name="user_id">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+
+            <div class="col-md-3">
+              <label class="form-label">First Name <span class="req">*</span></label>
+              <input type="text" class="form-control" name="first_name">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" name="last_name">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Email ID <span class="req">*</span></label>
+              <input type="email" class="form-control bg-warning-light" name="email">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Phone No. <span class="req">*</span></label>
+              <input type="text" class="form-control" name="phone">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Role <span class="req">*</span></label>
+              <select class="form-select" name="role_edit">
+                <option value="">Select</option>
+                <option value="Branch Admin">Branch Admin</option>
+                <option value="Front Desk">Front Desk Personnel</option>
+                <option value="Engineer Technician">Engineer/Technician</option>
+                <option value="Onsite Engineer">Onsite Engineer</option>
+                <option value="Branch Manager">Branch Manager</option>
+              </select>
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label">Branches *</label>
+              <div class="position-relative branch-wrapper">
+                <div class="branch-box">
+                  <span class="branch-placeholder">Select business centers</span>
+                </div>
+                <div class="branch-dropdown">
+
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 mt-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="show_only_assigned_jobsheets">
+                <label class="form-check-label">
+                  Show only assigned Jobsheets
+                </label>
+              </div>
+
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="restrict_view_other_users">
+                <label class="form-check-label">
+                  Restrict this user from seeing other users of the branch.
+                </label>
+              </div>
+            </div>
+
+
+             <div class="col-md-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="password" name="password" placeholder="Enter new password">
+              </div>
+              
+              <div class="col-md-3">
+                  <label for="confirm_password" class="form-label">Confirm Password</label>
+                  <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
+              </div>
+              
+              <small class="text-muted">
+                  Password must contain at least 8 characters, including uppercase, lowercase, numbers, and special characters.
+              </small>
+
+
+          </div>
+        </form>
+      </div> 
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" id="update_user_details">Update</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+ 
+
+</div> 
+	 
+</div> 
+
+
+ 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+ 
+
+<script>
+
+
+ // userbox js
+// Placeholder change
+  document.getElementById('searchType').addEventListener('change',function(){
+    document.getElementById('searchInput').placeholder =
+      'Search by ' + this.value;
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const tab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-content').forEach(c=>{
+        c.style.display = (c.id === tab) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Dropdown auto-up
+  document.querySelectorAll('.action-dropdown-btn').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const menu = this.nextElementSibling;
+      const space = window.innerHeight - this.getBoundingClientRect().bottom;
+      menu.classList.toggle('dropup-menu', space < 200);
+    });
+  });
+
+// end front code
+
+    let allBranches = [];
+    let selectedBranches = [];
+    let originalBranchData = {}; 
+
+    async function fetchBranches() {
+        try {
+            const response = await fetch('https://crm.klickitsolutions.in/get_branches_api');
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                allBranches = data.branches;
+                populateBranches(allBranches);
+                initializeBranchSelector();
+            } else {
+                console.error('Failed to fetch branches:', data.message);
+                showMessage('Failed to load branches. Please refresh the page.', 'danger');
+            }
+        } catch (error) {
+            console.error('Error fetching branches:', error);
+            showMessage('Error loading branches. Please check your connection.', 'danger');
+        }
+    }
+
+    function populateBranches(branches) {
+        const branchList = document.getElementById('branch-list');
+        if (!branchList) return;
+        
+        branchList.innerHTML = '';
+        
+        branches.forEach(branch => {
+            const branchItem = document.createElement('div');
+            branchItem.className = 'branch-item form-check';
+            branchItem.style.padding = '5px 10px';
+            branchItem.style.cursor = 'pointer';
+            branchItem.dataset.id = branch.id;
+            
+            originalBranchData[branch.id] = {
+                name: branch.name,
+                city: branch.city || 'N/A',
+                originalDisplay: `${branch.name}`
+            };
+            
+            branchItem.innerHTML = `
+                <input class="form-check-input branch-checkbox" type="checkbox" id="branch_${branch.id}" value="${branch.id}">
+                <label class="form-check-label branch-label" for="branch_${branch.id}" style="width: 100%; cursor: pointer;" data-id="${branch.id}">
+                    ${branch.name} 
+                </label>
+            `;
+            branchList.appendChild(branchItem);
+        });
+    }
+
+      function initializeBranchSelector() {
+          const branchBox = document.getElementById('branch-box');
+          const branchDropdown = document.getElementById('branch-dropdown');
+          const branchSearch = document.getElementById('branch-search');
+          const selectAllBtn = document.getElementById('select-all-branches');
+          const clearAllBtn = document.getElementById('clear-all-branches');
+          const assignedBranchIdsInput = document.getElementById('assigned_branch_ids');
+          const primaryBranchIdInput = document.getElementById('primary_branch_id');
+          
+          if (!branchBox) return;
+          
+
+          branchBox.addEventListener('click', function(e) {
+              e.stopPropagation();
+              branchDropdown.style.display = branchDropdown.style.display === 'block' ? 'block' : 'block';
+              if (branchSearch) branchSearch.focus();
+          });
+
+        
+        if (branchSearch) {
+            branchSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const branchItems = document.querySelectorAll('.branch-item');
+                
+                branchItems.forEach(item => {
+                    const label = item.querySelector('.branch-label');
+                    const text = label ? label.textContent.toLowerCase().replace(/\s*\(primary\)/gi, '') : '';
+                    item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+                });
+            });
+        }
+    
+
+      document.addEventListener('click', function(e) {
+          if (e.target.classList.contains('branch-checkbox')) {
+              handleBranchSelection(e.target);
+          }
+          
+          if (!branchBox.contains(e.target) && !branchDropdown.contains(e.target)) {
+              branchDropdown.style.display = 'none';
+          }
+      });
+      
+      if (selectAllBtn) {
+          selectAllBtn.addEventListener('click', function() {
+              const checkboxes = document.querySelectorAll('.branch-checkbox');
+              selectedBranches = [];
+              
+              checkboxes.forEach(cb => {
+                  cb.checked = true;
+                  const branchId = parseInt(cb.value);
+                  if (originalBranchData[branchId]) {
+                      selectedBranches.push({
+                          id: branchId,
+                          name: originalBranchData[branchId].name
+                      });
+                  }
+              });
+              
+              resetAllBranchLabels();
+              
+              updateSelectedBranchesUI();
+              updateHiddenInputs();
+              
+              if (selectedBranches.length > 0 && !primaryBranchIdInput.value) {
+                  primaryBranchIdInput.value = selectedBranches[0].id;
+                  highlightPrimaryBranch(selectedBranches[0].id);
+              }
+          });
+      }
+    
+      if (clearAllBtn) {
+          clearAllBtn.addEventListener('click', function() {
+              const checkboxes = document.querySelectorAll('.branch-checkbox');
+                checkboxes.forEach(cb => cb.checked = false);
+                selectedBranches = [];
+                primaryBranchIdInput.value = '';
+                resetAllBranchLabels();
+                updateSelectedBranchesUI();
+                updateHiddenInputs();
+            });
+        }
+    }
+
+    function handleBranchSelection(checkbox) {
+        const branchId = parseInt(checkbox.value);
+        const label = checkbox.nextElementSibling;
+        
+        if (checkbox.checked) {
+            if (!selectedBranches.some(b => b.id === branchId)) {
+                selectedBranches.push({
+                    id: branchId,
+                    name: originalBranchData[branchId]?.name || 'Unknown'
+                });
+            }
+        } else {
+            selectedBranches = selectedBranches.filter(b => b.id !== branchId);
+            
+            const primaryBranchIdInput = document.getElementById('primary_branch_id');
+            if (primaryBranchIdInput.value == branchId) {
+                primaryBranchIdInput.value = '';
+                if (originalBranchData[branchId]) {
+                    label.textContent = originalBranchData[branchId].originalDisplay;
+                }
+            }
+        }
+        
+        updateSelectedBranchesUI();
+        updateHiddenInputs();
+        
+        const primaryBranchIdInput = document.getElementById('primary_branch_id');
+        if (selectedBranches.length > 0 && !primaryBranchIdInput.value) {
+            primaryBranchIdInput.value = selectedBranches[0].id;
+            highlightPrimaryBranch(selectedBranches[0].id);
+        }
+    }
+
+
+    function updateSelectedBranchesUI() {
+        const selectedBranchesContainer = document.getElementById('selected-branches');
+        const placeholder = document.querySelector('.branch-placeholder');
+        
+        if (!selectedBranchesContainer) return;
+        
+        selectedBranchesContainer.innerHTML = '';
+        
+        if (selectedBranches.length === 0) {
+            if (placeholder) placeholder.style.display = 'inline';
+            return;
+        }
+        
+        if (placeholder) placeholder.style.display = 'none';
+        
+        selectedBranches.forEach(branch => {
+            const isPrimary = document.getElementById('primary_branch_id').value == branch.id;
+            const tag = document.createElement('span');
+            tag.className = `badge ${isPrimary ? 'bg-primary' : 'bg-secondary'} me-1 mb-1`;
+            tag.style.cursor = 'pointer';
+            tag.style.userSelect = 'none';
+            tag.innerHTML = `
+                ${branch.name}
+                ${isPrimary ? ' <small></small>' : ''}
+                <span class="ms-1" style="cursor: pointer;" onclick="removeBranch(${branch.id}, event)">×</span>
+            `;
+            
+            tag.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('ms-1')) {
+                    document.getElementById('primary_branch_id').value = branch.id;
+                    highlightPrimaryBranch(branch.id);
+                    updateSelectedBranchesUI();
+                }
+            });
+            
+            selectedBranchesContainer.appendChild(tag);
+        });
+    }
+
+    function highlightPrimaryBranch(branchId) {
+        resetAllBranchLabels();
+        
+        const primaryCheckbox = document.querySelector(`.branch-checkbox[value="${branchId}"]`);
+        if (primaryCheckbox) {
+            const label = primaryCheckbox.nextElementSibling;
+            const item = primaryCheckbox.closest('.branch-item');
+            
+            if (label && originalBranchData[branchId]) {
+                label.innerHTML = `<strong>${originalBranchData[branchId].originalDisplay} (Primary)</strong>`;
+            }
+            if (item) {
+                item.style.backgroundColor = '#e3f2fd';
+            }
+        }
+    }
+
+    function resetAllBranchLabels() {
+        document.querySelectorAll('.branch-label').forEach(label => {
+            const branchId = parseInt(label.dataset.id);
+            if (originalBranchData[branchId]) {
+                label.textContent = originalBranchData[branchId].originalDisplay;
+            }
+        });
+        
+        document.querySelectorAll('.branch-item').forEach(item => {
+            item.style.backgroundColor = '';
+        });
+    }
+
+    function removeBranch(branchId, e) {
+        if (e) e.stopPropagation();
+        
+        selectedBranches = selectedBranches.filter(b => b.id !== branchId);
+        
+        const checkbox = document.querySelector(`.branch-checkbox[value="${branchId}"]`);
+        if (checkbox) {
+            checkbox.checked = false;
+            const label = checkbox.nextElementSibling;
+            if (label && originalBranchData[branchId]) {
+                label.textContent = originalBranchData[branchId].originalDisplay;
+            }
+        }
+        
+
+        const primaryBranchIdInput = document.getElementById('primary_branch_id');
+        if (primaryBranchIdInput.value == branchId) {
+            primaryBranchIdInput.value = '';
+        }
+        
+        updateSelectedBranchesUI();
+        updateHiddenInputs();
+    }
+
+    function updateHiddenInputs() {
+        const assignedBranchIdsInput = document.getElementById('assigned_branch_ids');
+        if (assignedBranchIdsInput) {
+            assignedBranchIdsInput.value = JSON.stringify(selectedBranches.map(b => b.id));
+        }
+    }
+
+    function showMessage(message, type = 'success') {
+        const messageDiv = document.getElementById('form-messages');
+        if (messageDiv) {
+            messageDiv.className = `alert alert-${type} d-block`;
+            messageDiv.innerHTML = message;
+            messageDiv.style.marginTop = '10px';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageDiv.className = 'd-none';
+                }, 5000);
+            }
+        }
+    }
+
+    function validatePassword() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        const matchDiv = document.getElementById('password-match');
+        
+        if (!matchDiv) return true;
+        
+        if (password && confirmPassword) {
+            if (password === confirmPassword) {
+                matchDiv.innerHTML = '<small class="text-success">✓ Passwords match</small>';
+                return true;
+            } else {
+                matchDiv.innerHTML = '<small class="text-danger">✗ Passwords do not match</small>';
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function validateForm() {
+        const requiredFields = [
+            'first_name', 'email', 'phone', 'role', 'password', 'confirm_password'
+        ];
+        
+        for (const fieldId of requiredFields) {
+            const field = document.getElementById(fieldId);
+            if (field && !field.value.trim()) {
+                showMessage(`Please fill in the ${field.previousElementSibling.textContent} field`, 'danger');
+                field.focus();
+                return false;
+            }
+        }
+        
+        const email = document.getElementById('email').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showMessage('Please enter a valid email address', 'danger');
+            return false;
+        }
+
+        const phone = document.getElementById('phone').value;
+        const phoneRegex = /^\d{10}$/;
+        if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+            showMessage('Please enter a valid 10-digit phone number', 'danger');
+            return false;
+        }
+        
+        if (!validatePassword()) {
+            showMessage('Passwords do not match', 'danger');
+            return false;
+        }
+        
+        if (selectedBranches.length === 0) {
+            showMessage('Please select at least one branch', 'danger');
+            return false;
+        }
+        
+        const primaryBranchId = document.getElementById('primary_branch_id').value;
+        if (!primaryBranchId) {
+            showMessage('Please select a primary branch (click on a branch badge to set as primary)', 'danger');
+            return false;
+        }
+        
+        return true;
+    }
+
+    async function createUser() {
+        if (!validateForm()) return;
+        
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+        const formData = {
+            first_name: document.getElementById('first_name').value.trim(),
+            last_name: document.getElementById('last_name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            role: document.getElementById('role').value,
+            password: document.getElementById('password').value,
+            assigned_branch_ids: JSON.parse(document.getElementById('assigned_branch_ids').value || '[]'),
+            primary_branch_id: document.getElementById('primary_branch_id').value,
+            show_only_assigned_jobsheets: document.getElementById('show_only_assigned_jobsheets').checked,
+            restrict_view_other_users: document.getElementById('restrict_view_other_users').checked,
+            is_active: document.getElementById('is_active').checked
+          };
+          
+          const createBtn = document.getElementById('create_users');
+          const originalText = createBtn.innerHTML;
+          createBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Creating...';
+          createBtn.disabled = true;
+          
+          try {
+              const response = await fetch('https://crm.klickitsolutions.in/create_user_api', {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'X-CSRFToken': csrfToken
+                  },
+                  body: JSON.stringify(formData)
+              });
+            
+              const data = await response.json();
+              
+              if (data.success) {
+                  showMessage(data.message, 'success');
+
+                  setTimeout(() => {
+                      window.location.reload();
+                  }, 1500);
+                      
+                  document.getElementById('userForm').reset();
+                  selectedBranches = [];
+                  document.getElementById('primary_branch_id').value = '';
+                  resetAllBranchLabels();
+                  updateSelectedBranchesUI();
+                  updateHiddenInputs();
+                  
+                  document.querySelectorAll('.branch-checkbox').forEach(cb => cb.checked = false);
+                  
+                  setTimeout(() => {
+                      const modal = bootstrap.Modal.getInstance(document.getElementById('usersModal'));
+                      if (modal) modal.hide();
+                      
+                      if (typeof loadUsers === 'function') {
+                          loadUsers();
+                      }
+                  }, 2000);
+                  
+              } else {
+                  showMessage(data.message, 'danger');
+              }
+          } catch (error) {
+              console.error('Error creating user:', error);
+              showMessage('An error occurred while creating the user. Please try again.', 'danger');
+          } finally {
+              createBtn.innerHTML = originalText;
+              createBtn.disabled = false;
+          }
+      }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const usersModal = document.getElementById('usersModal');
+        if (usersModal) {
+            usersModal.addEventListener('shown.bs.modal', function() {
+                fetchBranches();
+            });
+            
+            usersModal.addEventListener('hidden.bs.modal', function() {
+                selectedBranches = [];
+                document.getElementById('primary_branch_id').value = '';
+            });
+        }
+        
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        
+        if (passwordInput && confirmPasswordInput) {
+            passwordInput.addEventListener('input', validatePassword);
+            confirmPasswordInput.addEventListener('input', validatePassword);
+        }
+        
+        const createBtn = document.getElementById('create_users');
+        if (createBtn) {
+            createBtn.addEventListener('click', createUser);
+        }
+          
+          const userForm = document.getElementById('userForm');
+          if (userForm) {
+              userForm.addEventListener('keypress', function(e) {
+                  if (e.key === 'Enter' && !e.target.matches('button, input[type="checkbox"]')) {
+                      e.preventDefault();
+                      createUser();
+                  }
+              });
+          }
+      });
+
+
+      const style = document.createElement('style');
+      style.textContent = `
+          .branch-item:hover {
+              background-color: #f8f9fa;
+          }
+          .branch-checkbox:checked + label {
+              font-weight: bold;
+          }
+          .badge {
+              font-size: 0.85em;
+              padding: 5px 10px;
+          }
+          .form-check-label strong {
+              font-weight: bold !important;
+          }
+      `;
+      document.head.appendChild(style);
+
+
+
+      let currentPage = 1;
+      const rowsPerPage = 8;
+      let allUsers = [];
+      let filteredUsers = [];
+
+      function loadUsers() {
+        $.ajax({
+          url: "https://crm.klickitsolutions.in/fetch_all_users",
+          type: "GET",
+          dataType: "json",
+          success: function (res) {
+            if (!res.success) return;
+            
+            allUsers = res.users;
+            filteredUsers = [...allUsers];
+            displayPage(currentPage);
+            setupPagination();
+          },
+          error: function () {
+            alert("Unable to load users");
+          }
+        });
+      }
+
+      function displayPage(page) {
+        const startIndex = (page - 1) * rowsPerPage;
+        const endIndex = startIndex + rowsPerPage;
+        const paginatedUsers = filteredUsers.slice(startIndex, endIndex);
+        
+        let html = "";
+
+        if (paginatedUsers.length === 0) {
+          html = `
+            <tr>
+              <td colspan="7" class="text-center text-muted">
+                No users found
+              </td>
+            </tr>
+          `;
+        } else {
+          paginatedUsers.forEach(user => {
+            let statusClass = user.is_active ? "status-active" : "status-inactive";
+            let verifyClass = user.last_login ? "verification-done" : "verification-pending";
+            let verifyText = user.last_login ? "Verified" : "Verification Pending";
+            let buttonText = user.profile_active ? "Activate" : "De-Activate";
+            let status_change = user.profile_active ? "De-Activate" : "Activate";
+            let icon_class = user.profile_active ? "fas fa-user-times" : "fas fa-user-check";
+
+            html += `
+              <tr>
+                <td class="text-center">
+                  <i class="fas fa-user-tag role-icon"></i><br>
+                  <small>${user.role}</small>
+                </td>
+                <td>${user.full_name}</td>
+                <td>${user.email}</td>
+                <td>${user.phone}</td>
+                <td class="${statusClass}">${buttonText}</td>
+                <td class="${verifyClass}">${verifyText}</td>
+                <td class="text-center">
+                  <div class="dropdown">
+                    <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-list dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" href="#" onclick="editUser(${user.id})">
+                          <i class="fas fa-user-edit me-2"></i>Edit
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="#" onclick="toggleUser(${user.id})">
+                          <i class="${icon_class} me-2"></i>${status_change}
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            `;
+          });
+        }
+
+        $("#usersTableBody").html(html);
+      }
+
+   
+      function setupPagination() {
+        const pageCount = Math.ceil(filteredUsers.length / rowsPerPage);
+        const pagination = $("#pagination");
+        pagination.empty();
+
+        const prevDisabled = currentPage === 1 ? "disabled" : "";
+        pagination.append(`
+          <li class="page-item ${prevDisabled}">
+            <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">
+              <span class="d-none d-sm-inline">Prev</span>
+              <span class="d-inline d-sm-none"><</span>
+            </a>
+          </li>
+        `);
+
+        if (pageCount > 0) {
+
+          const firstActive = currentPage === 1 ? "active" : "";
+          pagination.append(`
+            <li class="page-item ${firstActive}">
+              <a class="page-link" href="#" onclick="changePage(1)">1</a>
+            </li>
+          `);
+
+
+          if (currentPage > 3) {
+            pagination.append(`
+              <li class="page-item disabled">
+                <span class="page-link">...</span>
+              </li>
+            `);
+          }
+
+ 
+          let startPage = Math.max(2, currentPage - 1);
+          let endPage = Math.min(pageCount - 1, currentPage + 1);
+          
+
+          if (currentPage <= 3) {
+            startPage = 2;
+            endPage = Math.min(4, pageCount - 1);
+          }
+          
+
+          if (currentPage >= pageCount - 2) {
+            startPage = Math.max(2, pageCount - 3);
+            endPage = pageCount - 1;
+          }
+
+
+          for (let i = startPage; i <= endPage; i++) {
+            if (i >= 2 && i <= pageCount - 1) {
+              const activeClass = i === currentPage ? "active" : "";
+              pagination.append(`
+                <li class="page-item ${activeClass}">
+                  <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>
+              `);
+            }
+          }
+
+
+          if (currentPage < pageCount - 2) {
+            pagination.append(`
+              <li class="page-item disabled">
+                <span class="page-link">...</span>
+              </li>
+            `);
+          }
+
+              if (pageCount > 1) {
+                const lastActive = currentPage === pageCount ? "active" : "";
+                pagination.append(`
+                  <li class="page-item ${lastActive}">
+                    <a class="page-link" href="#" onclick="changePage(${pageCount})">${pageCount}</a>
+                  </li>
+                `);
+              }
+            } else {
+              pagination.append(`
+                <li class="page-item active">
+                  <span class="page-link">1</span>
+                </li>
+              `);
+            }
+
+
+            const nextDisabled = currentPage === pageCount || pageCount === 0 ? "disabled" : "";
+            pagination.append(`
+              <li class="page-item ${nextDisabled}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">
+                  <span class="d-none d-sm-inline">Next</span>
+                  <span class="d-inline d-sm-none">></span>
+                </a>
+              </li>
+            `);
+          }
+
+
+        function changePage(page) {
+          const pageCount = Math.ceil(filteredUsers.length / rowsPerPage);
+          if (page < 1 || page > pageCount) {
+            return;
+          }
+          
+          currentPage = page;
+          displayPage(currentPage);
+          setupPagination();
+        }
+
+        function searchUsers() {
+          const searchType = $("#searchType").val();
+          const searchTerm = $("#searchInput").val().toLowerCase().trim();
+          
+          if (!searchTerm) {
+            filteredUsers = [...allUsers];
+          } else {
+            filteredUsers = allUsers.filter(user => {
+              switch(searchType) {
+                case "Name":
+                  return user.full_name.toLowerCase().includes(searchTerm);
+                case "Email ID":
+                  return user.email.toLowerCase().includes(searchTerm);
+                case "Phone Number":
+                  return user.phone.includes(searchTerm);
+                default:
+                  return true;
+              }
+            });
+          }
+          
+          currentPage = 1;
+          displayPage(currentPage);
+          setupPagination();
+        }
+
+        $(document).ready(function () {
+          loadUsers();
+          
+          $("#searchInput").on("keyup", function(e) {
+            if (e.key === "Enter") {
+              searchUsers();
+            }
+          });
+          
+          let searchTimeout;
+          $("#searchInput").on("keyup", function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(searchUsers, 500); 
+          });
+          
+          $("#searchType").on("change", function() {
+            const placeholderMap = {
+              "Name": "Search by Name",
+              "Email ID": "Search by Email ID", 
+              "Phone Number": "Search by Phone Number"
+            };
+            $("#searchInput").attr("placeholder", placeholderMap[$(this).val()] || "Search");
+            
+            if ($("#searchInput").val().trim()) {
+              searchUsers();
+            }
+          });
+        });
+
+
+        function clearSearch() {
+          $("#searchInput").val("");
+          filteredUsers = [...allUsers];
+          currentPage = 1;
+          displayPage(currentPage);
+          setupPagination();
+        }
+
+
+
+    // end user populate details
+
+
+    // update or edit users
+
+      $("#update_user_details").on('click', function() {
+        const userId = $('#edit_user_id').val();
+        
+        if (!userId) {
+            showToast('User ID not found', 'error');
+            return;
+        }
+    
+        const formData = {
+            first_name: $('#usersEditModal input[name="first_name"]').val(),
+            last_name: $('#usersEditModal input[name="last_name"]').val(),
+            email: $('#usersEditModal input[name="email"]').val(),
+            phone: $('#usersEditModal input[name="phone"]').val(),
+            role: $('#usersEditModal select[name="role_edit"]').val(),
+            show_only_assigned_jobsheets: $('#usersEditModal input[name="show_only_assigned_jobsheets"]').is(':checked'),
+            restrict_view_other_users: $('#usersEditModal input[name="restrict_view_other_users"]').is(':checked')
+        };
+
+        const branches = [];
+        $('#usersEditModal .branch-tag').each(function() {
+            branches.push({
+                id: $(this).data('branch-id')
+            });
+        });
+      
+        if (branches.length > 0) {
+            formData.branches = branches;
+        }
+        
+        const primaryBranchSelect = $('#usersEditModal select[name="primary_branch"]');
+        if (primaryBranchSelect.length && primaryBranchSelect.val()) {
+            formData.primary_branch = {
+                id: primaryBranchSelect.val()
+            };
+        }
+
+        const password = $('#usersEditModal input[name="password"]').val();
+        const confirmPassword = $('#usersEditModal input[name="confirm_password"]').val();
+        
+        if (password) {
+            if (!confirmPassword) {
+                showToast('Please confirm password', 'error');
+                return;
+            }
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            formData.password = password;
+            formData.confirm_password = confirmPassword;
+        }
+
+        $.ajax({
+            url: `/update_single_user/${userId}/`,
+            type: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            headers: {
+                'X-CSRFToken': getCsrfToken()
+            },
+            success: function(response) {
+                if (response.success) {
+                    showToast('User updated successfully!', 'success');
+                    $('#usersEditModal').modal('hide');
+                    
+                    $('#usersEditModal input[name="password"]').val('');
+                    $('#usersEditModal input[name="confirm_password"]').val('');
+
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+
+                } else {
+                    showToast('Error: ' + response.message, 'error');
+                }
+            },
+            error: function(xhr) {
+                showToast('Error updating user: ' + (xhr.responseJSON?.message || 'Unknown error'), 'error');
+            }
+        });
+    });
+
+    function getCsrfToken() {
+        return $('input[name="csrfmiddlewaretoken"]').val() || 
+              $('meta[name="csrf-token"]').attr('content') ||
+              $('input[name="csrf_token"]').val();
+    }
+
+    function showToast(message, type = 'info') {
+        $('.toast-container').remove();
+        
+        if ($('.toast-container').length === 0) {
+            $('body').append('<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1200"></div>');
+        }
+        
+        const toastId = 'toast-' + Date.now();
+        const bgColor = type === 'success' ? 'bg-success' : 
+                      type === 'error' ? 'bg-danger' : 
+                      type === 'warning' ? 'bg-warning' : 'bg-info';
+        
+        const icon = type === 'success' ? 'fa-check-circle' : 
+                    type === 'error' ? 'fa-exclamation-circle' : 
+                    type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        
+        const toastHtml = `
+            <div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas ${icon} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        `;
+    
+    $('.toast-container').append(toastHtml);
+          const toastElement = new bootstrap.Toast(document.getElementById(toastId), {
+              animation: true,
+              autohide: true,
+              delay: 3000
+          });
+          toastElement.show();
+          
+          document.getElementById(toastId).addEventListener('hidden.bs.toast', function () {
+              $(this).remove();
+          });
+      }
+
+
+// populate update details user
+
+        function editUser(userId) {
+          const editModal = new bootstrap.Modal($('#usersEditModal')[0]);
+          editModal.show();
+          $('#edit_user_id').val(userId);
+          $.ajax({
+              url: `/fetch_single_user/${userId}/`,
+              type: 'GET',
+              dataType: 'json',
+              success: function(data) {
+                  if (data.success) {
+                      const user = data.user;
+                      
+                      $('#usersEditModal input[name="first_name"]').val(user.first_name || '');
+                      $('#usersEditModal input[name="last_name"]').val(user.last_name || '');
+                      $('#usersEditModal input[name="email"]').val(user.email || '');
+                      $('#usersEditModal input[name="phone"]').val(user.phone || '');
+                      $('select[name="role_edit"]').val(user.role);
+
+                  const branchBox = $('#usersEditModal .branch-box');
+                  branchBox.empty();
+                  
+                  const currentBranches = user.assigned_branches || [];
+                  
+                  if (currentBranches.length > 0) {
+                      currentBranches.forEach((branch, index) => {
+                          if (index > 0) {
+                              branchBox.append(', ');
+                          }
+                          
+                          const branchItem = $('<span class="branch-tag"></span>')
+                              .text(branch.name)
+                              .attr('data-branch-id', branch.id);
+                          
+                          const removeBtn = $('<span class="remove-tag">×</span>')
+                              .click(function() {
+                                  $(this).parent().remove();
+                                  updateCommas(branchBox);
+                                  updateDropdownSelection(branch.id, false);
+                              });
+                          
+                          branchItem.append(removeBtn);
+                          branchBox.append(branchItem);
+                      });
+                  } else {
+                      branchBox.text('Select business centers');
+                  }
+
+                  const branchDropdown = $('#usersEditModal .branch-dropdown');
+                  branchDropdown.empty();
+                  branchDropdown.hide(); 
+
+                    fetchBranchesSimple(branchDropdown, currentBranches);
+                    
+                    branchBox.off('click').on('click', function(e) {
+                        e.stopPropagation();
+                        branchDropdown.toggle();
+                    });
+
+                    $(document).off('click.branchDropdown').on('click.branchDropdown', function(e) {
+                        if (!$(e.target).closest('.branch-box, .branch-dropdown').length) {
+                            branchDropdown.hide();
+                        }
+                    });
+
+                    $('#usersEditModal input[name="show_only_assigned_jobsheets"]').prop('checked', user.show_only_assigned_jobsheets || false);
+                    $('#usersEditModal input[name="restrict_view_other_users"]').prop('checked', user.restrict_view_other_users || false);
+                }
+            },
+            error: function() {
+                alert('Error loading user details');
+            }
+        });
+    }
+
+
+
+    function fetchBranchesSimple(dropdown, currentBranches) {
+        $.ajax({
+            url: `https://crm.klickitsolutions.in/get_branches_api`,
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                let branches = [];
+                
+                if (Array.isArray(data)) branches = data;
+                else if (data.branches) branches = data.branches;
+                else if (data.data) branches = data.data;
+                
+                if (branches.length === 0) {
+                    dropdown.html('<div>No branches</div>');
+                    return;
+                }
+            
+                dropdown.empty();
+                branches.forEach(branch => {
+                    const isSelected = currentBranches.some(b => b.id == branch.id);
+                    const option = $('<div class="branch-option"></div>')
+                        .text(branch.name)
+                        .data('branch', branch)
+                        .attr('data-branch-id', branch.id) 
+                        .toggleClass('selected', isSelected)
+                        .click(function(e) {
+                            e.stopPropagation();
+                            const branchId = $(this).data('branch').id;
+                            if ($(this).hasClass('selected')) {
+                                removeBranchFromSelection(branchId);
+                                $(this).removeClass('selected');
+                            } else {
+                                addNewBranch($(this).data('branch'));
+                                $(this).addClass('selected');
+                            }
+                        });
+                    dropdown.append(option);
+                });
+                
+                
+            },
+            error: function() {
+                dropdown.html('<div>Error loading</div>');
+            }
+        });
+    }
+
+
+    function addNewBranch(branch) {
+        const branchBox = $('#usersEditModal .branch-box');
+        const branchDropdown = $('#usersEditModal .branch-dropdown');
+        
+        if (branchBox.text() === 'Select business centers') {
+            branchBox.empty();
+        }
+        
+        if (branchBox.find(`[data-branch-id="${branch.id}"]`).length > 0) {
+            return;
+        }
+        
+        if (branchBox.children().length > 0) {
+            branchBox.append(', ');
+        }
+
+        const branchItem = $('<span class="branch-tag"></span>')
+            .text(branch.name)
+            .attr('data-branch-id', branch.id);
+        
+        const removeBtn = $('<span class="remove-tag">×</span>')
+            .click(function(e) {
+                e.stopPropagation();
+                const branchId = $(this).parent().data('branch-id');
+                $(this).parent().remove();
+                updateCommas(branchBox);
+                updateDropdownSelection(branchId, false);
+            });
+        
+        branchItem.append(removeBtn);
+        branchBox.append(branchItem);
+        
+        branchDropdown.show();
+    }
+
+    function removeBranchFromSelection(branchId) {
+        const branchBox = $('#usersEditModal .branch-box');
+        const branchDropdown = $('#usersEditModal .branch-dropdown');
+        const branchTag = branchBox.find(`[data-branch-id="${branchId}"]`);
+        if (branchTag.length > 0) {
+            const prevNode = branchTag[0].previousSibling;
+            if (prevNode && prevNode.nodeType === 3 && prevNode.textContent.trim() === ',') {
+                $(prevNode).remove();
+            }
+            
+            branchTag.remove();
+            updateCommas(branchBox);
+        }
+    }
+
+
+    function updateDropdownSelection(branchId, isSelected) {
+        const dropdown = $('#usersEditModal .branch-dropdown');
+        const option = dropdown.find(`[data-branch-id="${branchId}"]`);
+        if (option.length > 0) {
+            option.toggleClass('selected', isSelected);
+        }
+    }
+
+
+
+    function updateCommas(branchBox) {
+        branchBox.contents().each(function() {
+            if (this.nodeType === 3 && this.textContent.trim() === ',') {
+                $(this).remove();
+            }
+        });
+
+        branchBox.find('.branch-tag').each(function(index) {
+            if (index > 0) {
+                $(this).before(', ');
+            }
+        });
+        
+        if (branchBox.children().length === 0) {
+            branchBox.text('Select business centers');
+        }
+    }
+
+
+
+    // end update
+
+
+
+
+    // activate profile
+
+
+     function getCsrfToken() {
+            const tokenInput = document.querySelector('[name=csrfmiddlewaretoken]');
+            if (tokenInput) {
+                return tokenInput.value;
+            }
+            
+            const metaToken = document.querySelector('meta[name="csrf-token"]');
+            if (metaToken) {
+                return metaToken.getAttribute('content');
+            }
+            
+            const name = 'csrftoken';
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            
+            return cookieValue || '';
+        }
+
+
+        function showNotification(message, type = 'info') {
+            window.location.reload();
+        }
+
+
+        async function toggleUser(userId) {
+
+            try {
+                const button = document.querySelector(`[data-user-id="${userId}"]`) || 
+                              document.querySelector(`button[onclick*="${userId}"]`);
+                
+                let oldText = '';
+                if (button) {
+                    oldText = button.textContent;
+                    button.textContent = "...";
+                    button.disabled = true;
+                }
+                
+                const response = await fetch(`/toggle_user_status/${userId}/`, {  
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCsrfToken(),
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log(data,'deepakkkkkkkkkkkkkkkkkk')
+                
+                if (data.success) {
+                    if (button) {
+                        button.textContent = data.is_active ? 'Deactivate' : 'Activate';
+                        button.className = data.is_active ? 'btn btn-danger' : 'btn btn-success';
+                        button.disabled = false;
+                    }
+                    
+                    showNotification(data.is_active ? 'User activated' : 'User deactivated', 'success');
+                } else {
+                    showNotification('Failed to update user status', 'error');
+                    if (button) {
+                        button.textContent = oldText;
+                        button.disabled = false;
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error occurred while updating user status', 'error');
+                const button = document.querySelector(`[data-user-id="${userId}"]`);
+                if (button && oldText) {
+                    button.textContent = oldText;
+                    button.disabled = false;
+                }
+            }
+        }
+
+
+
+    
+
+</script>
+
+
+{% endblock content %}

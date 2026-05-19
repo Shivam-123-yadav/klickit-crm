@@ -1,0 +1,374 @@
+{% extends "base.html" %} {% block content %}
+{% load static %}
+<div class="main-content service-report">
+  <!-- BUTTONS -->
+  <div class="d-flex justify-content-between mb-2 no-print">
+    <button id="home_page" class="home-btn">
+      <i class="fas fa-home"></i> Home Page
+    </button>
+    <div>
+      
+      <button id="" class="ltgreen-btn" style="display: inline-block">
+        <i class="fas fa-edit"></i> Edit
+      </button>
+      <button onclick="window.print()" id="" class="ltgreen-btn">
+        <i class="fas fa-print"></i> Print
+      </button>
+    </div>
+  </div>
+
+  <!-- <p>Add and manage all your branches here...</p> -->
+  <div class="whitebox">
+    <div class="page-box">
+      <!-- HEADER -->
+      <div class="row">
+        
+
+        <div class="col-md-12"><div class="quhead">Service Report</div></div>
+        <div class="col-md-9 col-sm-6 col-6"><img src="{% static 'images/klickit-logo-b.jpg' %}" class="img-fluid logoklick" alt="logo"></div>
+
+        <div class="col-md-3 col-sm-6 col-6"> 
+          <div class="branchname">klick</div>
+          <div>Andheri Mumbai</div>
+          <div>Ph: 9892687807 | Email: deepak@klickit.co.in</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- CUSTOMER INFO -->
+      <div class="row">
+        <div class="col-md-9 col-sm-6 col-6">
+          <div class="branchname">Customer Information</div>
+          <div>Mr. Bapu sonar</div>
+          <div>virar thane</div>
+          <div>Ph: 9892687807</div>
+          <div>Email: bapu44@gmail.com</div>
+        </div>
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="branchname">Job sheet Number: IJS11</div>
+          <div>Job sheet created date: 29-Jan-2026</div>
+          <div>Job sheet created time: 12:09 PM</div>
+        </div>
+      </div>
+
+      <div class="border-blue"></div>
+
+      <!-- PRODUCT -->
+      <div class="section-title">Product Information</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Product</th>              
+              <th>Brand</th>              
+              <th>Product Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laptop</td>
+              <td>Acer</td>
+              <td>NON_WARRANTY</td>
+               
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+        <!-- DELIVERY -->
+      <div class="delivery-flex mt-2">
+        <div><span>Estimated Cost</span><br />1500</div>
+        <div><span>Advance Paid</span><br />700</div>
+        <div><span>Problem Diagonised</span><br />test</div>
+        <div><span>Service Remarks</span><br />----</div>
+      </div>
+
+      <!-- Spare parts used -->
+      <div class="section-title">Spare Parts Used</div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Warranty </th>
+              <th>S.I.No.</th>              
+              <th>HSN Code</th>
+              <th>Quantity</th>
+              <th>Rate</th>              
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Adapter</td>
+              <td>Yes</td>
+              <td>111</td>
+              <td>12345</td>
+              <td>1</td>
+              <td>500.00</td>              
+            </tr>
+             <tr>
+              <td>Mouse</td>
+              <td>Yes</td>
+              <td>545</td>
+              <td>89855</td>
+              <td>1</td>
+              <td>500.00</td>              
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    
+
+      <div class="border-blue"></div>
+
+     
+
+      <!-- SIGNATURES -->
+      <div class="row mt-4">
+        <div class="col-md-12">Date: ___________________</div>
+        <!-- FRONT DESK -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Front Desk Executive Signature</div>
+            <div class="signature-box">
+              <canvas id="sign1"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign1')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign1')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER -->
+        <div class="col-md-6">
+          <div class="signature-wrapper">
+            <div class="signature-title">✍ Customer Signature</div>
+            <div class="signature-box">
+              <canvas id="sign2"></canvas>
+            </div>
+            <div class="mt-2 no-print">
+              <button class="btn btn-sm btn-danger" onclick="clearPad('sign2')">
+                Clear
+              </button>
+              <button class="btn btn-sm btn-success" onclick="savePad('sign2')">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--page-box end-->
+  </div>
+</div>
+
+<script>
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+
+      canvas.addEventListener("mousedown", () => (drawing = true));
+      canvas.addEventListener("mouseup", () => (drawing = false));
+      canvas.addEventListener("mouseout", () => (drawing = false));
+
+      canvas.addEventListener("mousemove", (e) => {
+        if (!drawing) return;
+        const r = canvas.getBoundingClientRect();
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000";
+        ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      canvas.addEventListener("touchstart", () => (drawing = true));
+      canvas.addEventListener("touchend", () => (drawing = false));
+      canvas.addEventListener("touchmove", (e) => {
+        if (!drawing) return;
+        const t = e.touches[0];
+        const r = canvas.getBoundingClientRect();
+        ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+      });
+    }
+
+    setupCanvas("sign1");
+    setupCanvas("sign2");
+
+    function clearPad(id) {
+      const c = document.getElementById(id);
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function savePad(id) {
+      const link = document.createElement("a");
+      link.download = id + "_signature.png";
+      link.href = document.getElementById(id).toDataURL();
+      link.click();
+    }
+
+
+    // $("#home_page").on('click',function(){
+    //   window.location.href=`https://demo.boseservicecenter.co.in/service/list/`
+    // });
+
+    // $("#create_qotations").on('click',function(){
+    //   window.location.href=`https://demo.boseservicecenter.co.in/create-quotation`
+    // });
+
+
+    // $("#create_qotations").on('click', function() {
+    //     const urlParams = new URLSearchParams(window.location.search);
+    //     const branchId = sessionStorage.getItem('selected_branch_id');
+    //     const jobSheetId = urlParams.get('job_sheet_id');
+        
+    //     if (jobSheetId && branchId) {
+    //         window.location.href = `https://demo.boseservicecenter.co.in/create-quotation?branch_id=${branchId}&job_sheet_id=${jobSheetId}`;
+    //     } else {
+    //         console.error('Missing parameters:', {
+    //             jobSheetId: jobSheetId || 'missing',
+    //             branchId: branchId || 'missing'
+    //         });
+    //         window.location.href = `https://demo.boseservicecenter.co.in/create-quotation`;
+    //     }
+    // });
+
+
+
+    // window.addEventListener('DOMContentLoaded', function() {
+    //     const urlParams = new URLSearchParams(window.location.search);
+    //     const branchId = sessionStorage.getItem('selected_branch_id');
+    //     const jobSheetId = urlParams.get('job_sheet_id');
+
+    //     if (jobSheetId && branchId) {
+    //         console.log(`Job Sheet ID: ${jobSheetId}\nBranch ID: ${branchId}`);
+            
+    //         fetch(`https://demo.boseservicecenter.co.in/populate_details_pdf?branch_id=${branchId}&job_sheet_id=${jobSheetId}`)
+    //             .then(response => response.json())
+    //             .then(data => {
+    //                 if (data.status === 'success') {
+    //                     populateJobSheet(data);
+    //                 } else {
+    //                     console.error('Failed to fetch data:', data.message);
+    //                 }
+    //             })
+    //             .catch(error => {
+    //                 console.error('Error fetching data:', error);
+    //             });
+    //     } else {
+    //         console.error('Missing parameters in URL!');
+    //     }
+    // });
+
+
+    // function populateJobSheet(data) {
+    //     console.log(data,'==')
+    //     document.querySelector('.col-md-3 .branchname').textContent = data.branch.name;
+    //     document.querySelector('.col-md-3 div:nth-child(2)').textContent = data.branch.address;
+    //     document.querySelector('.col-md-3 div:nth-child(3)').innerHTML = `Ph: ${data.branch.contact_no} | Email: ${data.branch.email}`;
+
+    //     const customerDiv = document.querySelector('.col-md-9.col-sm-6.col-6');
+    //     customerDiv.querySelector('.branchname').textContent = 'Customer Information';
+    //     customerDiv.querySelector('div:nth-child(2)').textContent = data.customer.name;
+    //     customerDiv.querySelector('div:nth-child(3)').textContent = data.customer.address || 'Address not specified';
+    //     customerDiv.querySelector('div:nth-child(4)').textContent = `Ph: ${data.customer.mobile}`;
+    //     customerDiv.querySelector('div:nth-child(5)').textContent = `Email: ${data.customer.email}`;
+
+    //     const jobSheetDiv = document.querySelector('.col-md-3.col-sm-6.col-6');
+    //     jobSheetDiv.querySelector('.branchname').textContent = `Job sheet Number: ${data.job_sheet.number}`;
+        
+    //     const createdDate = new Date(data.job_sheet.created_date);
+    //     const formattedDate = createdDate.toLocaleDateString('en-GB', {
+    //         day: 'numeric',
+    //         month: 'short',
+    //         year: 'numeric'
+    //     }).replace(/ /g, '-');
+        
+    //     jobSheetDiv.querySelector('div:nth-child(2)').textContent = `Job sheet created date: ${formattedDate}`;
+        
+    //     const now = new Date();
+    //     const formattedTime = now.toLocaleTimeString('en-US', {
+    //         hour: '2-digit',
+    //         minute: '2-digit',
+    //         hour12: true
+    //     });
+    //     jobSheetDiv.querySelector('div:nth-child(3)').textContent = `Job sheet created time: ${formattedTime}`;
+
+    //     const tableBody = document.querySelector('tbody tr');
+    //     tableBody.innerHTML = `
+    //         <td>${data.product.type}</td>
+    //         <td>${data.product.serial || 'Not specified'}</td>
+    //         <td>${data.product.brand}</td>
+    //         <td>${data.product.model || 'Not specified'}</td>
+    //         <td>${data.product.model || 'Not specified'}</td>
+    //         <td>${data.product.color}</td>
+    //         <td>${data.product.configuration}</td>
+    //         <td>${data.job_sheet.status}</td>
+    //         <td>${Array.isArray(data.product.problems) ? data.product.problems.join(', ') : data.product.problems || 'No problems specified'}</td>
+    //         <td>${data.product.product_condition}</td>
+    //         <td>${data.received_items && data.received_items.length > 0 
+    //             ? data.received_items.map(item => `${item.item_name} (${item.reference_number || 'No ref'})`).join(', ') 
+    //             : 'No items'}</td>
+    //     `;
+
+    //       const deliveryDiv = document.querySelector('.delivery-flex');
+    //       deliveryDiv.innerHTML = `
+    //           <div><b>Estimated Cost</b><br />${data.product.estimated_cost}</div>
+    //           <div><b>Advance Paid</b><br />${data.product.advance_paid}</div>
+    //       `;
+
+    //       const borderBlueDivs = document.querySelectorAll('.border-blue');
+    //       const lastBorderBlue = borderBlueDivs[borderBlueDivs.length - 1];
+
+    //       const dateSpan = document.querySelector('.col-md-12');
+    //       const today = new Date();
+    //       const todayFormatted = today.toLocaleDateString('en-GB', {
+    //           day: '2-digit',
+    //           month: 'short',
+    //           year: 'numeric'
+    //       }).replace(/ /g, '-');
+    //       dateSpan.textContent = `Date: ${todayFormatted}`;
+
+    //       console.log('Job sheet populated successfully!');
+    //   }
+
+
+    //   function formatDate(dateString) {
+    //       if (!dateString) return 'Not specified';
+          
+    //       try {
+    //           const date = new Date(dateString);
+    //           return date.toLocaleDateString('en-GB', {
+    //               day: 'numeric',
+    //               month: 'short',
+    //               year: 'numeric'
+    //           }).replace(/ /g, '-');
+    //       } catch (error) {
+    //           return dateString;
+    //       }
+    //   }
+
+</script>
+
+{% endblock content %}
