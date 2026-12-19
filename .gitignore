@@ -9,3 +9,10 @@ node_modules/
 .DS_Store
 .env
 *.log
+
+# Local, generated and secret files
+.venv/
+*.sqlite3
+logs/
+nohup.out
+.vscode/
